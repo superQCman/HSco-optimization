@@ -1,0 +1,4 @@
+q,status,begin_tick,end_tick,roi_cycles,measured_host_wall_s,verified_gem5_output
+23,partial (ROI timing valid; trace capped; gem5 output parity missing),297997500,424544500,253094,8.291485674,False
+24,not started (frozen stop-on-failure),,,,,
+25,not started (frozen stop-on-failure),,,,,

@@ -1,0 +1,75 @@
+{
+  "scope": "P4 real TD-MPC2 + AdaReP Walker single-core x86 FP32 CPU ROI projections. Prior experiment closed.",
+  "development_seed": 106,
+  "holdout_seed": 139,
+  "steps": 4,
+  "sq": [
+    4,
+    8,
+    16,
+    32,
+    48
+  ],
+  "cal_sq": [
+    4,
+    32
+  ],
+  "blind_sq": [
+    8,
+    16,
+    48
+  ],
+  "ln_cal_extra": [
+    12,
+    15,
+    17,
+    47,
+    49
+  ],
+  "structural_sq": [
+    4,
+    8,
+    12,
+    15,
+    16,
+    17,
+    32,
+    47,
+    48,
+    49
+  ],
+  "selection": "First actual plan and first later actual plan in four continuous steps. Use same fixed 17 full LayerNorm, 3 full broadcasts and 2 real slices per plan, distinct original events, source order. No scenario substitution. Seed 139 is next prime after 137 and was absent in project run scenario configs. Reuse immutable pre-existing seed106 capture and charge original acquisition.",
+  "threshold": 0.01,
+  "method": "Concorde dependency/resource trace, B+R-H window constraints, target data placement and once-only stack-line term. Multiply keeps two endpoint capacity-shape transfer. For resident and streaming LayerNorm, charge a two-real-ROI dev gem5 prefix per extra capacity. q12 samples first transition. q15/17 and q47/49 bracket the previously diagnosed 16 and 48 decision boundaries. Transfer residual between surrounding dev capacities in inverse queue capacity (constant store-service work / outstanding credits). Same dev ELF prefix/address/history as base. No fit, no per-target labels, no test selection. All three nonanchor target capacities 8/16/48 untouched even in development Walker timing.",
+  "acceptance": {
+    "error": "MAPE <=5% overall, each operator and their pooled unseen capacities, also each unseen operator group. Disclose sizes, per-capacity, tails and every case.",
+    "ranking": "Every one of 440 same-region and 10 total-projection pair labels correct under abs(a-b)<=0.01*max(a,b); real material and real ties required. Record exact signs separately.",
+    "speed": "Identical workload and two CPU lanes, direct / fusion inclusive wall >=10 only jointly with error and direction. Charge the new independent target capture/functional link to both. Charge all dev traces, builds, limited gem5 probes, historical template and HPCG coefficient development, fresh projection & seal to fusion. Account prior boundary diagnostic paired traces conservatively in primary. Surface separate one-off prior algorithm discovery / full sweep sensitivity (no old seed137 timing in forecasts). No extrapolation. No wall timeout.",
+    "ablation": "Same seeds, cells and accessible dev labels: pure analytical, two-anchor legacy fusion, simulation-only nearest, piecewise 1/q, piecewise capacity-linear, upper-bracket plateau, full fusion, without entry, without reuse. Primary removal vs minimum unseen MAPE among these four simulation-only baselines, give all pair signs plus uniquely corrected and lost. Material if >=0.5 percentage point unseen MAPE gain OR at least one corrected unseen pair without additional wrong ones. Explicitly report any simpler baseline matching fusion quality/direction; paired breakdown by class. Retest actual independent entry hit and split with 2 geometries * 2 capacities; validate transfer once per entry. No extrapolation to other CPU ops, chips or WMs."
+  },
+  "budget": {
+    "wall_time_limit_s": null,
+    "host_cpus": [
+      27,
+      28
+    ],
+    "parallel_cpu_jobs_max": 2,
+    "gpu_starts_max": 2,
+    "gpu_at_once": 1,
+    "primary_direct_starts_max": 5,
+    "calibration_o3_starts_max": 7,
+    "extra_diagnostic_o3_starts_max": 4,
+    "structural_sweeps_max": 2,
+    "dev_intervals": 4,
+    "target_intervals_max": 44,
+    "guest_builds_max": 6,
+    "model_builds_max": 4,
+    "zero_tick_decodes_max": 2,
+    "storage_retained_B": 1073741824,
+    "storage_scratch_B": 1073741824,
+    "network_downloads": 0,
+    "fitted_regression_coefficients": 0,
+    "rtl": 0
+  },
+  "stop": "Budgeted queue cannot grow. Verify the prediction bytes and all input hashes before any target direct call. A failure is recorded for its own gate."
+}

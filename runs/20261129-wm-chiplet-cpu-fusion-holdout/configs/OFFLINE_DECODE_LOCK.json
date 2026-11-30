@@ -1,0 +1,6 @@
+{
+  "maximum": {
+    "decoder_only_host_processes": 9,
+    "output_bytes": 24000000
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "schema_version": "1.0",
+  "phase": "P4",
+  "run_id": "20261128-wm-chiplet-p4-concorde-decoded-uops",
+  "status": "partial",
+  "scope": "Decoded x86 uop mechanism and disclosed development cases",
+  "gates": [
+    {
+      "id": "ATOMIC_DECODE_PARITY",
+      "result": "pass",
+      "evidence": [
+        {
+          "path": "derived/decoder_parity.json",
+          "description": "decoder_parity.json",
+          "sha256": "607f2ff517a2d74a9fd556f10fd91c2d3e8fcc61c54d1e7eb640cdc2b042332c"
+        }
+      ]
+    },
+    {
+      "id": "FIR_OLD_DEST_DEPENDENCY",
+      "result": "pass",
+      "evidence": [
+        {
+          "path": "derived/fir_dependency_test.json",
+          "description": "fir_dependency_test.json",
+          "sha256": "9ec962f97a15dc542e6f421d9d09400307df8e768163d6672a590b21994aacdd"
+        }
+      ]
+    },
+    {
+      "id": "FRESH_CROSS_PROGRAM_FIVE_PERCENT",
+      "result": "not_run",
+      "evidence": [
+        {
+          "path": "configs/BUDGET_LOCK.json",
+          "description": "BUDGET_LOCK.json",
+          "sha256": "aa5ec2ede327bcbaa0be9b592ba1823a53c9d1f6b371d5c8686bb612e86cf476"
+        },
+        {
+          "path": "derived/development_scores.json",
+          "description": "development_scores.json",
+          "sha256": "c7207f70d1b1812d4b2132c1116d94c94d6a7512a1644bd9ebcc4b57f1443a1a"
+        }
+      ]
+    }
+  ],
+  "science_claims": [
+    {
+      "claim": "Removing only the two decoded load dependencies reduces the modeled FIR CPI.",
+      "status": "supported",
+      "evidence_ids": [
+        "FIR_OLD_DEST_DEPENDENCY"
+      ]
+    }
+  ],
+  "blockers": [
+    "External program generalization has yet to pass a prospective five-percent test."
+  ],
+  "costs": {
+    "architectural_runs": 4,
+    "rtl_runs": 0,
+    "synthesis_runs": 0,
+    "wall_time_s": 18.083279,
+    "corrected_atomic": 4,
+    "fresh_o3": 0,
+    "fitted_parameters": 0,
+    "listener_builds": 1,
+    "wall_limit": null,
+    "storage_at_audit": {
+      "retained_allocated": 430080,
+      "scratch_allocated": 4096
+    },
+    "retained_limit": 6291456
+  },
+  "next_steps": [
+    "Validate cache service and exposed memory terms independently of O3 runtime, then seal a fresh whole-program test."
+  ]
+}

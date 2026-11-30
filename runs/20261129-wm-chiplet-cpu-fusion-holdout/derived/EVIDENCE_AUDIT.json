@@ -1,0 +1,43 @@
+{
+  "reference_markers_rechecked": 16,
+  "blind_predictions_recomputed": 12,
+  "pair_signs_recomputed": 12,
+  "case_input_and_output_digests_rechecked": 6,
+  "budget_counts_checked": {
+    "gpu_containers_max": [
+      2,
+      3
+    ],
+    "guest_links_max": [
+      6,
+      9
+    ],
+    "qemu_trace_starts_max": [
+      6,
+      9
+    ],
+    "decode_only_starts_max": [
+      6,
+      9
+    ],
+    "analytic_case_capacity_evaluations_max": [
+      16,
+      22
+    ],
+    "calibration_O3_starts_max": [
+      4,
+      6
+    ],
+    "heldout_O3_starts_max": [
+      12,
+      14
+    ],
+    "native_timing_jobs_max": [
+      6,
+      6
+    ]
+  },
+  "accuracy_pass": true,
+  "rank_pass": false,
+  "unchanged_forecast": "47da1ac731536c3726315573e97e42f54cf0c27e0d60f7d848c158daef448f90"
+}

@@ -1,0 +1,102 @@
+{
+  "schema_version": "1.0",
+  "phase": "P4",
+  "run_id": "20261128-wm-chiplet-p4-concorde-huffbench",
+  "status": "partial",
+  "scope": "Concorde \u00a75.2.5 with independent Embench huffbench inputs in the public x86 environment.",
+  "gates": [
+    {
+      "id": "P4_HUFF_DYNAMIC_IDENTITY",
+      "result": "pass",
+      "evidence": [
+        {
+          "path": "configs/FROZEN_GRID.json",
+          "sha256": "44084192661c8acb3ad0cf6933368f8b0be11007f4f0cd2984cf4cd7738cd66f",
+          "description": "Authorized cases qualified from the frozen scope"
+        },
+        {
+          "path": "raw/P4/gem5_archive_index.json",
+          "sha256": "461960248b72d1882477038b7db00e78f630d683928887a4161b97f0ac77b4a4",
+          "description": "Losslessly archived configurations, stats, and guest outputs"
+        },
+        {
+          "path": "derived/holdout_results.json",
+          "sha256": "0d00ad513a9b5423aa7aa923115dd484cfef5be5eff367a7678b64d8cabad869",
+          "description": "Blind CPI/rank evidence and one-at-a-time architecture contrasts"
+        }
+      ]
+    },
+    {
+      "id": "P4_HUFF_STRICT_PREDICTION",
+      "result": "pass",
+      "evidence": [
+        {
+          "path": "derived/holdout_results.json",
+          "sha256": "0d00ad513a9b5423aa7aa923115dd484cfef5be5eff367a7678b64d8cabad869",
+          "description": "Blind CPI/rank evidence and one-at-a-time architecture contrasts"
+        },
+        {
+          "path": "derived/strict_seal.json",
+          "sha256": "11609a17a420b9edc2035a3184bb2f045f9d963c6bc724ec39794d78723ca9e4",
+          "description": "Both prior heads sealed before any new O3 timing"
+        }
+      ]
+    },
+    {
+      "id": "P4_HUFF_ONE_THREE_LABEL_ADAPTATION",
+      "result": "pass",
+      "evidence": [
+        {
+          "path": "derived/holdout_results.json",
+          "sha256": "0d00ad513a9b5423aa7aa923115dd484cfef5be5eff367a7678b64d8cabad869",
+          "description": "Blind CPI/rank evidence and one-at-a-time architecture contrasts"
+        },
+        {
+          "path": "derived/adapted_seal.json",
+          "sha256": "ca66befd589cb3391182225c74ed54667d9c3f997020f4c07a18a39419f27c5a",
+          "description": "Retained original analytical path and isolated anchors"
+        }
+      ]
+    },
+    {
+      "id": "P4_HUFF_TAIL_INPUT",
+      "result": "not_run",
+      "evidence": [
+        {
+          "path": "derived/capture_exclusions.json",
+          "sha256": "7b1a52722ef21476884fcac90bf620b872b33f1c9592ec2d9b85601434342740",
+          "description": "Original 192-byte input hit the frozen functional trace limit"
+        }
+      ]
+    },
+    {
+      "id": "P4_CONCORDE_AUTHOR_MATCH",
+      "result": "blocked",
+      "evidence": [],
+      "limitation": "Unavailable matched original Concorde, ARM N1/TAO implementation and labels."
+    }
+  ],
+  "science_claims": [
+    {
+      "claim": "Three prespecified labels reduce MAPE on the untouched Huffman input relative to the 72-label head.",
+      "status": "supported",
+      "evidence_ids": [
+        "P4_HUFF_ONE_THREE_LABEL_ADAPTATION"
+      ]
+    }
+  ],
+  "blockers": [
+    "Author-matched reference environment unavailable",
+    "huff_tail reached the frozen 120000-snapshot functional limit"
+  ],
+  "costs": {
+    "wall_time_s": 24.900204999999993,
+    "architectural_runs": 20,
+    "rtl_runs": 0,
+    "synthesis_runs": 0
+  },
+  "next_steps": [
+    "Reaudit the isolated-IPC CDF encoding at low resource demand with frozen model controls",
+    "Qualify a second untouched input under a separately frozen small budget"
+  ]
+}

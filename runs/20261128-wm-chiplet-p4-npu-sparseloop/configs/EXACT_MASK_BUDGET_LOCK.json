@@ -1,0 +1,12 @@
+{
+  "scope": "Same official Timeloop revision and fixed masks, compiler optimized build for the existing exact-mask subset",
+  "trigger": "The prior archived -O0 binary left the independent real mask subqueue pending after the five paper core groups completed. Use the original SCons optimized mode; preserve every existing run log and compare exact report counters.",
+  "new_compiles": 1,
+  "new_author_case_launches_max": 5,
+  "uses_existing_total_maximum_model_calls": 145,
+  "concurrent_paper_workers_maximum": 2,
+  "compiler_workers_maximum": 1,
+  "wall_limit": null,
+  "retained_bytes": 268435456,
+  "scratch_bytes": 1073741824
+}

@@ -1,0 +1,17 @@
+# ISCA 2025 Concorde 小规模论文复现总表
+
+目标是在有限存储下验证论文的可运行功能路径、CPI 精度与泛化、速度和消融。现有结果来自按论文方法重建的公开 x86 环境，使用 QEMU 功能轨迹及公开 gem5 v24.1.0.2 O3。作者同版程序、源码许可、参考模拟器、权重及 ARM N1／TAO 数据仍未核实。MIT 机构库的官方存档这次返回 HTTP 429，ZIP 内容未知。 [正式论文](https://dspace.mit.edu/entities/publication/57d54507-bbb8-4968-9e38-d6422ca39dac) · [作者制品历史核查](../20261127-wm-chiplet-p4-concorde/sources/SOURCES.md) · [本次存档核查](../20261128-wm-chiplet-p4-concorde-mit-deposit/derived/mit_deposit_inventory.json)
+
+| 论文内容 | 公开小规模结果 | 论文复现缺口 |
+| --- | --- | --- |
+| §3–4 轨迹、解析与融合 | 功能轨迹、依赖、缓存顺序回放、ROB、负载和存储队列、流水带宽、分支及窗口 IPC。输入 3,873 列，按论文结构和相对误差训练。已实测 TAGE 和开启步幅预取。顺序分支提交的回移修正完成 28 个匹配点，26 个的误判数下降。 [公开方法](../20261127-wm-chiplet-p4-concorde-paper-repro/sources/PUBLIC_PROTOCOL.md) · [TAGE 与预取记录](../20261127-wm-chiplet-p4-concorde-paper-repro/derived/round_1_mechanisms.json) · [分支修正](../20261128-wm-chiplet-p4-concorde-branch-fix/phases/P4/PHASE_REPORT.md) | 仍缺作者各资源的精确配置实现、缓存特殊分配规则、相同功能和性能轨迹以及权重。 |
+| §5.1 CPI 与硬件排序 | 修正后的 400 窗口、56 点训练、主种子在已见程序换硬件 24 点上为 6.43% MAPE，8/8 选中最快设置。固定均衡 x86 10 点为 20.20%，严格留出 44 点为 42.49%。 [修正后实际结果](../20261128-wm-chiplet-p4-concorde-corrected-ablations/derived/paired_ablations.json) | 论文原测试 2.03% 与 ARM N1 的 3.5%、同平台 TAO 的 7.8% 尚无同口径实测。 [原实验](https://arxiv.org/html/2503.23076v1#S5.SS1) |
+| §5.1 速度 | 已有特征时，三个公开样例各自的融合查询相对 gem5 ROI 快 261–1,328 倍。把逐点冷解析纳入后三个样例都慢于其 ROI。计时覆盖原公开计算路径和原版本权重。 [原始速度记录](../20261127-wm-chiplet-p4-concorde-paper-repro/derived/paper_experiment_summary.json) | 论文用 100 万条指令区域，报告预计算后的查询加速超过 10 万倍。目标版本长区域和完整成本仍缺独立对照。 [原实验](https://arxiv.org/html/2503.23076v1#S5.SS1) |
+| §5.2.1 图 11 | 44 个留出点逐项重算，修正后 25 个 CPI 误差超过 10%。整条 x86 指令口径有 37 个高延迟比点，最长微操作口径为 9 个。 [分桶、逐点与 PDF](../20261128-wm-chiplet-p4-concorde-corrected-ablations/phases/P4/PHASE_REPORT.md) | 作者平台的时序口径与因果解释尚未复现。 |
+| §5.2.2 特征、窗口和容量 | 修正后特征消融在固定 24 点上为 39.56% → 10.36% → 8.79% → 6.43%。100／200／400 窗口和三种容量已用三种种子对照。在样本外，窗口和容量的效果随工作负载变化。 [配对消融](../20261128-wm-chiplet-p4-concorde-corrected-ablations/derived/paired_ablations.json) | 部分特征收益在公开例子上可复现，原文数值与跨工作负载稳健性仍待验证。 |
+| §5.2.3 预计算 | 冻结的 64 点逐点解析为 144.01 秒，预计算、保存、读入及首次查询合计 18.53 秒，特征和 CPI 全相等，约 7.77 倍。另完成 8 点量化网格。计时使用回移修正之前的分支输入。 [预计算成本与口径](../20261128-wm-chiplet-p4-concorde-precompute/phases/P4/PHASE_REPORT.md) | 论文 100 万条指令区域全网格和量化网格的预计算成本尚无同尺度参考。 |
+| §5.2.4–5 训练量与泛化 | 旧输入版本复做 14／28／56 标签训练、矩阵内核留出和少样本适配。独立执行 Dhrystone、HPCG 和 Huffman。当前修正输入的 Dhrystone 16 点在 200 条窗口的三种子平均误差为 23.94%，400 条为 87.88%。 [训练与留出](../20261127-wm-chiplet-p4-concorde-paper-repro/phases/P4/PHASE_REPORT.md) · [当前窗口对照](../20261128-wm-chiplet-p4-concorde-corrected-ablations/phases/P4/PHASE_REPORT.md) | 未观察到通用跨程序精度。训练规模和少样本与论文原区段数相差大。 |
+| §5.2.6 其他指标 | 104 个相同配置完成 7,007,044 个周期的占用采样，全部 system.* 统计对上旧数据。严格留出 44 点的 ROB 误差 50.16%，公开 gem5 Rename 至 IEW 链路误差 61.71%。 [原始数据与复算](phases/P4/PHASE_REPORT.md) | 私有 Rename Queue 统计口径未知，公开指标与作者 2.23% ROB／2.50% Rename Queue 精度仍有差距。 [原实验](https://arxiv.org/html/2503.23076v1#S5.SS2.SSS6) |
+| §6 Shapley 归因 | 现有两资源与三个公开三资源全组合可复算。修正后 72 点模型在 HPCG 给 ROB +0.0239 CPI，gem5 为 +3.5192 CPI。 [角点与变量证据](../20261128-wm-chiplet-p4-concorde-shapley/phases/P4/PHASE_REPORT.md) · [修正后的归因](../20261128-wm-chiplet-p4-concorde-branch-fix/derived/corrected_evaluation.json) | MSHR 未支持，Search3／N1／作者大规模归因未复现。 |
+
+完整作者原版复现仍需可运行制品、数据许可和参考配置。公共方法复现已有主要实验路径以及正负结果。留出的跨程序 CPI、ROB 占用、HPCG 资源归因都需要作为后续 CPU DSE 的独立检验，选型应继续以同配置参考仿真校验。 [阶段状态](phases/P4/phase_status.json) · [台账](cost_ledger.csv) · [命令](commands.log)

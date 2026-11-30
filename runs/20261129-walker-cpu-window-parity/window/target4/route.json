@@ -1,0 +1,36 @@
+{
+  "kind": "target",
+  "by_step_route": [
+    [
+      0,
+      "cpu",
+      1675
+    ],
+    [
+      0,
+      "npu",
+      170
+    ],
+    [
+      1,
+      "cpu",
+      1687
+    ],
+    [
+      1,
+      "npu",
+      170
+    ]
+  ],
+  "npu": {
+    "gemm_comparisons": 340,
+    "macro_block_count": 11370,
+    "arithmetic_subtile_count": 11370,
+    "gemms_out_of_tolerance": {},
+    "max_gemm_abs_diff": 0.00012969970703125,
+    "reference_fallback_calls": {}
+  },
+  "final_cpu_sampler_offset": 280,
+  "no_oracle_cpu_outputs": true,
+  "timing_scope": "native functional bridge only, cannot serve as gem5 timing or speedup"
+}

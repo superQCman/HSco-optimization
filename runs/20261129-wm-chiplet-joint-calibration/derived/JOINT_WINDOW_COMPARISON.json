@@ -1,0 +1,1161 @@
+{
+  "status": "independent_scoped_ordering_versus_component_reference",
+  "target_absolute_status": "uncalibrated",
+  "timebase_tick_Hz": 36000000000000,
+  "full_target_symbolic": "T_A=C+NPU_A, T_B=C+NPU_B; equal C cancels only under the frozen serialized policy.",
+  "legacy_CPU_proxy_s": 6.833773077333333,
+  "baseline": {
+    "A": {
+      "proxy_total_s": 11.430383998222222,
+      "npu_s": 4.596610920888889,
+      "step_proxy_ticks": [
+        18703188907000,
+        18703328191000,
+        18703328191000,
+        18703328191000,
+        18703328191000,
+        18703328191000,
+        18703328191000,
+        18703328191000,
+        18703328191000,
+        18703328191000,
+        18703328191000,
+        18703328191000,
+        18703328191000,
+        18703328191000,
+        18703328191000,
+        18703328191000,
+        2075497000,
+        18703328083000,
+        2075497000,
+        2075497000,
+        18703324279000,
+        2075497000,
+        2075497000,
+        18703324279000,
+        2075497000,
+        2075497000,
+        18703324279000,
+        18703328191000,
+        2075497000,
+        18703328083000,
+        2075497000,
+        2075497000
+      ]
+    },
+    "B": {
+      "proxy_total_s": 10.229985355555556,
+      "npu_s": 3.3962122782222224,
+      "step_proxy_ticks": [
+        16738900219000,
+        16739039503000,
+        16739039503000,
+        16739039503000,
+        16739039503000,
+        16739039503000,
+        16739039503000,
+        16739039503000,
+        16739039503000,
+        16739039503000,
+        16739039503000,
+        16739039503000,
+        16739039503000,
+        16739039503000,
+        16739039503000,
+        16739039503000,
+        2075497000,
+        16739039395000,
+        2075497000,
+        2075497000,
+        16739035591000,
+        2075497000,
+        2075497000,
+        16739035591000,
+        2075497000,
+        2075497000,
+        16739035591000,
+        16739039503000,
+        2075497000,
+        16739039395000,
+        2075497000,
+        2075497000
+      ]
+    }
+  },
+  "trace_sha256": "1fab0d1180d154d364b3db59b7cad015b62e040ec01bf3e4c6018ba9b4eeb938",
+  "step_branch": [
+    {
+      "step": 0,
+      "path": "replan",
+      "reason": "episode_reset"
+    },
+    {
+      "step": 1,
+      "path": "replan",
+      "reason": "deviation_exceeded"
+    },
+    {
+      "step": 2,
+      "path": "replan",
+      "reason": "deviation_exceeded"
+    },
+    {
+      "step": 3,
+      "path": "replan",
+      "reason": "deviation_exceeded"
+    },
+    {
+      "step": 4,
+      "path": "replan",
+      "reason": "deviation_exceeded"
+    },
+    {
+      "step": 5,
+      "path": "replan",
+      "reason": "deviation_exceeded"
+    },
+    {
+      "step": 6,
+      "path": "replan",
+      "reason": "deviation_exceeded"
+    },
+    {
+      "step": 7,
+      "path": "replan",
+      "reason": "deviation_exceeded"
+    },
+    {
+      "step": 8,
+      "path": "replan",
+      "reason": "deviation_exceeded"
+    },
+    {
+      "step": 9,
+      "path": "replan",
+      "reason": "deviation_exceeded"
+    },
+    {
+      "step": 10,
+      "path": "replan",
+      "reason": "deviation_exceeded"
+    },
+    {
+      "step": 11,
+      "path": "replan",
+      "reason": "deviation_exceeded"
+    },
+    {
+      "step": 12,
+      "path": "replan",
+      "reason": "deviation_exceeded"
+    },
+    {
+      "step": 13,
+      "path": "replan",
+      "reason": "deviation_exceeded"
+    },
+    {
+      "step": 14,
+      "path": "replan",
+      "reason": "deviation_exceeded"
+    },
+    {
+      "step": 15,
+      "path": "replan",
+      "reason": "deviation_exceeded"
+    },
+    {
+      "step": 16,
+      "path": "reuse",
+      "reason": "reuse_suffix"
+    },
+    {
+      "step": 17,
+      "path": "replan",
+      "reason": "deviation_exceeded"
+    },
+    {
+      "step": 18,
+      "path": "reuse",
+      "reason": "reuse_suffix"
+    },
+    {
+      "step": 19,
+      "path": "reuse",
+      "reason": "reuse_suffix"
+    },
+    {
+      "step": 20,
+      "path": "replan",
+      "reason": "plan_exhausted"
+    },
+    {
+      "step": 21,
+      "path": "reuse",
+      "reason": "reuse_suffix"
+    },
+    {
+      "step": 22,
+      "path": "reuse",
+      "reason": "reuse_suffix"
+    },
+    {
+      "step": 23,
+      "path": "replan",
+      "reason": "plan_exhausted"
+    },
+    {
+      "step": 24,
+      "path": "reuse",
+      "reason": "reuse_suffix"
+    },
+    {
+      "step": 25,
+      "path": "reuse",
+      "reason": "reuse_suffix"
+    },
+    {
+      "step": 26,
+      "path": "replan",
+      "reason": "plan_exhausted"
+    },
+    {
+      "step": 27,
+      "path": "replan",
+      "reason": "deviation_exceeded"
+    },
+    {
+      "step": 28,
+      "path": "reuse",
+      "reason": "reuse_suffix"
+    },
+    {
+      "step": 29,
+      "path": "replan",
+      "reason": "deviation_exceeded"
+    },
+    {
+      "step": 30,
+      "path": "reuse",
+      "reason": "reuse_suffix"
+    },
+    {
+      "step": 31,
+      "path": "reuse",
+      "reason": "reuse_suffix"
+    }
+  ],
+  "configurations": {
+    "RoBaRaCoCh": {
+      "A": {
+        "analytical": {
+          "npu_by_step_ticks": [
+            7521492864000,
+            7521492864000,
+            7521492864000,
+            7521492864000,
+            7521492864000,
+            7521492864000,
+            7521492864000,
+            7521492864000,
+            7521492864000,
+            7521492864000,
+            7521492864000,
+            7521492864000,
+            7521492864000,
+            7521492864000,
+            7521492864000,
+            7521492864000,
+            1773552000,
+            7521492864000,
+            1773552000,
+            1773552000,
+            7521492864000,
+            1773552000,
+            1773552000,
+            7521492864000,
+            1773552000,
+            1773552000,
+            7521492864000,
+            7521492864000,
+            1773552000,
+            7521492864000,
+            1773552000,
+            1773552000
+          ],
+          "npu_total_ticks": 165490578528000,
+          "proxy_total_ticks": 411506409312000,
+          "weighted_stage_stats": {
+            "configuration": {
+              "events": 125130,
+              "service_ticks": 80083200000,
+              "fifo_wait_ticks": 0,
+              "edge_wait_ticks": 2035312000
+            },
+            "dram_read": {
+              "events": 125130,
+              "service_ticks": 36680449056000,
+              "fifo_wait_ticks": 1016169696000,
+              "edge_wait_ticks": 1968848000
+            },
+            "d2d_in": {
+              "events": 125130,
+              "service_ticks": 68488511310000,
+              "fifo_wait_ticks": 940971060000,
+              "edge_wait_ticks": 2903670000
+            },
+            "dma_read": {
+              "events": 125130,
+              "service_ticks": 91998414360000,
+              "fifo_wait_ticks": 696886560000,
+              "edge_wait_ticks": 2771160000
+            },
+            "array": {
+              "events": 125130,
+              "service_ticks": 86885086720000,
+              "fifo_wait_ticks": 0,
+              "edge_wait_ticks": 1196520000
+            },
+            "dma_write": {
+              "events": 125130,
+              "service_ticks": 7536807000000,
+              "fifo_wait_ticks": 12959425440000,
+              "edge_wait_ticks": 3172520000
+            },
+            "d2d_out": {
+              "events": 125130,
+              "service_ticks": 5636803770000,
+              "fifo_wait_ticks": 12569929020000,
+              "edge_wait_ticks": 2234700000
+            },
+            "dram_write": {
+              "events": 125130,
+              "service_ticks": 3159454464000,
+              "fifo_wait_ticks": 13299072000,
+              "edge_wait_ticks": 3122190000
+            }
+          }
+        },
+        "reference": {
+          "npu_by_step_ticks": [
+            8619014414736,
+            8619014414736,
+            8619014414736,
+            8619014414736,
+            8619014414736,
+            8619014414736,
+            8619014414736,
+            8619014414736,
+            8619014414736,
+            8619014414736,
+            8619014414736,
+            8619014414736,
+            8619014414736,
+            8619014414736,
+            8619014414736,
+            8619014414736,
+            1901331432,
+            8619014414736,
+            1901331432,
+            1901331432,
+            8619014414736,
+            1901331432,
+            1901331432,
+            8619014414736,
+            1901331432,
+            1901331432,
+            8619014414736,
+            8619014414736,
+            1901331432,
+            8619014414736,
+            1901331432,
+            1901331432
+          ],
+          "npu_total_ticks": 189637330438512,
+          "proxy_total_ticks": 435653161222512,
+          "weighted_stage_stats": {
+            "configuration": {
+              "events": 125130,
+              "service_ticks": 80083200000,
+              "fifo_wait_ticks": 0,
+              "edge_wait_ticks": 2342268496
+            },
+            "dram_read": {
+              "events": 125130,
+              "service_ticks": 59326375310928,
+              "fifo_wait_ticks": 1646603449920,
+              "edge_wait_ticks": 1778463536
+            },
+            "d2d_in": {
+              "events": 125130,
+              "service_ticks": 68488511310000,
+              "fifo_wait_ticks": 273760920000,
+              "edge_wait_ticks": 2514155616
+            },
+            "dma_read": {
+              "events": 125130,
+              "service_ticks": 91998414360000,
+              "fifo_wait_ticks": 736552200000,
+              "edge_wait_ticks": 2380950000
+            },
+            "array": {
+              "events": 125130,
+              "service_ticks": 86885086720000,
+              "fifo_wait_ticks": 0,
+              "edge_wait_ticks": 1401120000
+            },
+            "dma_write": {
+              "events": 125130,
+              "service_ticks": 7536807000000,
+              "fifo_wait_ticks": 24628521120000,
+              "edge_wait_ticks": 3585680000
+            },
+            "d2d_out": {
+              "events": 125130,
+              "service_ticks": 5636803770000,
+              "fifo_wait_ticks": 24175829700000,
+              "edge_wait_ticks": 1887000000
+            },
+            "dram_write": {
+              "events": 125130,
+              "service_ticks": 5469207546528,
+              "fifo_wait_ticks": 72962798832,
+              "edge_wait_ticks": 1522014912
+            }
+          }
+        },
+        "admitted_DDR": {
+          "read": false,
+          "write": false
+        },
+        "analytic_npu_signed_pct": -12.73312161412299,
+        "baseline_npu_signed_pct": -12.739758163989467,
+        "sram_KiB_per_tile": 480,
+        "work": {
+          "logical_batches": 41475,
+          "npu_ops": 3760,
+          "npu_macs": 510740666368,
+          "npu_blocks": 125130,
+          "read_B": 48666854304,
+          "write_B": 3972356352
+        },
+        "mapping": {
+          "effective_config_hash": "ee336e7633f114333c3dc67945151d04ccdfaec3dc91be437619f242525cb10d",
+          "hardware_hash": "681217917117be81ec6d2fad9d53004214ba9f537c6299828a7fd8dee8b3ee2f"
+        }
+      },
+      "B": {
+        "analytical": {
+          "npu_by_step_ticks": [
+            5556847296000,
+            5556847296000,
+            5556847296000,
+            5556847296000,
+            5556847296000,
+            5556847296000,
+            5556847296000,
+            5556847296000,
+            5556847296000,
+            5556847296000,
+            5556847296000,
+            5556847296000,
+            5556847296000,
+            5556847296000,
+            5556847296000,
+            5556847296000,
+            1773552000,
+            5556847296000,
+            1773552000,
+            1773552000,
+            5556847296000,
+            1773552000,
+            1773552000,
+            5556847296000,
+            1773552000,
+            1773552000,
+            5556847296000,
+            5556847296000,
+            1773552000,
+            5556847296000,
+            1773552000,
+            1773552000
+          ],
+          "npu_total_ticks": 122268376032000,
+          "proxy_total_ticks": 368284206816000,
+          "weighted_stage_stats": {
+            "configuration": {
+              "events": 63882,
+              "service_ticks": 40884480000,
+              "fifo_wait_ticks": 0,
+              "edge_wait_ticks": 953968000
+            },
+            "dram_read": {
+              "events": 63882,
+              "service_ticks": 24657736992000,
+              "fifo_wait_ticks": 1315685088000,
+              "edge_wait_ticks": 1090256000
+            },
+            "d2d_in": {
+              "events": 63882,
+              "service_ticks": 46086561630000,
+              "fifo_wait_ticks": 1202984460000,
+              "edge_wait_ticks": 1384614000
+            },
+            "dma_read": {
+              "events": 63882,
+              "service_ticks": 61911443160000,
+              "fifo_wait_ticks": 890071200000,
+              "edge_wait_ticks": 1056480000
+            },
+            "array": {
+              "events": 63882,
+              "service_ticks": 86885086720000,
+              "fifo_wait_ticks": 0,
+              "edge_wait_ticks": 753000000
+            },
+            "dma_write": {
+              "events": 63882,
+              "service_ticks": 7521854040000,
+              "fifo_wait_ticks": 394464240000,
+              "edge_wait_ticks": 947000000
+            },
+            "d2d_out": {
+              "events": 63882,
+              "service_ticks": 5611998330000,
+              "fifo_wait_ticks": 937353780000,
+              "edge_wait_ticks": 872460000
+            },
+            "dram_write": {
+              "events": 63882,
+              "service_ticks": 3071257344000,
+              "fifo_wait_ticks": 13299072000,
+              "edge_wait_ticks": 1413846000
+            }
+          }
+        },
+        "reference": {
+          "npu_by_step_ticks": [
+            6164231995152,
+            6164231995152,
+            6164231995152,
+            6164231995152,
+            6164231995152,
+            6164231995152,
+            6164231995152,
+            6164231995152,
+            6164231995152,
+            6164231995152,
+            6164231995152,
+            6164231995152,
+            6164231995152,
+            6164231995152,
+            6164231995152,
+            6164231995152,
+            1901331432,
+            6164231995152,
+            1901331432,
+            1901331432,
+            6164231995152,
+            1901331432,
+            1901331432,
+            6164231995152,
+            1901331432,
+            1901331432,
+            6164231995152,
+            6164231995152,
+            1901331432,
+            6164231995152,
+            1901331432,
+            1901331432
+          ],
+          "npu_total_ticks": 135632117207664,
+          "proxy_total_ticks": 381647947991664,
+          "weighted_stage_stats": {
+            "configuration": {
+              "events": 63882,
+              "service_ticks": 40884480000,
+              "fifo_wait_ticks": 0,
+              "edge_wait_ticks": 1156133392
+            },
+            "dram_read": {
+              "events": 63882,
+              "service_ticks": 40412991166416,
+              "fifo_wait_ticks": 2157068697696,
+              "edge_wait_ticks": 984900656
+            },
+            "d2d_in": {
+              "events": 63882,
+              "service_ticks": 46086561630000,
+              "fifo_wait_ticks": 324910260000,
+              "edge_wait_ticks": 1306235232
+            },
+            "dma_read": {
+              "events": 63882,
+              "service_ticks": 61911443160000,
+              "fifo_wait_ticks": 929625960000,
+              "edge_wait_ticks": 1295910000
+            },
+            "array": {
+              "events": 63882,
+              "service_ticks": 86885086720000,
+              "fifo_wait_ticks": 0,
+              "edge_wait_ticks": 688320000
+            },
+            "dma_write": {
+              "events": 63882,
+              "service_ticks": 7521854040000,
+              "fifo_wait_ticks": 4450048080000,
+              "edge_wait_ticks": 1011680000
+            },
+            "d2d_out": {
+              "events": 63882,
+              "service_ticks": 5611998330000,
+              "fifo_wait_ticks": 5364604080000,
+              "edge_wait_ticks": 1063320000
+            },
+            "dram_write": {
+              "events": 63882,
+              "service_ticks": 5061377220768,
+              "fifo_wait_ticks": 72962798832,
+              "edge_wait_ticks": 786386304
+            }
+          }
+        },
+        "admitted_DDR": {
+          "read": false,
+          "write": false
+        },
+        "analytic_npu_signed_pct": -9.852932661371794,
+        "baseline_npu_signed_pct": -9.856422996918756,
+        "sram_KiB_per_tile": 640,
+        "work": {
+          "logical_batches": 41475,
+          "npu_ops": 3760,
+          "npu_macs": 510740666368,
+          "npu_blocks": 63882,
+          "read_B": 32754237408,
+          "write_B": 3972356352
+        },
+        "mapping": {
+          "effective_config_hash": "8134deb7288dc105398f6ec1488bfa3b3812b9c1f3a30ac1a92a933ed055504d",
+          "hardware_hash": "5278907fb780a279f752f8df5532e9bcc8ca2afc7303909c8416e18b890e338a"
+        }
+      }
+    },
+    "MOP4CLXOR": {
+      "A": {
+        "analytical": {
+          "npu_by_step_ticks": [
+            7556155413048,
+            7556155413048,
+            7556155413048,
+            7556155413048,
+            7556155413048,
+            7556155413048,
+            7556155413048,
+            7556155413048,
+            7556155413048,
+            7556155413048,
+            7556155413048,
+            7556155413048,
+            7556155413048,
+            7556155413048,
+            7556155413048,
+            7556155413048,
+            1775256912,
+            7556155413048,
+            1775256912,
+            1775256912,
+            7556155413048,
+            1775256912,
+            1775256912,
+            7556155413048,
+            1775256912,
+            1775256912,
+            7556155413048,
+            7556155413048,
+            1775256912,
+            7556155413048,
+            1775256912,
+            1775256912
+          ],
+          "npu_total_ticks": 166253171656176,
+          "proxy_total_ticks": 412269002440176,
+          "weighted_stage_stats": {
+            "configuration": {
+              "events": 125130,
+              "service_ticks": 80083200000,
+              "fifo_wait_ticks": 0,
+              "edge_wait_ticks": 2242428528
+            },
+            "dram_read": {
+              "events": 125130,
+              "service_ticks": 37465934075856,
+              "fifo_wait_ticks": 1037849720688,
+              "edge_wait_ticks": 1805089440
+            },
+            "d2d_in": {
+              "events": 125130,
+              "service_ticks": 68488511310000,
+              "fifo_wait_ticks": 917997120000,
+              "edge_wait_ticks": 2882144016
+            },
+            "dma_read": {
+              "events": 125130,
+              "service_ticks": 91998414360000,
+              "fifo_wait_ticks": 696800880000,
+              "edge_wait_ticks": 2514180000
+            },
+            "array": {
+              "events": 125130,
+              "service_ticks": 86885086720000,
+              "fifo_wait_ticks": 0,
+              "edge_wait_ticks": 1298160000
+            },
+            "dma_write": {
+              "events": 125130,
+              "service_ticks": 7536807000000,
+              "fifo_wait_ticks": 13330084800000,
+              "edge_wait_ticks": 2991680000
+            },
+            "d2d_out": {
+              "events": 125130,
+              "service_ticks": 5636803770000,
+              "fifo_wait_ticks": 12939127740000,
+              "edge_wait_ticks": 2031210000
+            },
+            "dram_write": {
+              "events": 125130,
+              "service_ticks": 3161461506192,
+              "fifo_wait_ticks": 14599797696,
+              "edge_wait_ticks": 1376320608
+            }
+          }
+        },
+        "reference": {
+          "npu_by_step_ticks": [
+            7633891685376,
+            7633891685376,
+            7633891685376,
+            7633891685376,
+            7633891685376,
+            7633891685376,
+            7633891685376,
+            7633891685376,
+            7633891685376,
+            7633891685376,
+            7633891685376,
+            7633891685376,
+            7633891685376,
+            7633891685376,
+            7633891685376,
+            7633891685376,
+            1777122864,
+            7633891685376,
+            1777122864,
+            1777122864,
+            7633891685376,
+            1777122864,
+            1777122864,
+            7633891685376,
+            1777122864,
+            1777122864,
+            7633891685376,
+            7633891685376,
+            1777122864,
+            7633891685376,
+            1777122864,
+            1777122864
+          ],
+          "npu_total_ticks": 167963388306912,
+          "proxy_total_ticks": 413979219090912,
+          "weighted_stage_stats": {
+            "configuration": {
+              "events": 125130,
+              "service_ticks": 80083200000,
+              "fifo_wait_ticks": 0,
+              "edge_wait_ticks": 2603998976
+            },
+            "dram_read": {
+              "events": 125130,
+              "service_ticks": 39211633768032,
+              "fifo_wait_ticks": 1077262260624,
+              "edge_wait_ticks": 1579880800
+            },
+            "d2d_in": {
+              "events": 125130,
+              "service_ticks": 68488511310000,
+              "fifo_wait_ticks": 878332140000,
+              "edge_wait_ticks": 2781590544
+            },
+            "dma_read": {
+              "events": 125130,
+              "service_ticks": 91998414360000,
+              "fifo_wait_ticks": 696770520000,
+              "edge_wait_ticks": 3042450000
+            },
+            "array": {
+              "events": 125130,
+              "service_ticks": 86885086720000,
+              "fifo_wait_ticks": 0,
+              "edge_wait_ticks": 1026680000
+            },
+            "dma_write": {
+              "events": 125130,
+              "service_ticks": 7536807000000,
+              "fifo_wait_ticks": 14165483760000,
+              "edge_wait_ticks": 3104760000
+            },
+            "d2d_out": {
+              "events": 125130,
+              "service_ticks": 5636803770000,
+              "fifo_wait_ticks": 13774347180000,
+              "edge_wait_ticks": 2523420000
+            },
+            "dram_write": {
+              "events": 125130,
+              "service_ticks": 3164533697952,
+              "fifo_wait_ticks": 14858232048,
+              "edge_wait_ticks": 1617114528
+            }
+          }
+        },
+        "admitted_DDR": {
+          "read": true,
+          "write": true
+        },
+        "analytic_npu_signed_pct": -1.0182079963825141,
+        "baseline_npu_signed_pct": -1.4797243494341528,
+        "sram_KiB_per_tile": 480,
+        "work": {
+          "logical_batches": 41475,
+          "npu_ops": 3760,
+          "npu_macs": 510740666368,
+          "npu_blocks": 125130,
+          "read_B": 48666854304,
+          "write_B": 3972356352
+        },
+        "mapping": {
+          "effective_config_hash": "ee336e7633f114333c3dc67945151d04ccdfaec3dc91be437619f242525cb10d",
+          "hardware_hash": "681217917117be81ec6d2fad9d53004214ba9f537c6299828a7fd8dee8b3ee2f"
+        }
+      },
+      "B": {
+        "analytical": {
+          "npu_by_step_ticks": [
+            5571139176504,
+            5571139176504,
+            5571139176504,
+            5571139176504,
+            5571139176504,
+            5571139176504,
+            5571139176504,
+            5571139176504,
+            5571139176504,
+            5571139176504,
+            5571139176504,
+            5571139176504,
+            5571139176504,
+            5571139176504,
+            5571139176504,
+            5571139176504,
+            1775256912,
+            5571139176504,
+            1775256912,
+            1775256912,
+            5571139176504,
+            1775256912,
+            1775256912,
+            5571139176504,
+            1775256912,
+            1775256912,
+            5571139176504,
+            5571139176504,
+            1775256912,
+            5571139176504,
+            1775256912,
+            1775256912
+          ],
+          "npu_total_ticks": 122582814452208,
+          "proxy_total_ticks": 368598645236208,
+          "weighted_stage_stats": {
+            "configuration": {
+              "events": 63882,
+              "service_ticks": 40884480000,
+              "fifo_wait_ticks": 0,
+              "edge_wait_ticks": 1007455536
+            },
+            "dram_read": {
+              "events": 63882,
+              "service_ticks": 25195193310672,
+              "fifo_wait_ticks": 1344253966704,
+              "edge_wait_ticks": 930729888
+            },
+            "d2d_in": {
+              "events": 63882,
+              "service_ticks": 46086561630000,
+              "fifo_wait_ticks": 1173120120000,
+              "edge_wait_ticks": 1453502736
+            },
+            "dma_read": {
+              "events": 63882,
+              "service_ticks": 61911443160000,
+              "fifo_wait_ticks": 890072640000,
+              "edge_wait_ticks": 1282620000
+            },
+            "array": {
+              "events": 63882,
+              "service_ticks": 86885086720000,
+              "fifo_wait_ticks": 0,
+              "edge_wait_ticks": 630240000
+            },
+            "dma_write": {
+              "events": 63882,
+              "service_ticks": 7521854040000,
+              "fifo_wait_ticks": 395687280000,
+              "edge_wait_ticks": 800480000
+            },
+            "d2d_out": {
+              "events": 63882,
+              "service_ticks": 5611998330000,
+              "fifo_wait_ticks": 965964780000,
+              "edge_wait_ticks": 1059030000
+            },
+            "dram_write": {
+              "events": 63882,
+              "service_ticks": 3105822353040,
+              "fifo_wait_ticks": 14599797696,
+              "edge_wait_ticks": 750225600
+            }
+          }
+        },
+        "reference": {
+          "npu_by_step_ticks": [
+            5594179387104,
+            5594179387104,
+            5594179387104,
+            5594179387104,
+            5594179387104,
+            5594179387104,
+            5594179387104,
+            5594179387104,
+            5594179387104,
+            5594179387104,
+            5594179387104,
+            5594179387104,
+            5594179387104,
+            5594179387104,
+            5594179387104,
+            5594179387104,
+            1777122864,
+            5594179387104,
+            1777122864,
+            1777122864,
+            5594179387104,
+            1777122864,
+            1777122864,
+            5594179387104,
+            1777122864,
+            1777122864,
+            5594179387104,
+            5594179387104,
+            1777122864,
+            5594179387104,
+            1777122864,
+            1777122864
+          ],
+          "npu_total_ticks": 123089717744928,
+          "proxy_total_ticks": 369105548528928,
+          "weighted_stage_stats": {
+            "configuration": {
+              "events": 63882,
+              "service_ticks": 40884480000,
+              "fifo_wait_ticks": 0,
+              "edge_wait_ticks": 1021175360
+            },
+            "dram_read": {
+              "events": 63882,
+              "service_ticks": 26115535686240,
+              "fifo_wait_ticks": 1390183884144,
+              "edge_wait_ticks": 862160896
+            },
+            "d2d_in": {
+              "events": 63882,
+              "service_ticks": 46086561630000,
+              "fifo_wait_ticks": 1127004300000,
+              "edge_wait_ticks": 1338588720
+            },
+            "dma_read": {
+              "events": 63882,
+              "service_ticks": 61911443160000,
+              "fifo_wait_ticks": 890256120000,
+              "edge_wait_ticks": 1420830000
+            },
+            "array": {
+              "events": 63882,
+              "service_ticks": 86885086720000,
+              "fifo_wait_ticks": 0,
+              "edge_wait_ticks": 625400000
+            },
+            "dma_write": {
+              "events": 63882,
+              "service_ticks": 7521854040000,
+              "fifo_wait_ticks": 395827200000,
+              "edge_wait_ticks": 939960000
+            },
+            "d2d_out": {
+              "events": 63882,
+              "service_ticks": 5611998330000,
+              "fifo_wait_ticks": 1011787920000,
+              "edge_wait_ticks": 1048320000
+            },
+            "dram_write": {
+              "events": 63882,
+              "service_ticks": 3107390783904,
+              "fifo_wait_ticks": 14858232048,
+              "edge_wait_ticks": 819861984
+            }
+          }
+        },
+        "admitted_DDR": {
+          "read": true,
+          "write": true
+        },
+        "analytic_npu_signed_pct": -0.411816114300001,
+        "baseline_npu_signed_pct": -0.6711167626851089,
+        "sram_KiB_per_tile": 640,
+        "work": {
+          "logical_batches": 41475,
+          "npu_ops": 3760,
+          "npu_macs": 510740666368,
+          "npu_blocks": 63882,
+          "read_B": 32754237408,
+          "write_B": 3972356352
+        },
+        "mapping": {
+          "effective_config_hash": "8134deb7288dc105398f6ec1488bfa3b3812b9c1f3a30ac1a92a933ed055504d",
+          "hardware_hash": "5278907fb780a279f752f8df5532e9bcc8ca2afc7303909c8416e18b890e338a"
+        }
+      }
+    }
+  },
+  "rank": {
+    "RoBaRaCoCh": {
+      "reference": {
+        "A_minus_B_ms": 1500.144811968,
+        "A_rank_lower": false,
+        "B_rank_lower": true,
+        "B_lower_npu_pct": 28.478155174388856,
+        "B_lower_combined_legacy_CPU_proxy_pct": 12.396378136979608
+      },
+      "analytical": {
+        "A_minus_B_ms": 1200.616736,
+        "A_rank_lower": false,
+        "B_rank_lower": true,
+        "B_lower_npu_pct": 26.11762124493816,
+        "B_lower_combined_legacy_CPU_proxy_pct": 10.50340930734553
+      },
+      "ranking_agrees": true,
+      "analytical_gap_signed_pct": -19.966610795064334,
+      "old_gap_signed_pct": -19.981148947087636
+    },
+    "MOP4CLXOR": {
+      "reference": {
+        "A_minus_B_ms": 1246.490848944,
+        "A_rank_lower": false,
+        "B_rank_lower": true,
+        "B_lower_npu_pct": 26.716340396746666,
+        "B_lower_combined_legacy_CPU_proxy_pct": 10.839594958540541
+      },
+      "analytical": {
+        "A_minus_B_ms": 1213.065477888,
+        "A_rank_lower": false,
+        "B_rank_lower": true,
+        "B_lower_npu_pct": 26.26738291301989,
+        "B_lower_combined_legacy_CPU_proxy_pct": 10.592685102563578
+      },
+      "ranking_agrees": true,
+      "analytical_gap_signed_pct": -2.681557677243851,
+      "old_gap_signed_pct": -3.697757293315229
+    }
+  },
+  "assumptions": {
+    "input_sha256": {
+      "runs/20261129-wm-chiplet-joint-calibration/configs/STORAGE_REFERENCE_LOCK.json": "9faa3183eff33f0d054f59242864954487e1f0e8cb4d5316ea7e1178f058d1c8",
+      "runs/20261129-wm-chiplet-joint-calibration/derived/WINDOW_NEUTRAL_WORK.json": "ce88dbaa9719d05dba082b86d26a38f1ce7291d1e225c70764bdb116329b59df",
+      "runs/20261129-wm-chiplet-joint-calibration/derived/CPU_COMMON_PROXY.json": "4a996268221e17b724ae53e53e8ba44eb59a2b84e8042be2df2744fb33ec2122",
+      "runs/20261129-wm-chiplet-joint-calibration/derived/BASELINE_STORAGE_STRATA.json": "29800e821af2a32498c42d48303d8c670e4a6b2c1c0d459dd5675f3d9c84fd3a",
+      "runs/20261129-wm-chiplet-joint-calibration/derived/DDR_SERVICE_ERRORS.csv": "c8045ed48b6af7e6f96959e81bcb01c543b796bafdc7786e2c12bb0afc1dddd1",
+      "runs/20261129-wm-chiplet-joint-calibration/derived/DDR_SERVICE_ADMISSION.json": "e3bcab9d0a44f9694016648eef3555c37b9502cdb458d3a79d6826c46d3f6869",
+      "runs/20261128-wm-chiplet-p4-npu-sparseloop/derived/RTL_SERVICE_ERRORS.csv": "de9ee7ca3811358cb20ef843129c935d63d019fc34574d7243b45a1fb153b5da",
+      "runs/20261128-wm-chiplet-p4-npu-sparseloop/derived/SERVICE_ADMISSION.json": "aa44315b06c6d04422dad2ae8bf6772d570662ebd482bb112d5a3378fbf216b7",
+      "runs/20261129-wm-chiplet-joint-calibration/runtime/work/libddr_reference.so": "17bd60115288eca25eea5aea4f2533c522a2bf5f5051aafb5a66f458fa75f368",
+      "runs/20261129-wm-chiplet-joint-calibration/runtime/work/ramulator2-src/libramulator.so": "01035ccf16f6383c9dec43bec8307691345f85665aca6ed617ba8a5565d06636",
+      "runs/20261129-wm-chiplet-joint-calibration/tools/clocked_reference.py": "7402e1e06902a38fa79894315e29243b12b3f95407e0cf6b3c2227366190d860",
+      "runs/20261129-wm-chiplet-joint-calibration/tools/ddr_reference.cpp": "d822f53a1439e75358c8b7f2f96332f3a14abd80f3cb4e5cf772b18deb30f182",
+      "runs/20261129-wm-chiplet-joint-calibration/tools/score_ddr.py": "19e92e2078afc950e0787aae07fb68ad92cb45eeb33ccf2deb4734a27b273b30",
+      "runs/20261129-wm-chiplet-joint-calibration/tools/run_joint_window.py": "9a53651857e3f544f9bd962b97f14c2a30c3f5c4e47ee6ea4c1bddcfa242adee",
+      "runs/20261127-wm-chiplet-p3-replay/configs/effective_A.json": "a570acd3859a7f78b07f8b0f6e1f97575e1c647b5e00c7583766731c4a529a95",
+      "runs/20261128-wm-chiplet-p4-npu-sparseloop/derived/replay_A/evaluation_result.json": "a8fee7614943ff24b5bd9ffd213f895996d87e6dd1bd8945df6111de46be71c6",
+      "runs/20261127-wm-chiplet-p3-replay/configs/effective_B.json": "75eed9ad047b85b6c984def03e417f0b5ae21c49f7652926f57bdd4d68c9f919",
+      "runs/20261128-wm-chiplet-p4-npu-sparseloop/derived/replay_B/evaluation_result.json": "4589124375f0469cf06badbd9ce6b4cfb5d7377d2f7146e8c732cf6b4d3801a0"
+    },
+    "traversal": [
+      [
+        "RoBaRaCoCh",
+        "analytical",
+        "A"
+      ],
+      [
+        "RoBaRaCoCh",
+        "analytical",
+        "B"
+      ],
+      [
+        "RoBaRaCoCh",
+        "reference",
+        "A"
+      ],
+      [
+        "RoBaRaCoCh",
+        "reference",
+        "B"
+      ],
+      [
+        "MOP4CLXOR",
+        "analytical",
+        "A"
+      ],
+      [
+        "MOP4CLXOR",
+        "analytical",
+        "B"
+      ],
+      [
+        "MOP4CLXOR",
+        "reference",
+        "A"
+      ],
+      [
+        "MOP4CLXOR",
+        "reference",
+        "B"
+      ]
+    ],
+    "hardware": "One FIFO each for shared DMA, D2D and DRAM descriptors. Private array/configuration port per tile. Admission with SRAM lifetime carried from validated mapping. Operator boundaries reset local clock phase for both clocked paths.",
+    "external_memory": "Two stock DDR4-2933W address mappers, identical within each A/B comparison. Mixed row state sampled in selected full ops, all full-window reference recipe evaluations use isolated request costs.",
+    "reference": "RTL local array and DMA cycle data, stock memory completion, independent FIFO and edge schedule. Full graph summaries use grouping of deterministically identical, serially admitted recipes.",
+    "candidate": "Previously qualified nominal local analytical mechanisms. Replace DDR service only in address-policy/direction pairs that passed the frozen 5% isolated heldout gate. D2D service is analytical context in both paths.",
+    "error_metric": "Candidate-minus-reference divided by reference. Report NPU-only window errors, Step and representative operation/span errors. Absolute full-window is symbolic C + NPU; optional legacy common CPU proxy never scores as a reference.",
+    "full_target_gate": "Cross-check mapping rank in both tested DDR layouts. Full target silicon and absolute CPU timing remain independent evidence gaps.",
+    "no_online_policy": true
+  },
+  "measured_backend_64B_requests": 1298602,
+  "warm_compared_independent_recipes": [
+    "04a13813b31333c1e76d",
+    "a8736285e22a09bea9cd",
+    "c60dbb1844e673f2a251"
+  ],
+  "tested_direct_operator_variants": 6,
+  "full_evaluations": 8
+}

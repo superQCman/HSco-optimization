@@ -1,0 +1,127 @@
+{
+  "kind": "SQ32 simulated CPU timings for compiled recorded-shape continuous prefix; not full Walker planner/controller, not real external service latency",
+  "sim_exit_pass": false,
+  "functional_native_exact_emitted_byte_prefix": true,
+  "output_bytes": 5640,
+  "gem5_raw_output_sha256": "bea1e0ed5b079296fc8c6c67a470ecf55e8e878925fd9277cd1432984e872e2d",
+  "last_completed_mailbox_event": null,
+  "complete_through_e221": false,
+  "archived_source_anchored_requests": [],
+  "verified_e65_full_activation": null,
+  "verified_e65_action_columns": null,
+  "e65_SHA256": null,
+  "module_topk_exact_events": [
+    425,
+    690,
+    955,
+    1220,
+    1485,
+    1750
+  ],
+  "module_stochastic_verified_events": [
+    407,
+    672,
+    937,
+    1202,
+    1467,
+    1732
+  ],
+  "integrated_stochastic_verified_events": [],
+  "clock": {
+    "outer": null,
+    "completed_cpu_groups_cycles": 0,
+    "completed_mailbox_visibility_groups_cycles": 0,
+    "unassigned_marker_and_sample_export_gap_cycles": null,
+    "groups": {
+      "5407": {
+        "cycles": 3556,
+        "simulator_host_s": 0.004323724999999999,
+        "start_tick": 4160000,
+        "end_tick": 5938000
+      },
+      "5425": {
+        "cycles": 52034,
+        "simulator_host_s": 0.23081544199999998,
+        "start_tick": 6542000,
+        "end_tick": 32559000
+      },
+      "5672": {
+        "cycles": 2484,
+        "simulator_host_s": 0.011610726000000016,
+        "start_tick": 33051500,
+        "end_tick": 34293500
+      },
+      "5690": {
+        "cycles": 44847,
+        "simulator_host_s": 0.222221506,
+        "start_tick": 34441500,
+        "end_tick": 56865000
+      },
+      "5937": {
+        "cycles": 600,
+        "simulator_host_s": 0.009097306000000027,
+        "start_tick": 56958500,
+        "end_tick": 57258500
+      },
+      "5955": {
+        "cycles": 42478,
+        "simulator_host_s": 0.2121340839999999,
+        "start_tick": 57417000,
+        "end_tick": 78656000
+      },
+      "6202": {
+        "cycles": 621,
+        "simulator_host_s": 0.008449305999999934,
+        "start_tick": 78749500,
+        "end_tick": 79060000
+      },
+      "6220": {
+        "cycles": 44456,
+        "simulator_host_s": 0.22550186699999997,
+        "start_tick": 79205000,
+        "end_tick": 101433000
+      },
+      "6467": {
+        "cycles": 587,
+        "simulator_host_s": 0.007570839999999857,
+        "start_tick": 101528500,
+        "end_tick": 101822000
+      },
+      "6485": {
+        "cycles": 42165,
+        "simulator_host_s": 0.21226954900000017,
+        "start_tick": 101980500,
+        "end_tick": 123063000
+      },
+      "6732": {
+        "cycles": 572,
+        "simulator_host_s": 0.008920472000000235,
+        "start_tick": 123158500,
+        "end_tick": 123444500
+      },
+      "6750": {
+        "cycles": 42930,
+        "simulator_host_s": 0.2137738060000003,
+        "start_tick": 123603000,
+        "end_tick": 145068000
+      }
+    }
+  },
+  "native_outer_invariant_tsc_ticks_not_core_cycles": 72567782,
+  "feasibility": {
+    "two_step_uncompressed_raw_return_bytes": 361120512,
+    "ELF_file_cap_bytes": 33554432,
+    "separate_mailbox_file_cap_bytes": 16777216,
+    "compiled_ELF_bytes": 8425208,
+    "compiled_mailbox_bytes": 3846528,
+    "full_mish_elements": 75749888,
+    "full_mish_calls_by_shape": {
+      "1x256": 2,
+      "24x512": 20,
+      "512x512": 168,
+      "5x512x512": 24,
+      "1x512": 12
+    },
+    "limits": "Raw return size assumes uncompressed captured/replayed FP32 mailboxes. Not a universal ELF size lower bound; streaming shifts bytes, compression and coupled service unqualified."
+  }
+}

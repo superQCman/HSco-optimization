@@ -1,0 +1,11 @@
+# ISCA 2025 Concorde 小规模复现实验对照
+
+| 论文条目 | 当前工作区的实测证据 | 验收缺口 |
+| --- | --- | --- |
+| §3–4 功能与资源解析 | 已执行种子固定的原生功能轨迹、TAGE、开启步幅预取、逐资源 ROB／队列和窗口 IPC。本轮新增 Dhrystone 整数除法微分支与双档 ROB 分项核对。 [功能与预取](../20261128-wm-chiplet-p4-concorde-length-accuracy/REPRODUCTION_AUDIT.md) · [分项公式](../20261128-wm-chiplet-p4-concorde-resource-audit/phases/P4/PHASE_REPORT.md) · [本轮微分支](derived/dhr_micro_branch_parity.json) | 作者 DynamoRIO 流水线和权重等价性未证，gem5 适配器取指缓冲数量尚未绑定。 |
+| 图 5–8 CPI 精度、长度、N1 和 TAO | 公开的已见程序换配置、严格留出、长短模型均有实测。三种子长短平均 20.79% 和 24.18%。 [留出及长度](../20261128-wm-chiplet-p4-concorde-length-accuracy/phases/P4/PHASE_REPORT.md) · [修正特征后精度](../20261128-wm-chiplet-p4-concorde-corrected-ablations/phases/P4/PHASE_REPORT.md) | 原随机样本的 2.03%、长段的 1.75%、原 N1 和 TAO 参考分布未复现。 [论文 §5.1](https://arxiv.org/html/2503.23076v1#S5.SS1) |
+| 图 9 长程序抽样 | 公共 CoreMark、Huffbench、Dhrystone 均复用了真实连续轨迹。Dhrystone 核对 9,952 组抽样，参考区段抽样稳定，固定模型的绝对误差与排序仍相互独立。 [此前抽样](../20261128-wm-chiplet-p4-concorde-sampling/phases/P4/PHASE_REPORT.md) · [本轮](phases/P4/PHASE_REPORT.md) | 论文十条十亿指令 ARM N1 程序的 100 段抽样精度仍待复现。 |
+| 图 10 与 §5.2.3 速度和预处理 | 同一输入上测过温查询、冷解析、gem5 和多点共享表，百万指令温查询相对 gem5 约 1.93–1.95 万倍。已记冷解析总成本和细粒度用时。 [速度](../20261128-wm-chiplet-p4-concorde-speed-scale/phases/P4/PHASE_REPORT.md) · [共享表](../20261128-wm-chiplet-p4-concorde-precompute/phases/P4/PHASE_REPORT.md) | 原平台 168 微秒与百万指令平均超过 20 万倍未复现。 |
+| 图 11–14 误差尾部、消融、训练量与迁移 | 已实做流水线和延迟特征、分段尺寸、网络深度、标签量和程序组完全留出。公开样本的暖段训练能改善同程序新输入的稳态误差。Dhrystone 的暖段迁移对样本位置敏感。 [消融与尾部](../20261128-wm-chiplet-p4-concorde-corrected-ablations/phases/P4/PHASE_REPORT.md) · [训练量与适配](../20261128-wm-chiplet-p4-concorde-training-generalization/phases/P4/PHASE_REPORT.md) · [前轮冷暖对照](../20261128-wm-chiplet-p4-concorde-phase-coverage/phases/P4/PHASE_REPORT.md) | 论文规模和跨程序精度仍待独立验收，两个 Dhrystone ROB 点只提供一个变量的局部排序证据。 |
+| §5.2.6 与 §6 占用和资源归因 | 有 104 个公开 O3 占用点和两、三因素 Shapley 全组合原始记录，已追踪当前解析域和缺项。 [占用](../20261128-wm-chiplet-p4-concorde-occupancy/phases/P4/PHASE_REPORT.md) · [归因](../20261128-wm-chiplet-p4-concorde-shapley/phases/P4/PHASE_REPORT.md) | 原 Rename Queue 结构及其精度、作者 Search3／ARM N1 上的归因未复现。当前工具链 MSHR 和部分取指配置待证。 |
+| 作者原版证据 | 原论文、正式 DOI 与公开存档元数据可查。部件、输入和参考报告均有本地哈希。 [作者制品核查](../20261128-wm-chiplet-p4-concorde-phase-coverage/environment/UPSTREAM_METADATA.md) · [本轮清单](manifest.json) | 作者源码及许可证、原版模型、同版 gem5 派生模拟器和数据还未取得。 |

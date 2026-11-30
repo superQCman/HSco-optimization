@@ -1,0 +1,10 @@
+# ISCA 2025 Concorde 小规模复现验收
+
+| 论文条目 | 已完成的工作与实测证据 | 仍需验收 |
+| --- | --- | --- |
+| §3–4 功能、分支、步幅预取及资源解析 | 已执行原生 x86 功能轨迹，核对提交 PC、TAGE、步幅预取关闭与开启。ROB、执行窗口、访存队列与缓存有逐资源复算。 [功能验证](../20261128-wm-chiplet-p4-concorde-length-accuracy/REPRODUCTION_AUDIT.md) · [解析资源](../20261128-wm-chiplet-p4-concorde-resource-audit/phases/P4/PHASE_REPORT.md) · [分支修正](../20261128-wm-chiplet-p4-concorde-branch-fix/phases/P4/PHASE_REPORT.md) | 作者 DynamoRIO 实现和特征的逐列等价性仍待比对。取指缓冲数量与 MSHR 在当前解析和仿真中尚未同时绑定并验证。 |
+| 图 5–9 CPI 精度、泛化、轨迹长度及抽样 | 公开程序和不同微结构配置已做独立留出、长短段对照与抽样。短段留出平均误差 20.79%，长段为 24.18%。Dhrystone 已有百万指令和 9,952 组抽样复算。 [留出与长度](../20261128-wm-chiplet-p4-concorde-length-accuracy/phases/P4/PHASE_REPORT.md) · [抽样](../20261128-wm-chiplet-p4-concorde-dhr-transfer/REPRODUCTION_AUDIT.md) | 原论文的随机样本误差 2.03%、长段误差 1.75%、N1 和 TAO 以及十亿指令抽样结果仍未复现。 [论文 §5.1](https://arxiv.org/html/2503.23076v1#S5.SS1) |
+| 图 10–13 速度、预处理、消融、训练量 | 已计量同一输入下的温查询、冷解析及 gem5 执行，以及共享表预计算成本。百万指令本地温查询相对 gem5 约 1.93–1.95 万倍，另有特征组成、窗口大小、网络深度和训练量对照。 [速度](../20261128-wm-chiplet-p4-concorde-speed-scale/phases/P4/PHASE_REPORT.md) · [消融](../20261128-wm-chiplet-p4-concorde-corrected-ablations/phases/P4/PHASE_REPORT.md) · [训练量](../20261128-wm-chiplet-p4-concorde-training-generalization/phases/P4/PHASE_REPORT.md) | 论文报告的绝对时间和超过 20 万倍加速依赖原平台和实验条件，端到端成本需独立对照，现有温查询结果仅覆盖推理调用。 |
+| 图 14 少样本适配 | 复做 0、1、3 个适配标签的 30 组配对实验。一个标签大幅减少整段绝对 CPI 误差。三个标签下，30 组都排反了两档快慢。固定整数单元数的短轨迹配对已从归档独立复核，并留在训练外。 [本轮结果](phases/P4/PHASE_REPORT.md) · [上轮一标签报告](../20261128-wm-chiplet-p4-concorde-dhr-onboarding/phases/P4/PHASE_REPORT.md) | 混合配置覆盖和标签数量一起变化，效果需要等量单变量对照。程序高度重复，作者大量适配标签和全量训练误差基线未复现。 |
+| §5.2.6、§6 结构占用与资源归因 | 已测量实际 gem5 ROB 和重命名相关占用，并做小规模 Shapley 全组合分析。 [占用](../20261128-wm-chiplet-p4-concorde-occupancy/phases/P4/PHASE_REPORT.md) · [归因](../20261128-wm-chiplet-p4-concorde-shapley/phases/P4/PHASE_REPORT.md) | 原 Rename Queue 定义、论文平台和 Search3 的结果待验收。 |
+| 作者原版制品 | 正式论文和存档元数据可核查。此前 MIT ZIP 请求返回 429，本轮复用现有本地数据。 [存档核查](../20261128-wm-chiplet-p4-concorde-mit-deposit/derived/mit_deposit_inventory.json) · [本轮清单](manifest.json) | 作者源代码、配套权重、同版模拟器和原始标签未取得或验证。整体状态为部分复现。 |

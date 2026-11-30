@@ -1,0 +1,45 @@
+# Suggested caps, not a permission grant for unavailable compute or licenses.
+schema_version: "1.0"
+first_invocation:
+  allowed_phases: [P0, P1, P2, P3]
+  max_real_smoke_scenarios_per_workload: 1
+  max_hardware_configs: 4
+  max_architectural_smoke_runs: 8
+  max_cpu_workers: 4
+  max_concurrent_gpu_jobs: 1
+  max_concurrent_rtl_jobs: 1
+  full_synthesis_sweep_allowed: false
+  cloud_spending_allowed: false
+  global_dependency_upgrade_allowed: false
+  unlicensed_weight_download_allowed: false
+  assume_existing_credentials_authorized: false
+later_stage_proposals:
+  automatically_authorized: false
+  P4_max_calibration_microbenchmark_config_pairs: 24
+  P5_max_initial_rtl_variants: 2
+  P5_max_initial_stimulus_classes: 8
+  P6_gold_hardware_count: 8
+  P6_gold_software_templates: 2
+  P6_gold_trace_count: 2
+  P6_gold_architectural_runs: 32
+  independent_final_verification_budget: null
+heavy_job_limits:
+  derive_from_existing_scheduler_policy: true
+  wall_timeout_seconds: null
+  memory_limit_bytes: null
+  if_unset: do_not_launch_unbounded_heavy_job
+stop_rules:
+  on_budget_exhausted: stop_affected_queue_and_report
+  on_401_or_403: record_blocker_without_bypass_or_retry_loop
+  on_missing_model_mechanism: unsupported_not_zero
+  on_missing_ppa_evidence: performance_only_with_unknown_feasibility
+  on_failed_quality_check: exclude_from_valid_designs_and_record
+  on_no_observed_dynamic_effect: report_negative_evidence_do_not_fabricate
+  on_unverified_variable: freeze_or_remove_from_active_search
+artifacts:
+  root: runs
+  preserve_raw_logs: true
+  preserve_effective_config: true
+  preserve_model_versions: true
+  redact_secrets: true
+  overwrite_prior_results: false

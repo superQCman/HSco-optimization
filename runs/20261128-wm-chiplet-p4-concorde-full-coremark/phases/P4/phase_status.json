@@ -1,0 +1,155 @@
+{
+  "schema_version": "1.0",
+  "run_id": "20261128-wm-chiplet-p4-concorde-full-coremark",
+  "phase": "P4",
+  "status": "partial",
+  "scope": "Complete upstream CoreMark execution, one 2 KiB performance iteration, and verification of the bounded trace prerequisite.",
+  "gates": [
+    {
+      "id": "COREMARK_OFFICIAL_CRC",
+      "result": "pass",
+      "limitation": "One iteration is a correctness and CPI input, below the official score duration.",
+      "evidence": [
+        {
+          "path": "derived/binary_identity.json",
+          "sha256": "d48ef7f2575c6ff1e3cfb3ac779ab1587b1af7fa208df4901f0bf2c34aa421f8",
+          "description": "binary_identity.json"
+        },
+        {
+          "path": "raw/P4/native_official_posix.log",
+          "sha256": "275993e81498e25a470bf7b53a3399ec0f5db87896c068bd4c41c34b257529c9",
+          "description": "native_official_posix.log"
+        },
+        {
+          "path": "raw/P4/native_coremark_roi.log",
+          "sha256": "275993e81498e25a470bf7b53a3399ec0f5db87896c068bd4c41c34b257529c9",
+          "description": "native_coremark_roi.log"
+        }
+      ]
+    },
+    {
+      "id": "COMPLETE_ATOMIC_AND_TAGE",
+      "result": "pass",
+      "limitation": null,
+      "evidence": [
+        {
+          "path": "derived/atomic_full_mark.json",
+          "sha256": "f4fac7ec0545267f4fe37b134d1a9338a4c4899b05bc5b020a0e1e39f400d2ce",
+          "description": "atomic_full_mark.json"
+        },
+        {
+          "path": "derived/verification.json",
+          "sha256": "a57b46d4188a1f5117bdd693cd5d4cfb869ebcb7bce9f711b1825c15161f189a",
+          "description": "verification.json"
+        }
+      ]
+    },
+    {
+      "id": "NATIVE_OPERAND_ADAPTER",
+      "result": "pass",
+      "limitation": "Checks all captured native instructions, with no assertion about uncaptured instructions.",
+      "evidence": [
+        {
+          "path": "derived/native_operand_audit.json",
+          "sha256": "cc81c7c4f2dfad8fc470d478c81c12007c54cbb402edaee914d64d72c33e0c15",
+          "description": "native_operand_audit.json"
+        }
+      ]
+    },
+    {
+      "id": "COMPLETE_NATIVE_ROI",
+      "result": "fail",
+      "limitation": "The frozen native trace window ended before roi_end.",
+      "evidence": [
+        {
+          "path": "derived/trace_coverage_audit.json",
+          "sha256": "f5613dc74b34711cc1c81466beb6f7137994b00b2377c9febc06323319ca14b6",
+          "description": "trace_coverage_audit.json"
+        }
+      ]
+    },
+    {
+      "id": "INDEPENDENT_COMPLETE_QEMU",
+      "result": "fail",
+      "limitation": "The raw limit was reached, and QEMU TB chaining prevents full instruction interpretation of this trace.",
+      "evidence": [
+        {
+          "path": "derived/trace_coverage_audit.json",
+          "sha256": "f5613dc74b34711cc1c81466beb6f7137994b00b2377c9febc06323319ca14b6",
+          "description": "trace_coverage_audit.json"
+        }
+      ]
+    },
+    {
+      "id": "COREMARK_O3_AND_CPI",
+      "result": "not_run",
+      "limitation": "The full native trace is a prerequisite of the frozen prediction and scoring protocol.",
+      "evidence": [
+        {
+          "path": "configs/GRID.json",
+          "sha256": "ff5d17d85cabf61859df8e27cc089a5d15ceac6cf225c0518f44247298d3b89f",
+          "description": "GRID.json"
+        }
+      ]
+    }
+  ],
+  "science_claims": [
+    {
+      "claim": "All five upstream CRC values agree across the POSIX control, ROI ELF and full gem5 Atomic replay.",
+      "status": "supported",
+      "evidence_ids": [
+        "COREMARK_OFFICIAL_CRC",
+        "COMPLETE_ATOMIC_AND_TAGE"
+      ]
+    },
+    {
+      "claim": "The acquired native trace covers all of the measured CoreMark instruction interval.",
+      "status": "contradicted",
+      "evidence_ids": [
+        "COMPLETE_NATIVE_ROI"
+      ]
+    },
+    {
+      "claim": "The previously observed CoreMark matrix CPI accuracy transfers to complete CoreMark.",
+      "status": "inconclusive",
+      "evidence_ids": [
+        "COREMARK_O3_AND_CPI"
+      ]
+    }
+  ],
+  "blockers": [
+    "The capture queue exhausted its frozen attempts and did not acquire the ROI tail.",
+    "The authors' original Concorde implementation and private timing labels remain unavailable."
+  ],
+  "costs": {
+    "wall_time_s": 106.928904,
+    "architectural_runs": 1,
+    "rtl_runs": 0,
+    "synthesis_runs": 0,
+    "o3_runs": 0,
+    "model_fits": 0,
+    "compile_attempts": 4,
+    "successful_compiles": 3,
+    "native_controls": 2,
+    "qemu_captures": 1,
+    "dynamorio_captures": 1,
+    "new_download_bytes": 0,
+    "new_checkpoints": 0,
+    "wall_time_limit_seconds": null,
+    "retention_limit_bytes": 16777216,
+    "command_exit_failures": [
+      "build_and_check_full_coremark",
+      "compile_coremark_roi",
+      "build_and_check_full_coremark_retry",
+      "capture_coremark_qemu",
+      "verify_coremark_capture_coverage"
+    ],
+    "retained_allocated_bytes": 9973760,
+    "scratch_allocated_bytes": 0
+  },
+  "next_steps": [
+    "Freeze a compact native capture on the same archived ELF with a window informed by the full Atomic instruction count.",
+    "Stream DynamoRIO view from the binary archive; use QEMU nochain if obtaining independent per-instruction PCs.",
+    "After full trace parity, seal the reconstructed frozen Concorde models and measure the six O3 configurations."
+  ]
+}

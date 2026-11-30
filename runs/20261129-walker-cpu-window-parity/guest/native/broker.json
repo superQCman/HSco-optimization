@@ -1,0 +1,181 @@
+{
+  "kind": "native CPU substitute for NPU service; actual full guest request in, checkpoint FP64 accumulation rounded to FP32 out; no service timing claim",
+  "responses": {
+    "65": {
+      "M": 24,
+      "N": 512,
+      "K": 518,
+      "activation_object": 118,
+      "weight_object": 8,
+      "bias_object": 9,
+      "return_object": 119,
+      "request_full_sha256": "31466c33d9dc82e314363ce1fba75e54a732d114aa905de00895f29842d01a89",
+      "reply_full_sha256": "a01c69e9901d666ba918cd509b7c36b92cd1e8549dc0ec6a7f2b6720455fbe13"
+    },
+    "69": {
+      "M": 24,
+      "N": 512,
+      "K": 512,
+      "activation_object": 123,
+      "weight_object": 12,
+      "bias_object": 13,
+      "return_object": 124,
+      "request_full_sha256": "0d03f5f293f18d66bd55f446e5baabb87032607aebeb187a44e1bfbab5c880db",
+      "reply_full_sha256": "38b156ea7d42c7ef207ebb172428d1e634e7551047f49d2bd9afe6d59b4d72b4"
+    },
+    "73": {
+      "M": 24,
+      "N": 512,
+      "K": 512,
+      "activation_object": 128,
+      "weight_object": 16,
+      "bias_object": 17,
+      "return_object": 129,
+      "request_full_sha256": "d8da6667465467628b353ba5231dd9f8fabc3b2adc896e6c93eb7fbb75614313",
+      "reply_full_sha256": "8a50612f8ff176934ac1af27f9305ea7f6272113f402ebecf8674aad65c139fd"
+    },
+    "79": {
+      "M": 24,
+      "N": 512,
+      "K": 512,
+      "activation_object": 133,
+      "weight_object": 30,
+      "bias_object": 31,
+      "return_object": 134,
+      "request_full_sha256": "7df65c730f120037cae4de51dbdfbedda793a669e0c80cadeb44b6ca747e51dc",
+      "reply_full_sha256": "ae645b6b978c6bf9b86690d5442ebaeca208b59cc1d8dba2ed9cdad9b31ad130"
+    },
+    "83": {
+      "M": 24,
+      "N": 512,
+      "K": 512,
+      "activation_object": 138,
+      "weight_object": 34,
+      "bias_object": 35,
+      "return_object": 139,
+      "request_full_sha256": "be58dd73ed1d37d791c02368ee67de205471980575d19561c5094e86f547fd24",
+      "reply_full_sha256": "be38124b266e3c7a222370626527d6885445a4ac1e084f75e313a8db93aee4c2"
+    },
+    "87": {
+      "M": 24,
+      "N": 12,
+      "K": 512,
+      "activation_object": 143,
+      "weight_object": 38,
+      "bias_object": 39,
+      "return_object": 144,
+      "request_full_sha256": "f8cc90d8e292192a4ea25a81fb3a02fac86ad000f76925ac3338bf1fb148ac46",
+      "reply_full_sha256": "2b5bac698136793cea4553806ace76bd3d261ffb6f928d857f5a64653371e40a"
+    },
+    "124": {
+      "M": 24,
+      "N": 512,
+      "K": 518,
+      "activation_object": 175,
+      "weight_object": 8,
+      "bias_object": 9,
+      "return_object": 176,
+      "request_full_sha256": "c248357c73777871dc603f7869837971b7314b5eca3ce01365e2e0f2d3464406",
+      "reply_full_sha256": "d10e42d752c5f01013d7d408f65719a978b412c15078d32f71ba69067d346f87"
+    },
+    "128": {
+      "M": 24,
+      "N": 512,
+      "K": 512,
+      "activation_object": 180,
+      "weight_object": 12,
+      "bias_object": 13,
+      "return_object": 181,
+      "request_full_sha256": "7a889b8ba9160f444a345de273a930002ce0b42420f81c904fc7022f9f2bdcf6",
+      "reply_full_sha256": "f3daaa17c5b3b778b9ca80779df8191dba76d3ae4d803f13d3fb0b3a171d814b"
+    },
+    "132": {
+      "M": 24,
+      "N": 512,
+      "K": 512,
+      "activation_object": 185,
+      "weight_object": 16,
+      "bias_object": 17,
+      "return_object": 186,
+      "request_full_sha256": "e268468ff2a3dea46d2ceddef074817c4ff867d543657d6f61b08743d882bdfd",
+      "reply_full_sha256": "0bb66fe773765889bb8f05d760198dc8b71253e9f89ee4e3860350d94712290f"
+    },
+    "138": {
+      "M": 24,
+      "N": 512,
+      "K": 512,
+      "activation_object": 190,
+      "weight_object": 30,
+      "bias_object": 31,
+      "return_object": 191,
+      "request_full_sha256": "543e6ac31af56b94fe39a7887373892c0ce8956c1720bc7ed59f94a4ce3b68e3",
+      "reply_full_sha256": "b99a93a17509ecdf581c7e8129f1f641dfed9d8b262120b8feb6fca85311bab2"
+    },
+    "142": {
+      "M": 24,
+      "N": 512,
+      "K": 512,
+      "activation_object": 195,
+      "weight_object": 34,
+      "bias_object": 35,
+      "return_object": 196,
+      "request_full_sha256": "f232814df68d049bdc152d3fb719214ce92602d2b686a1bcfa57dc77e3be4039",
+      "reply_full_sha256": "308df6a5b1b6bfeacf827f1462bbf902ae83f85713b665a668bf8c08fd8459a6"
+    },
+    "146": {
+      "M": 24,
+      "N": 12,
+      "K": 512,
+      "activation_object": 200,
+      "weight_object": 38,
+      "bias_object": 39,
+      "return_object": 201,
+      "request_full_sha256": "17fc0a869c954e32b97e590b4f332ed409a8061c333c1110c62a1f15dffc2663",
+      "reply_full_sha256": "b9fbcd644293fe3bf9f4c4e553291716c70989bbf7e32210a5cf31e4c4b11630"
+    },
+    "200": {
+      "M": 512,
+      "N": 512,
+      "K": 518,
+      "activation_object": 241,
+      "weight_object": 20,
+      "bias_object": 21,
+      "return_object": 242,
+      "request_full_sha256": "282b766f571987245f701cb8fdb824b2059b0be9f9e84e27185b4ea2b135e618",
+      "reply_full_sha256": "a625725af9969d273daeac37bdea56f412cd1e39a8e84f33cf6234a5f5b5a72e"
+    },
+    "204": {
+      "M": 512,
+      "N": 512,
+      "K": 512,
+      "activation_object": 246,
+      "weight_object": 24,
+      "bias_object": 25,
+      "return_object": 247,
+      "request_full_sha256": "4653cd4907b48f45c997138a0cd09fe214172c55a53eb638cd8beda0d7579951",
+      "reply_full_sha256": "810cee14b12139402751ea77cc9c7647cd9147c9b9cd8814243757c2c9a70251"
+    },
+    "208": {
+      "M": 512,
+      "N": 101,
+      "K": 512,
+      "activation_object": 251,
+      "weight_object": 28,
+      "bias_object": 29,
+      "return_object": 252,
+      "request_full_sha256": "244026754cc7f77897f746b65548c4c619344336ce57a347b0000ac168d84e6c",
+      "reply_full_sha256": "5757b3ceeefd21db665ae9434fc030753042424de40cc9b886b75d5203072d4d"
+    },
+    "221": {
+      "M": 512,
+      "N": 512,
+      "K": 518,
+      "activation_object": 262,
+      "weight_object": 8,
+      "bias_object": 9,
+      "return_object": 263,
+      "request_full_sha256": "282b766f571987245f701cb8fdb824b2059b0be9f9e84e27185b4ea2b135e618",
+      "reply_full_sha256": "8edcb4fa66d1a5741599e78b9ca5728a1950c0a0c85711a10185c12a8d43f491"
+    }
+  }
+}

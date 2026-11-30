@@ -1,0 +1,223 @@
+{
+  "schema_version": "1.0",
+  "phase": "P3",
+  "run_id": "20261127-wm-chiplet-p3-replay",
+  "status": "passed",
+  "scope": "共享真实轨迹的两个模型级事件回放及独立事件流复算。时延未标定。",
+  "gates": [
+    {
+      "id": "A10",
+      "result": "pass",
+      "evidence": [
+        {
+          "path": "raw/P3/test_mechanisms.log",
+          "sha256": "cc249667ab696aa612a614a850ec7feb68dd64bc7f8b830668243b26a511ba32",
+          "description": "test_mechanisms.log"
+        }
+      ],
+      "limitation": null
+    },
+    {
+      "id": "A11",
+      "result": "pass",
+      "evidence": [
+        {
+          "path": "raw/P3/test_mechanisms.log",
+          "sha256": "cc249667ab696aa612a614a850ec7feb68dd64bc7f8b830668243b26a511ba32",
+          "description": "test_mechanisms.log"
+        },
+        {
+          "path": "raw/P3/verify_event_streams.log",
+          "sha256": "e4ee0d36c195213dbbb231b6958fe0e76f0b90635c8d53df716488349691225f",
+          "description": "verify_event_streams.log"
+        }
+      ],
+      "limitation": null
+    },
+    {
+      "id": "A12",
+      "result": "pass",
+      "evidence": [
+        {
+          "path": "raw/P3/test_mechanisms.log",
+          "sha256": "cc249667ab696aa612a614a850ec7feb68dd64bc7f8b830668243b26a511ba32",
+          "description": "test_mechanisms.log"
+        },
+        {
+          "path": "raw/P3/verify_event_streams.log",
+          "sha256": "e4ee0d36c195213dbbb231b6958fe0e76f0b90635c8d53df716488349691225f",
+          "description": "verify_event_streams.log"
+        }
+      ],
+      "limitation": null
+    },
+    {
+      "id": "A13",
+      "result": "pass",
+      "evidence": [
+        {
+          "path": "derived/PAIR_COMPARISON.json",
+          "sha256": "79038b491a0ed249c87435fd82128d942370f484ddaa45dcb9f2e58dc3ae5f06",
+          "description": "PAIR_COMPARISON.json"
+        },
+        {
+          "path": "raw/P3/verify_event_streams.log",
+          "sha256": "e4ee0d36c195213dbbb231b6958fe0e76f0b90635c8d53df716488349691225f",
+          "description": "verify_event_streams.log"
+        }
+      ],
+      "limitation": "Modeled address-independent memory"
+    },
+    {
+      "id": "A14",
+      "result": "pass",
+      "evidence": [
+        {
+          "path": "derived/PAIR_COMPARISON.json",
+          "sha256": "79038b491a0ed249c87435fd82128d942370f484ddaa45dcb9f2e58dc3ae5f06",
+          "description": "PAIR_COMPARISON.json"
+        },
+        {
+          "path": "raw/P2/td_capture/qualification.json",
+          "sha256": "ada3c44777b35f5658bf4c1a9fe8d4f6f9fcceff289a09cbd0b4f8a3ce179495",
+          "description": "qualification.json"
+        }
+      ],
+      "limitation": null
+    },
+    {
+      "id": "A15",
+      "result": "pass",
+      "evidence": [
+        {
+          "path": "raw/P3/test_mechanisms.log",
+          "sha256": "cc249667ab696aa612a614a850ec7feb68dd64bc7f8b830668243b26a511ba32",
+          "description": "test_mechanisms.log"
+        },
+        {
+          "path": "derived/PAIR_COMPARISON.json",
+          "sha256": "79038b491a0ed249c87435fd82128d942370f484ddaa45dcb9f2e58dc3ae5f06",
+          "description": "PAIR_COMPARISON.json"
+        },
+        {
+          "path": "raw/P3/verify_event_streams.log",
+          "sha256": "e4ee0d36c195213dbbb231b6958fe0e76f0b90635c8d53df716488349691225f",
+          "description": "verify_event_streams.log"
+        }
+      ],
+      "limitation": "Modeled communication queues"
+    },
+    {
+      "id": "A16",
+      "result": "pass",
+      "evidence": [
+        {
+          "path": "raw/P3/test_mechanisms.log",
+          "sha256": "cc249667ab696aa612a614a850ec7feb68dd64bc7f8b830668243b26a511ba32",
+          "description": "test_mechanisms.log"
+        },
+        {
+          "path": "raw/P3/verify_event_streams.log",
+          "sha256": "e4ee0d36c195213dbbb231b6958fe0e76f0b90635c8d53df716488349691225f",
+          "description": "verify_event_streams.log"
+        }
+      ],
+      "limitation": null
+    },
+    {
+      "id": "A17",
+      "result": "pass",
+      "evidence": [
+        {
+          "path": "derived/PAIR_COMPARISON.json",
+          "sha256": "79038b491a0ed249c87435fd82128d942370f484ddaa45dcb9f2e58dc3ae5f06",
+          "description": "PAIR_COMPARISON.json"
+        },
+        {
+          "path": "raw/P3/verify_event_streams.log",
+          "sha256": "e4ee0d36c195213dbbb231b6958fe0e76f0b90635c8d53df716488349691225f",
+          "description": "verify_event_streams.log"
+        }
+      ],
+      "limitation": null
+    },
+    {
+      "id": "A18",
+      "result": "pass",
+      "evidence": [
+        {
+          "path": "raw/P3/verify_event_streams.log",
+          "sha256": "e4ee0d36c195213dbbb231b6958fe0e76f0b90635c8d53df716488349691225f",
+          "description": "verify_event_streams.log"
+        },
+        {
+          "path": "workloads/tdmpc2_adarep/trace_audit.json",
+          "sha256": "a43abf0c44207953cd1fc6d5365951eab17f00939b6db7f85044b0375a07e834",
+          "description": "trace_audit.json"
+        }
+      ],
+      "limitation": "Offline replay with predecessor visibility gates"
+    },
+    {
+      "id": "A32",
+      "result": "pass",
+      "evidence": [
+        {
+          "path": "configs/BUDGET_LOCK.json",
+          "sha256": "04457fba724a6c90681d0dcbf483f7a56a7c166d071433611b3cf8c9bcb07e37",
+          "description": "BUDGET_LOCK.json"
+        },
+        {
+          "path": "derived/BUDGET_USED.json",
+          "sha256": "78ecdec72b325594c23e87b1119f6d8d2accb8cf136ec97404f2843a49bc4d4e",
+          "description": "BUDGET_USED.json"
+        }
+      ],
+      "limitation": null
+    },
+    {
+      "id": "P3-real-counterfactual-quality",
+      "result": "pass",
+      "evidence": [
+        {
+          "path": "raw/P2/td_capture/equivalence.json",
+          "sha256": "00d05c0be57b7d62257a98f0dd900a7174a5a099770dd3467313eb00f0c38a2e",
+          "description": "equivalence.json"
+        },
+        {
+          "path": "raw/P2/td_capture/qualification.json",
+          "sha256": "ada3c44777b35f5658bf4c1a9fe8d4f6f9fcceff289a09cbd0b4f8a3ce179495",
+          "description": "qualification.json"
+        },
+        {
+          "path": "derived/PAIR_COMPARISON.json",
+          "sha256": "79038b491a0ed249c87435fd82128d942370f484ddaa45dcb9f2e58dc3ae5f06",
+          "description": "PAIR_COMPARISON.json"
+        }
+      ],
+      "limitation": null
+    }
+  ],
+  "science_claims": [
+    {
+      "claim": "闭环功能门和声明模型范围内的事件守恒通过",
+      "status": "supported",
+      "evidence_ids": [
+        "P3-real-counterfactual-quality"
+      ]
+    }
+  ],
+  "blockers": [],
+  "costs": {
+    "wall_time_s": 142.689387,
+    "measured_host_cpu_s": 142.44,
+    "architectural_runs": 0,
+    "rtl_runs": 0,
+    "synthesis_runs": 0,
+    "gpu_allocation_s": 0,
+    "analytic_evaluations": 2
+  },
+  "next_steps": [
+    "按后续阶段预算取得独立局部标定数据"
+  ]
+}

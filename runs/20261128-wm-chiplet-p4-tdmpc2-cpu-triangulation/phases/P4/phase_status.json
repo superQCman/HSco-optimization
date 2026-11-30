@@ -1,0 +1,107 @@
+{
+  "schema_version": "1.0",
+  "phase": "P4",
+  "run_id": "20261128-wm-chiplet-p4-tdmpc2-cpu-triangulation",
+  "status": "partial",
+  "scope": "One requested CPU interval comparison is complete. Full P4 and WM design calibration require separate evidence.",
+  "gates": [
+    {
+      "id": "real_wm_operands",
+      "result": "pass",
+      "limitation": null,
+      "evidence": [
+        {
+          "path": "raw/P4/real_roi_provenance.json",
+          "sha256": "22e2a401ac6ef41decc2c55e8cf1c550289bb209e2cba6b486b31862dd760cbc",
+          "description": "Reproduction of CPU step 0 and actual LayerNorm tensors, independently validated arithmetic."
+        },
+        {
+          "path": "derived/arithmetic_parity.json",
+          "sha256": "11a8963dd9001bcbc45db51f0e4efa08098f605a5bcd8d867622128265df167d",
+          "description": "Reproduction of CPU step 0 and actual LayerNorm tensors, independently validated arithmetic."
+        }
+      ]
+    },
+    {
+      "id": "same_work_prospective_comparison",
+      "result": "pass",
+      "limitation": "Timing applies to the portable FP32 SSE2 row kernel.",
+      "evidence": [
+        {
+          "path": "derived/prediction_seal.json",
+          "sha256": "9a44b72531ec8cb9010b8c19d62f1f5afb0be6df8f9cd1ac338d5a5dee311568",
+          "description": "One public CPU O3 case paired to Xeon and a prospectively sealed forecast, binary, work and outputs qualified."
+        },
+        {
+          "path": "derived/THREE_WAY_COMPARISON.json",
+          "sha256": "a31244be89c6a4adbb064a1ed2cd4ebb24f56dd4c5f9b7aeefc20c49b86c66e9",
+          "description": "One public CPU O3 case paired to Xeon and a prospectively sealed forecast, binary, work and outputs qualified."
+        },
+        {
+          "path": "derived/gem5_reference.json",
+          "sha256": "22e1e32c9c02e58eb55c4eb35c2a4506a5ce21386b3628ef86702b06c432ca0a",
+          "description": "One public CPU O3 case paired to Xeon and a prospectively sealed forecast, binary, work and outputs qualified."
+        }
+      ]
+    },
+    {
+      "id": "native_timing_protocol",
+      "result": "pass",
+      "limitation": null,
+      "evidence": [
+        {
+          "path": "derived/xeon_reference.json",
+          "sha256": "65b04cbf80c1f1addae31f0bdf7ab7a3d078eb87e3b1bcb7dfb106c28d36dd60",
+          "description": "101 measured batches from the same kernel on Xeon, raw median and empty measurement."
+        },
+        {
+          "path": "raw/P4/native_intervals.csv",
+          "sha256": "9919c35e3a42e338e3addd1291e2a22de1b70f5e0a325404bb5614bc2fb4bc34",
+          "description": "101 measured batches from the same kernel on Xeon, raw median and empty measurement."
+        }
+      ]
+    },
+    {
+      "id": "illustrative_single_roi_relative_to_prior_5pct",
+      "result": "fail",
+      "limitation": "Prior 5 percent target defined on two grouped public benchmarks. This is one measured WM CPU configuration.",
+      "evidence": [
+        {
+          "path": "derived/THREE_WAY_COMPARISON.json",
+          "sha256": "a31244be89c6a4adbb064a1ed2cd4ebb24f56dd4c5f9b7aeefc20c49b86c66e9",
+          "description": "For this local full timing pair, absolute Concorde-vs-gem5 bias is above 5 percent."
+        }
+      ]
+    }
+  ],
+  "science_claims": [
+    {
+      "claim": "Actual Walker step 0 LayerNorm invocation input and exact ROI binary are paired over Concorde, gem5 and Xeon.",
+      "status": "supported",
+      "evidence_ids": [
+        "real_wm_operands",
+        "same_work_prospective_comparison",
+        "native_timing_protocol"
+      ]
+    },
+    {
+      "claim": "Concorde has at most five percent point error vs the proxy CPU on this interval.",
+      "status": "contradicted",
+      "evidence_ids": [
+        "illustrative_single_roi_relative_to_prior_5pct"
+      ]
+    }
+  ],
+  "blockers": [],
+  "costs": {
+    "wall_time_s": 103.264919,
+    "architectural_runs": 1,
+    "rtl_runs": 0,
+    "synthesis_runs": 0,
+    "host_native_samples": 101
+  },
+  "next_steps": [
+    "Measure store queue release and write service on the matched ROI. Reduce the native timer overhead before claiming physical target calibration.",
+    "Add an independent real CPU path on a reuse step, keeping the model and captured inputs frozen in advance."
+  ]
+}

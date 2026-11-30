@@ -1,0 +1,190 @@
+{
+  "sq": 32,
+  "clock_hz": 2000000000,
+  "period_ticks": 500,
+  "startup_tick": 0,
+  "exit_tick": 3087975000,
+  "exit_cause": "exiting with last active thread context",
+  "simulation_host_ns": 39556593345,
+  "markers": [
+    {
+      "kind": "workbegin",
+      "id": 0,
+      "tick": 728000,
+      "host_perf_counter_ns": 10639895079678185
+    },
+    {
+      "kind": "workbegin",
+      "id": 1,
+      "tick": 733000,
+      "host_perf_counter_ns": 10639895079782875
+    },
+    {
+      "kind": "workend",
+      "id": 1,
+      "tick": 3223000,
+      "host_perf_counter_ns": 10639895086437133
+    },
+    {
+      "kind": "workbegin",
+      "id": 2,
+      "tick": 3228000,
+      "host_perf_counter_ns": 10639895086589891
+    },
+    {
+      "kind": "workend",
+      "id": 2,
+      "tick": 5616000,
+      "host_perf_counter_ns": 10639895096791093
+    },
+    {
+      "kind": "workbegin",
+      "id": 3,
+      "tick": 5621000,
+      "host_perf_counter_ns": 10639895096906479
+    },
+    {
+      "kind": "workend",
+      "id": 3,
+      "tick": 38448000,
+      "host_perf_counter_ns": 10639895448701000
+    },
+    {
+      "kind": "workbegin",
+      "id": 4,
+      "tick": 38453000,
+      "host_perf_counter_ns": 10639895448879116
+    },
+    {
+      "kind": "workend",
+      "id": 4,
+      "tick": 42957000,
+      "host_perf_counter_ns": 10639895468574233
+    },
+    {
+      "kind": "workbegin",
+      "id": 5,
+      "tick": 42962000,
+      "host_perf_counter_ns": 10639895468752043
+    },
+    {
+      "kind": "workend",
+      "id": 5,
+      "tick": 175358000,
+      "host_perf_counter_ns": 10639896199412517
+    },
+    {
+      "kind": "workbegin",
+      "id": 6,
+      "tick": 175363000,
+      "host_perf_counter_ns": 10639896199587975
+    },
+    {
+      "kind": "workend",
+      "id": 6,
+      "tick": 277401000,
+      "host_perf_counter_ns": 10639896620930096
+    },
+    {
+      "kind": "workbegin",
+      "id": 7,
+      "tick": 277406000,
+      "host_perf_counter_ns": 10639896621112939
+    },
+    {
+      "kind": "workend",
+      "id": 7,
+      "tick": 1623749000,
+      "host_perf_counter_ns": 10639913425120098
+    },
+    {
+      "kind": "workbegin",
+      "id": 8,
+      "tick": 1623754000,
+      "host_perf_counter_ns": 10639913425307448
+    },
+    {
+      "kind": "workend",
+      "id": 8,
+      "tick": 1725794000,
+      "host_perf_counter_ns": 10639913850653352
+    },
+    {
+      "kind": "workbegin",
+      "id": 9,
+      "tick": 1725799000,
+      "host_perf_counter_ns": 10639913850843419
+    },
+    {
+      "kind": "workend",
+      "id": 9,
+      "tick": 3064647000,
+      "host_perf_counter_ns": 10639930186581478
+    },
+    {
+      "kind": "workbegin",
+      "id": 10,
+      "tick": 3064652000,
+      "host_perf_counter_ns": 10639930186796913
+    },
+    {
+      "kind": "workend",
+      "id": 10,
+      "tick": 3067317500,
+      "host_perf_counter_ns": 10639930198291316
+    },
+    {
+      "kind": "workbegin",
+      "id": 11,
+      "tick": 3067322500,
+      "host_perf_counter_ns": 10639930198434686
+    },
+    {
+      "kind": "workend",
+      "id": 11,
+      "tick": 3080071500,
+      "host_perf_counter_ns": 10639930307881683
+    },
+    {
+      "kind": "workend",
+      "id": 0,
+      "tick": 3080079500,
+      "host_perf_counter_ns": 10639930308099178
+    },
+    {
+      "kind": "workbegin",
+      "id": 12,
+      "tick": 3080194500,
+      "host_perf_counter_ns": 10639930308310732
+    },
+    {
+      "kind": "workend",
+      "id": 12,
+      "tick": 3080203500,
+      "host_perf_counter_ns": 10639930308451610
+    }
+  ],
+  "architecture": {
+    "l1i_kib": 32,
+    "l1d_kib": 32,
+    "l2_kib": 1024,
+    "llc_kib": 4096,
+    "rob": 112,
+    "load_queue": 35,
+    "store_queue": 32,
+    "int_issue": 4,
+    "fp_issue": 2,
+    "mem_issue": 2,
+    "loadstore_pipes": 2,
+    "load_pipes": 0,
+    "fetch_width": 5,
+    "decode_width": 5,
+    "rename_width": 5,
+    "commit_width": 5,
+    "fetch_buffers": 1,
+    "icache_fills": 4,
+    "predictor": "tage",
+    "prefetch": 0,
+    "l1d_mshrs": 8
+  }
+}

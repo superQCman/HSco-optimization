@@ -1,0 +1,9 @@
+{
+  "scope": "Functional repair development; seed 119 from reset, two natural steps. Not a blind trial. Do not resume 151.",
+  "mapping": "All non-GEMM ATen calls computed on x86 CPU; NPU functional boundaries use original profile-A tiled reference on live request, not archived results. GPU tensors can carry reconstructed values and views to preserve source device-facing API. Controller and environment consume target's own live outputs.",
+  "source": "Local pinned FP32 fixture, exact archive replay required for independent reference. No network.",
+  "functional_gates": {"initial_state": "exact", "reason_cursor_plan_steps":"exact", "actions_obs_rewards": "archived scenario atol=1e-4, rtol=1e-4 also report bitwise/exact discrepancies", "random_samples": "independent identical seed/offset consumption and sampling checks for every family", "selection": "exact indices on matched scores; also report live propagated choices (not interchangeable)", "source_operator_trace": "report name/shape/stride/index mismatches separately, no filtering divergent events"},
+  "cost_gates":"No cold-speed or absolute timing claim from native bridge. Do not run 10 full reference simulations until an independent complete executable is functionally qualified and the tested cost budget warrants it.",
+  "execution_limits":{"host_cpuset":"one of 27,28 (not concurrently claimed)","max_heavy_cpu_cores_all_tracks":2,"max_local_gpu_slots_all_tracks":2,"max_source_captures":1,"max_live_attempts_including_integration_debug":4,"timeout_sec_each":420,"memory_GiB":8,"raw_per_attempt_MiB":40,"max_full_target_gem5_starts_before_functional_gate":0},
+  "diagnostics":"Source-only reference artifacts may be used for scoring, never to supply computed CPU tensors, indices, branch decisions or NPU payloads in the live run. Score each attempt, including failures; changes require fresh output paths, do not overwrite. No blind seeds opened for debugging."
+}

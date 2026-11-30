@@ -1,0 +1,125 @@
+{
+  "starts_or_bytes": {
+    "gpu_jobs": {
+      "measured": 2,
+      "limit": 2
+    },
+    "cpu_o3": {
+      "measured": 4,
+      "limit": 6
+    },
+    "cpu_functional_capture_decode": {
+      "measured": 2,
+      "limit": 4
+    },
+    "cpu_guest_builds": {
+      "measured": 1,
+      "limit": 4
+    },
+    "cpu_models_builds": {
+      "measured": 2,
+      "limit": 3
+    },
+    "cpu_native": {
+      "measured": 1,
+      "limit": 1
+    },
+    "RTL_builds": {
+      "measured": 3,
+      "limit": 4
+    },
+    "RTL_runs": {
+      "measured": 3,
+      "limit": 6
+    },
+    "fresh_DDR_requests64B": {
+      "measured": 1295991,
+      "limit": 2000000
+    },
+    "window_evaluations": {
+      "measured": 6,
+      "limit": 6
+    },
+    "routine_RTL_source_payload_bytes": {
+      "measured": 23365824,
+      "limit": 67108864
+    },
+    "retained_bytes": {
+      "measured": 89438440,
+      "limit": 268435456
+    },
+    "scratch_bytes": {
+      "measured": 55855293,
+      "limit": 1073741824
+    }
+  },
+  "measured_host_wall_s_by_phase_sum_nonexclusive": {
+    "P2": {
+      "wall_time_s": 105.02568400000001,
+      "architectural_runs": 0,
+      "rtl_runs": 0,
+      "synthesis_runs": 0
+    },
+    "P3": {
+      "wall_time_s": 11.666371000000002,
+      "architectural_runs": 16,
+      "rtl_runs": 0,
+      "synthesis_runs": 0
+    },
+    "P4": {
+      "wall_time_s": 67.83357000000001,
+      "architectural_runs": 4,
+      "rtl_runs": 0,
+      "synthesis_runs": 0
+    },
+    "P5": {
+      "wall_time_s": 340.692054,
+      "architectural_runs": 0,
+      "rtl_runs": 3,
+      "synthesis_runs": 0
+    }
+  },
+  "wall_span_s": 1383.0,
+  "command_wall_sum_s": 525.2176789999999,
+  "wrapper_cpu_user_system_s": 431.46000000000004,
+  "max_wrapper_RSS_KiB": 389024,
+  "logged_jobs": 36,
+  "failed_technical_checks": {
+    "check_local_image": 1,
+    "build_cpu_model": 1,
+    "build_shared_rtl": 1
+  },
+  "wall_clock_limit": null,
+  "GPU_container_wall_s": {
+    "gpu_original_operands": 11.457389,
+    "gpu_new_walker": 81.182698
+  },
+  "GPU_device_hours_two_jobs": 0.025733357499999998,
+  "new_window_source_process_resources": {
+    "source_process_wall_s": 75.81619040854275,
+    "process_cpu_s": 79.10425699999999,
+    "process_peak_rss_kib": 1772800,
+    "torch_max_memory_allocated_bytes": 105572352,
+    "torch_max_memory_reserved_bytes": 136314880,
+    "device_global_vram_peak_bytes": null,
+    "passes_started": 3
+  },
+  "CPU_predict_and_seal_wall_s": 27.655514,
+  "CPU_precise_prediction_substages_ns": {
+    "preparing_cpu_work_ns": 674947315,
+    "legacy_continuous_schedules_host_ns": 241596701,
+    "new_continuous_schedules_host_ns": 241496646,
+    "backend_inputs_and_model_four_cases": 25070818616
+  },
+  "CPU_QEMU_and_untimed_decode_wall_s": 17.248091000000002,
+  "CPU_gem5_ROI_host_ns_all_four": 1512653364,
+  "CPU_gem5_command_wall_s_all_four": 6.694173,
+  "RTL_simulator_process_wall_ns": {
+    "tail_A": 1365758761.0,
+    "replan_A": 192473650743.0,
+    "replan_B": 134714986181.0
+  },
+  "six_window_evaluations_command_wall_s": 8.928876,
+  "scope": "Per-command wall times overlap. GPU wrappers are excluded from source compute attribution except measured separately in their logs. Phase timings and RTL spans use different scopes from one another. Final archive verification is packaging.",
+  "comparison_valid_for_P8_efficiency_claim": false
+}

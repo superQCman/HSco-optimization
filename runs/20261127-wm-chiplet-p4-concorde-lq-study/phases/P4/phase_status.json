@@ -1,0 +1,107 @@
+{
+  "schema_version": "1.0",
+  "phase": "P4",
+  "run_id": "20261127-wm-chiplet-p4-concorde-lq-study",
+  "status": "partial",
+  "scope": "Public x86 Concorde follow-up with independent Load Queue pairs and L1D MSHR intervention.",
+  "gates": [
+    {
+      "id": "P4_LQ_CONTROLLED_REFERENCE",
+      "result": "pass",
+      "evidence": [
+        {
+          "path": "derived/load_queue_study.json",
+          "description": "Sealed predictions and isolated queue/MSHR cycle differences",
+          "sha256": "f21d03671df38151dda340499e29e5a37507f8115922055bf4736902bcf5bd51"
+        },
+        {
+          "path": "raw/P4/gem5_archive_index.json",
+          "description": "Verified member hashes and raw timing archive",
+          "sha256": "0d995c8839b7d6a038506d1382b21b372603dba85d92b908b0b784aea0880c25"
+        }
+      ]
+    },
+    {
+      "id": "P4_LQ_BLIND_DIRECTION",
+      "result": "fail",
+      "evidence": [
+        {
+          "path": "derived/load_queue_study.json",
+          "description": "Sealed predictions and isolated queue/MSHR cycle differences",
+          "sha256": "f21d03671df38151dda340499e29e5a37507f8115922055bf4736902bcf5bd51"
+        }
+      ],
+      "limitation": "Both frozen predictors agree with 5 of 8 reference comparisons, counting exact ties."
+    },
+    {
+      "id": "P4_LQ_EXACT_FEATURE_REUSE",
+      "result": "pass",
+      "evidence": [
+        {
+          "path": "derived/exact_feature_reuse.json",
+          "description": "32 complete feature records checked against direct analysis",
+          "sha256": "f33b8c6be1dc96a1478a8884d11e9618590677658cd6580348377c1a704262ae"
+        }
+      ]
+    },
+    {
+      "id": "P4_FIGURE11_LOAD_SUBSET",
+      "result": "pass",
+      "evidence": [
+        {
+          "path": "derived/load_latency_tail.json",
+          "description": "Archived demand-load timing analogue for paper Figure 11",
+          "sha256": "d11ac2cc4371e864ecc6a754b548b884e1181d886f92f811a540d5360b787e60"
+        }
+      ]
+    },
+    {
+      "id": "P4_FIGURE11_ALL_INSTRUCTIONS",
+      "result": "not_run",
+      "evidence": [
+        {
+          "path": "derived/load_latency_tail.json",
+          "description": "Archived demand-load timing analogue for paper Figure 11",
+          "sha256": "d11ac2cc4371e864ecc6a754b548b884e1181d886f92f811a540d5360b787e60"
+        }
+      ],
+      "limitation": "Only aggregate demand-load execution timing was available in the archived stats."
+    },
+    {
+      "id": "P4_AUTHOR_MATCHED_REPRODUCTION",
+      "result": "blocked",
+      "evidence": [],
+      "limitation": "Matched Concorde source, labels and ARM N1/TAO environment remain unavailable."
+    }
+  ],
+  "science_claims": [
+    {
+      "claim": "For the archived workload, an isolated increase in L1D MSHRs reverses the queue-size performance direction in both cache bands.",
+      "status": "supported",
+      "evidence_ids": [
+        "P4_LQ_CONTROLLED_REFERENCE"
+      ]
+    },
+    {
+      "claim": "The frozen local Concorde predictor preserves queue-size performance direction on all held-out contrasts.",
+      "status": "contradicted",
+      "evidence_ids": [
+        "P4_LQ_BLIND_DIRECTION"
+      ]
+    }
+  ],
+  "blockers": [
+    "Matched author assets unavailable",
+    "Available gem5.fast has instruction tracing disabled"
+  ],
+  "costs": {
+    "wall_time_s": 22.708868,
+    "architectural_runs": 40,
+    "rtl_runs": 0,
+    "synthesis_runs": 0
+  },
+  "next_steps": [
+    "Obtain a storage-bounded gem5 per-instruction timing diagnostic for Figure 11",
+    "Validate CPI and attribution using a fresh public program family and fixed configurations"
+  ]
+}

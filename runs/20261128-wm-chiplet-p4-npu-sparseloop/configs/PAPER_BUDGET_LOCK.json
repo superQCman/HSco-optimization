@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "queue": "Sparseloop MICRO 2022 official artifact reproduction",
+  "goal": "Reproduce all five public experiment groups using supplied workloads, mappings or official mapper, ERT/ART, published baselines. Separate released artifact reproduction from independently replicated paper baselines.",
+  "author_revisions": {
+    "artifact": "de0374aa00fdf23c1fe5b0715ceb1cbada6d9661",
+    "infrastructure": "4a958cf1311609765179c1f5500ae19d44f0432f",
+    "timeloop": "1eb0fd0a62fea1f3df4580a1b6c7ae6238772fbb"
+  },
+  "paper_sweep": {
+    "figure_1_format_cases": 16,
+    "figure_12_reference_cases": 14,
+    "table_7_alexnet_layers": 5,
+    "figure_13_density_cases": 10,
+    "figure_15_model_cases": 96,
+    "total_primary": 141,
+    "maximum_model_calls": 145,
+    "maximum_mapper_calls": 16,
+    "maximum_mapper_build_attempts": 2,
+    "separate_figures_sparseloop_independent_reference": [
+      "Figure 12 released reference subset and reported normalized baseline",
+      "Table 7 published chip reference",
+      "Figure 13 paper baseline used by author scripts",
+      "Figure 15 released cases and reported baseline"
+    ]
+  },
+  "host": {
+    "cpu_affinity": [
+      29,
+      30,
+      31,
+      32
+    ],
+    "worker_processes_max": 2,
+    "per_process_virtual_bytes": 6442450944,
+    "wall_limit": null,
+    "downloads": 0,
+    "gpu_jobs": 0,
+    "rtl_jobs": 0,
+    "scratch_bytes": 1073741824,
+    "retained_bytes": 268435456
+  },
+  "acceptance": {
+    "exact_cycles_and_counters_from_author_release": "Check every available cycle, computation and data counter on unchanged fixed mappings. Any energy roundoff in artifact reports stays explicit. Reproduce reported trends on actual released points.",
+    "figure_13_ground_truth": "Use the authors' exact baseline and plot rounding/mask; also record unrounded APE.",
+    "paper_figure_11": "Record the artifact coverage gap if no SCNN validator and numerical reference are released with this artifact.",
+    "progress": "Proceed to the real physical fragment after scoring the paper queue. Freeze the fragment and A/B budgets separately before execution."
+  }
+}

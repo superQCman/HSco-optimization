@@ -1,0 +1,128 @@
+{
+  "schema_version": "1.0",
+  "phase": "P4",
+  "run_id": "20261128-wm-chiplet-p4-concorde-prefetch-timing",
+  "status": "partial",
+  "scope": "Cycle decomposition at two store queue sizes and frozen-head CPI and prefetch test on held-out public programs.",
+  "gates": [
+    {
+      "id": "PT1",
+      "result": "pass",
+      "evidence": [
+        {
+          "path": "derived/fp_timing_diagnosis.json",
+          "sha256": "7dfae1b1ad06f1d087d5fb18107383989f769cc357c0a6927893541f277f58ca",
+          "description": "fp_timing_diagnosis.json"
+        },
+        {
+          "path": "derived/store_drain_evidence.json",
+          "sha256": "20c4371785c0fedb7aeb3a1dffd78fc89aa81eae7734b8ecdb9486e47e959264",
+          "description": "store_drain_evidence.json"
+        },
+        {
+          "path": "derived/verification.json",
+          "sha256": "894b7a90ff1250e932aa050d933ac6b88ebaab64f7ce75cb5faa88bb4647367c",
+          "description": "verification.json"
+        }
+      ],
+      "limitation": null
+    },
+    {
+      "id": "PT2",
+      "result": "pass",
+      "evidence": [
+        {
+          "path": "derived/prediction_seal.json",
+          "sha256": "c930ddd9055d34b43350780376094fec45425a36918959dfce64318df3a2bf44",
+          "description": "prediction_seal.json"
+        },
+        {
+          "path": "derived/scored_holdouts.json",
+          "sha256": "c107533aed98ade2a6e3f78c6aab94cb0667a54c8daa9f4b626b309af22acd78",
+          "description": "scored_holdouts.json"
+        },
+        {
+          "path": "derived/feature_provenance.json",
+          "sha256": "1815332355a2e074598de1a2e4e39362677a18e09ba53cc34ad486e2e149fa52",
+          "description": "feature_provenance.json"
+        }
+      ],
+      "limitation": "Known floating-point-stream results are separated. Five held-out pairs include four with absolute cycle effects under 1%."
+    },
+    {
+      "id": "PT3",
+      "result": "fail",
+      "evidence": [
+        {
+          "path": "derived/scored_holdouts.json",
+          "sha256": "c107533aed98ade2a6e3f78c6aab94cb0667a54c8daa9f4b626b309af22acd78",
+          "description": "scored_holdouts.json"
+        }
+      ],
+      "limitation": "The absolute CPI error is high, especially on Huffbench. Seen-program queue interventions overpredict the improvement."
+    },
+    {
+      "id": "PT4",
+      "result": "blocked",
+      "evidence": [],
+      "limitation": "The author implementation, labels, checkpoints and contemporaneous private simulator remain unavailable."
+    }
+  ],
+  "science_claims": [
+    {
+      "claim": "For SQ128, −572 cycles to last loop retirement and +881 cycles waiting for the last store response account for +309 through workend.",
+      "status": "supported",
+      "evidence_ids": [
+        "PT1"
+      ]
+    },
+    {
+      "claim": "The two frozen heads retain held-out HPCG's prefetch direction and support the 1% material pair comparisons on the predeclared tiny panel.",
+      "status": "supported",
+      "evidence_ids": [
+        "PT2"
+      ]
+    },
+    {
+      "claim": "The frozen public heads reproduce the paper's small CPI error on the held-out program panel.",
+      "status": "contradicted",
+      "evidence_ids": [
+        "PT3"
+      ]
+    }
+  ],
+  "blockers": [
+    "No author-version code and license, matching training labels, checkpoints or original cycle reference."
+  ],
+  "costs": {
+    "wall_time_s": 116.49226,
+    "runner_user_and_kernel_cpu_seconds": 113.01000000000005,
+    "runner_cpu_time_includes_docker_daemon": false,
+    "architectural_runs": 11,
+    "o3_replays": 10,
+    "corrected_atomic_replays": 1,
+    "rtl_runs": 0,
+    "synthesis_runs": 0,
+    "analytical_passes": 12,
+    "frozen_PyTorch_inference_jobs": 1,
+    "archived_O3_references": 6,
+    "gem5_rebuilds": 0,
+    "local_read_only_listener_builds": 1,
+    "new_captures": 0,
+    "new_fits": 0,
+    "downloads": 0,
+    "gpu_jobs": 0,
+    "wall_clock_limit_seconds": null,
+    "max_observed_workspace_scratch_allocated_bytes": 610304,
+    "retained_before_seal_allocated_bytes": 1531904,
+    "retention_limit_bytes": 8388608,
+    "recovered_command_exits": {
+      "prepare_frozen_features": 1,
+      "score_prespecified_holdouts": 1
+    }
+  },
+  "next_steps": [
+    "Carry the proven CPI boundary and equivalent REP treatment into the existing Figure 14 public adaptation procedure, with fixed support and held-out samples.",
+    "Verify the original paper's results independently when authorized author artifacts are available."
+  ]
+}

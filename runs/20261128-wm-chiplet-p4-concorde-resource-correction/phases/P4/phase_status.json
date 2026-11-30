@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0",
+  "phase": "P4",
+  "run_id": "20261128-wm-chiplet-p4-concorde-resource-correction",
+  "status": "partial",
+  "scope": "Nonnegative resource correction on frozen HPCG holdout",
+  "gates": [
+    {
+      "id": "INDEPENDENT_SCORE_FROM_RAW_CYCLES",
+      "result": "pass",
+      "evidence": [
+        {
+          "path": "derived/scores.json",
+          "description": "scores.json",
+          "sha256": "a4484a3b10bee6fed425e07c94eb21263a5220be9efec1b74a686c772b17b503"
+        },
+        {
+          "path": "derived/prediction_seal.json",
+          "description": "prediction_seal.json",
+          "sha256": "8ff6aaed24fcaa2127adc3ec609fec1813517ca22631ea5e3fe40ac307b774a9"
+        }
+      ]
+    },
+    {
+      "id": "FIVE_PERCENT_ON_THIS_HOLDOUT",
+      "result": "pass",
+      "evidence": [
+        {
+          "path": "derived/scores.json",
+          "description": "scores.json",
+          "sha256": "a4484a3b10bee6fed425e07c94eb21263a5220be9efec1b74a686c772b17b503"
+        }
+      ]
+    }
+  ],
+  "science_claims": [
+    {
+      "claim": "The prespecified primary result is reproducible from stored predictions and reference cycles.",
+      "status": "supported",
+      "evidence_ids": [
+        "INDEPENDENT_SCORE_FROM_RAW_CYCLES"
+      ]
+    }
+  ],
+  "blockers": [
+    "Cross-workload CPI MAPE exceeds five percent. The original author artifacts and private reference platform are unavailable."
+  ],
+  "costs": {
+    "recorded_finished_jobs": 2,
+    "failed_jobs": [],
+    "top_level_job_wall_s": 2.430691,
+    "simulation_command_wall_s": 0,
+    "scratch_remaining": 0,
+    "allocated_at_audit": 122880,
+    "manifest_excludes_itself": true,
+    "wall_time_s": 2.430691,
+    "architectural_runs": 0,
+    "rtl_runs": 0,
+    "synthesis_runs": 0,
+    "wall_clock_limit": null,
+    "retained_cap_bytes": 3145728
+  },
+  "next_steps": [
+    "Check uop-level dependencies, execution-port demand and ROB pressure in the public CPU before a new independent evaluation."
+  ]
+}

@@ -1,0 +1,26 @@
+{"kind":"workbegin","id":5407,"tick":4160000,"scope_s":0.014741183}
+{"kind":"workend","id":5407,"tick":5938000,"scope_s":0.019064908}
+{"kind":"workbegin","id":5425,"tick":6542000,"scope_s":0.109260056}
+{"kind":"workend","id":5425,"tick":32559000,"scope_s":0.340075498}
+{"kind":"workbegin","id":5672,"tick":33051500,"scope_s":0.508681533}
+{"kind":"workend","id":5672,"tick":34293500,"scope_s":0.520292259}
+{"kind":"workbegin","id":5690,"tick":34441500,"scope_s":0.592993164}
+{"kind":"workend","id":5690,"tick":56865000,"scope_s":0.81521467}
+{"kind":"workbegin","id":5937,"tick":56958500,"scope_s":0.942164067}
+{"kind":"workend","id":5937,"tick":57258500,"scope_s":0.951261373}
+{"kind":"workbegin","id":5955,"tick":57417000,"scope_s":1.017688538}
+{"kind":"workend","id":5955,"tick":78656000,"scope_s":1.229822622}
+{"kind":"workbegin","id":6202,"tick":78749500,"scope_s":1.359451169}
+{"kind":"workend","id":6202,"tick":79060000,"scope_s":1.367900475}
+{"kind":"workbegin","id":6220,"tick":79205000,"scope_s":1.435245385}
+{"kind":"workend","id":6220,"tick":101433000,"scope_s":1.660747252}
+{"kind":"workbegin","id":6467,"tick":101528500,"scope_s":1.793284284}
+{"kind":"workend","id":6467,"tick":101822000,"scope_s":1.800855124}
+{"kind":"workbegin","id":6485,"tick":101980500,"scope_s":1.869170961}
+{"kind":"workend","id":6485,"tick":123063000,"scope_s":2.08144051}
+{"kind":"workbegin","id":6732,"tick":123158500,"scope_s":2.219115106}
+{"kind":"workend","id":6732,"tick":123444500,"scope_s":2.228035578}
+{"kind":"workbegin","id":6750,"tick":123603000,"scope_s":2.311542533}
+{"kind":"workend","id":6750,"tick":145068000,"scope_s":2.525316339}
+{"kind":"workbegin","id":6780,"tick":145163500,"scope_s":2.669232796}
+{"kind":"exiting with last active thread context","id":85,"tick":146730500,"scope_s":2.674389747}

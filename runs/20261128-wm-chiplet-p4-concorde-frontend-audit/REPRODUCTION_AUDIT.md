@@ -1,0 +1,11 @@
+# ISCA 2025 Concorde 小规模复现验收
+
+| 论文范围 | 当前工作区实证 | 仍待验收 |
+| --- | --- | --- |
+| §3–4 功能路径、TAGE、Simple 和预取 | 公开 x86 ELF 的原生输出及逐条提交已核对。顺序 TAGE 与 degree 4 步幅预取有真实归档。本轮验证了 Simple 的预置率在解析侧的四档输入。 [TAGE](../20261128-wm-chiplet-p4-concorde-branch-fix/phases/P4/PHASE_REPORT.md) · [预取](../20261128-wm-chiplet-p4-concorde-length-accuracy/REPRODUCTION_AUDIT.md) · [本轮 Simple](phases/P4/PHASE_REPORT.md) | 作者 DynamoRIO 与现有轨迹的逐条等价性、原版 Simple 的周期参考和随机实现。 |
+| §3.2 与表 1 资源解析 | ROB、执行窗口、访存队列与缓存已有分项测算。现有解析器将取指缓冲和 fills 分别编码，执行同一个容量调度函数。新 gem5 证据确认单线程 L1I MSHR 的阻塞事件和 CPI 会随容量变化。 [分项](../20261128-wm-chiplet-p4-concorde-resource-audit/phases/P4/PHASE_REPORT.md) · [本轮差异](derived/gem5_frontend_comparison.json) · [范围矩阵](derived/frontend_support_matrix.json) | 论文取指缓冲的独立执行语义、同版详细仿真与全部特征逐列对照。 |
+| 图 5–9 CPI、泛化、长度和抽样 | 公开程序与微结构独立留出和长短配对已运行。短段平均误差 20.79%，长段 24.18%。Dhrystone 百万指令归档已复核 9,952 组抽样。 [长度实验](../20261128-wm-chiplet-p4-concorde-length-accuracy/phases/P4/PHASE_REPORT.md) · [抽样](../20261128-wm-chiplet-p4-concorde-dhr-transfer/phases/P4/PHASE_REPORT.md) | 原版约 2% 的平均误差、ARM N1、TAO 和十亿指令实验。 |
+| 图 10–13 速度、预处理、消融及训练量 | 本地百万指令预计算后单次查询 312–325 微秒，相对同输入 gem5 ROI 约 1.93–1.95 万倍。同一对配置首次处理 115.4 秒，gem5 完整命令约 13.9 秒。已做特征增量、窗口、深度和训练量消融。 [计时](../20261128-wm-chiplet-p4-concorde-speed-scale/phases/P4/PHASE_REPORT.md) · [消融](../20261128-wm-chiplet-p4-concorde-corrected-ablations/phases/P4/PHASE_REPORT.md) · [训练量](../20261128-wm-chiplet-p4-concorde-training-generalization/phases/P4/PHASE_REPORT.md) | 首次成本与查询速度须独立比较，作者平台的数值、规模和误差分布尚待复现。 |
+| 图 14 少样本适配 | 一／二／三个标签的旧对照为 22／30／0 次排序正确，各 30 次。两种等量两标签方案在新 ROB 配对均 30/30，差值与绝对 CPI 的准确性有所不同。 [少样本](../20261128-wm-chiplet-p4-concorde-dhr-matched-rob/phases/P4/PHASE_REPORT.md) | 作者跨程序适配曲线、全量训练基线和独立程序上的标签覆盖效应。 |
+| §5.2.6 与 §6 占用和资源归因 | 已测公开 gem5 的 ROB 和重命名相关结构占用，有缓存和队列的 Shapley 组合。 [占用](../20261128-wm-chiplet-p4-concorde-occupancy/phases/P4/PHASE_REPORT.md) · [归因](../20261128-wm-chiplet-p4-concorde-shapley/phases/P4/PHASE_REPORT.md) | 作者 Rename Queue 定义和原 N1／Search3 的精度与归因。 |
+| 作者同版制品 | 论文与 MIT 元数据可查。官方存档前一轮返回 429，本轮 TLS 失败，未获得 PDF 之外的已验证制品。 [MIT 公开条目](https://dspace.mit.edu/entities/publication/57d54507-bbb8-4968-9e38-d6422ca39dac) · [本轮尝试](derived/official_deposit_inventory.json) · [清单](manifest.json) | 作者源码、许可证、原始实验标签、权重和私有周期级模拟器。整体为部分复现。 |

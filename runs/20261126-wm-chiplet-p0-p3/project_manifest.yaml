@@ -1,0 +1,14 @@
+schema_version: "1.0"
+project: wm_cpu_npu_chiplet_dse
+run: 20261126-wm-chiplet-p0-p3
+first_pass: [P0, P1, P2, P3]
+workspace_git: {commit: null, dirty_patch: null, status: blocked, evidence: environment/git_snapshot.txt}
+configuration: {design_space: design_space.yaml, workload: configs/TD_SCENARIO.json, A: configs/effective_A.json, B: configs/effective_B.json}
+backend: {event_model: analytic_event, calibration_status: uncalibrated, detailed_sim: missing, rtl: missing}
+workloads:
+  TD-MPC2+AdaReP: {source_status: verified, frozen_scenario: configs/TD_SCENARIO.json}
+  Cosmos+WorldCache: {source_status: present_unverified, scope: audit_only, paired_worldcache_execution: null}
+  WorldParticle: {source_status: present_unverified, scope: audit_only, historical_native_rollout: true}
+objective: {P3: report_modeled_window_time, area_limit_mm2: null, power_limit_w: null, ppa_feasible: unknown}
+validation: {independent_performance_reference: null, role: development_only, calibration_scenarios: [], final_test_scenarios: []}
+budgets: {lock: configs/BUDGET_LOCK.yaml, later_phases: not_authorized}

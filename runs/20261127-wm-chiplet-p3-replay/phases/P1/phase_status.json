@@ -1,0 +1,82 @@
+{
+  "schema_version": "1.0",
+  "phase": "P1",
+  "run_id": "20261127-wm-chiplet-p3-replay",
+  "status": "partial",
+  "scope": "冻结 Walker-walk seed 106 的 32 步窗口、两档 SRAM、共享 FP32 算术规则和阶段预算。",
+  "gates": [
+    {
+      "id": "A02",
+      "result": "pass",
+      "evidence": [
+        {
+          "path": "VARIABLE_EFFECTS.csv",
+          "sha256": "99fda3eaa816f7fee773472898a3b33050963fd5954919c82bdec0ae7f7b3ef2",
+          "description": "VARIABLE_EFFECTS.csv"
+        },
+        {
+          "path": "derived/PAIR_COMPARISON.json",
+          "sha256": "79038b491a0ed249c87435fd82128d942370f484ddaa45dcb9f2e58dc3ae5f06",
+          "description": "PAIR_COMPARISON.json"
+        }
+      ],
+      "limitation": "One active search variable, SRAM per Tile"
+    },
+    {
+      "id": "A03",
+      "result": "blocked",
+      "evidence": [
+        {
+          "path": "OPERATOR_SUPPORT.csv",
+          "sha256": "137f84677582676020ea0890861b6ebef2111b23a1a246340332fd92d188b1b5",
+          "description": "OPERATOR_SUPPORT.csv"
+        },
+        {
+          "path": "raw/P2/td_capture/equivalence.json",
+          "sha256": "00d05c0be57b7d62257a98f0dd900a7174a5a099770dd3467313eb00f0c38a2e",
+          "description": "equivalence.json"
+        }
+      ],
+      "limitation": "FP32 functional checks passed. Target ISA cycle and RTL mechanisms remain unavailable"
+    },
+    {
+      "id": "A04",
+      "result": "pass",
+      "evidence": [
+        {
+          "path": "raw/P1/freeze_followup_inputs.log",
+          "sha256": "72eb4051db414d3b91b914757007c0dea6e4db34fa446fef845b85d343bec080",
+          "description": "freeze_followup_inputs.log"
+        },
+        {
+          "path": "raw/P3/test_mechanisms.log",
+          "sha256": "cc249667ab696aa612a614a850ec7feb68dd64bc7f8b830668243b26a511ba32",
+          "description": "test_mechanisms.log"
+        }
+      ],
+      "limitation": null
+    }
+  ],
+  "science_claims": [
+    {
+      "claim": "两档 SRAM 使用同一 FP32 算术，产生不同的物理分块",
+      "status": "supported",
+      "evidence_ids": [
+        "A02"
+      ]
+    }
+  ],
+  "blockers": [
+    "FP32 functional checks passed. Target ISA cycle and RTL mechanisms remain unavailable"
+  ],
+  "costs": {
+    "wall_time_s": 0.18048799999999998,
+    "measured_host_cpu_s": 0.16,
+    "architectural_runs": 0,
+    "rtl_runs": 0,
+    "synthesis_runs": 0,
+    "gpu_allocation_s": 0,
+    "analytic_evaluations": 0
+  },
+  "next_steps": []
+}

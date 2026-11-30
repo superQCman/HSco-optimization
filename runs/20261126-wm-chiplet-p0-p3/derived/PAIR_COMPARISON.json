@@ -1,0 +1,91 @@
+{
+  "source": "real Walker conditional replay",
+  "target_scoring": "excluded: paired closed-loop functional gate failed",
+  "source_capture_bitwise_digest": "eb01da38ec9a34bb7cb5adfe125552d711929b9dfdfee4f36fb9d0f2ff697e67",
+  "logical_ir_file_sha256": "a406befc8560c39231124f986516994d83edc684a7f449cf18ec2d1a0ed4eae8",
+  "candidates": [
+    {
+      "candidate": "A",
+      "hardware_hash": "681217917117be81ec6d2fad9d53004214ba9f537c6299828a7fd8dee8b3ee2f",
+      "effective_config_hash": "d704c9502690e6cd120f9daee9c8094d133de864db4d03e907b0dbff7e77f944",
+      "trace_hash": "69df6d8def96d3766bc610d29e604ac6e17090257d0ef197681f5178eff4c444",
+      "structural": "feasible",
+      "functional": "infeasible",
+      "model_status": "uncalibrated",
+      "valid_target_latency_s": null,
+      "event_sha256": "2709974f6058d27757e34f2654c9d250e821336107dc36b8aa54a99cb940ef3f",
+      "makespan_ticks": 280247284570,
+      "tick_hz": 36000000000,
+      "conditional_s": 7.7846467936111114,
+      "event_count": 971478,
+      "traffic_and_work": {
+        "dram_read_payload_bytes": 42275343360,
+        "dram_write_payload_bytes": 11719703800,
+        "d2d_message_payload_bytes": 35887116816,
+        "d2d_wire_bytes": 35892608640,
+        "dma_read_payload_bytes": 33178709904,
+        "gemm_blocks": 85281,
+        "npu_macs": 348231474176,
+        "dma_write_payload_bytes": 2708406912
+      },
+      "peak_bytes_by_pool": {
+        "dram": 812562172,
+        "sram.0": 431104,
+        "sram.1": 431104
+      },
+      "d2d_busy_ticks": 50535383220,
+      "d2d_queue_ticks": 9708302258,
+      "representative_op": {
+        "logical_op_id": 204,
+        "blocks": 32,
+        "useful_macs": 134217728,
+        "payload_bytes": 13647872
+      }
+    },
+    {
+      "candidate": "B",
+      "hardware_hash": "5278907fb780a279f752f8df5532e9bcc8ca2afc7303909c8416e18b890e338a",
+      "effective_config_hash": "97f67a22f68c114e5ccce7f1265c87219fb8bf9001f06debedfaba1cb25036dc",
+      "trace_hash": "69df6d8def96d3766bc610d29e604ac6e17090257d0ef197681f5178eff4c444",
+      "structural": "feasible",
+      "functional": "infeasible",
+      "model_status": "uncalibrated",
+      "valid_target_latency_s": null,
+      "event_sha256": "870e8f4ccca3e077f181783ef07d8471cb64a1766073b22a3390222002fd34f9",
+      "makespan_ticks": 250371166450,
+      "tick_hz": 36000000000,
+      "conditional_s": 6.9547546236111115,
+      "event_count": 553878,
+      "traffic_and_work": {
+        "dram_read_payload_bytes": 31425831840,
+        "dram_write_payload_bytes": 11719703800,
+        "d2d_message_payload_bytes": 25037605296,
+        "d2d_wire_bytes": 25040411520,
+        "dma_read_payload_bytes": 22329198384,
+        "gemm_blocks": 43521,
+        "npu_macs": 348231474176,
+        "dma_write_payload_bytes": 2708406912
+      },
+      "peak_bytes_by_pool": {
+        "dram": 812562172,
+        "sram.0": 596480,
+        "sram.1": 596480
+      },
+      "d2d_busy_ticks": 35244413820,
+      "d2d_queue_ticks": 1474386038,
+      "representative_op": {
+        "logical_op_id": 204,
+        "blocks": 16,
+        "useful_macs": 134217728,
+        "payload_bytes": 9445376
+      }
+    }
+  ],
+  "B_minus_A": {
+    "conditional_s": -0.82989217,
+    "conditional_percent_of_A": -10.660627154993026,
+    "gemm_blocks": -41760,
+    "d2d_payload_bytes": -10849511520,
+    "d2d_wire_bytes": -10852197120
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0",
+  "phase": "P2",
+  "run_id": "20261129-wm-chiplet-cpu-fusion-efficiency",
+  "status": "passed",
+  "scope": "Bounded real acquisition for the P4 CPU study, two Walker prefixes; full three-WM P2 is outside this round.",
+  "gates": [
+    {
+      "id": "ACTUAL_WALKER_PREFIX",
+      "result": "pass",
+      "limitation": "Seed 137 four steps, no natural semantic reuse in this prefix.",
+      "evidence": [
+        {
+          "path": "raw/P2/137/identity.json",
+          "sha256": "70b6c76b40c7627a09570a59b31f468cb5d2aa36a9c0b3c925c94e9d7f164a49",
+          "description": "Per-step functional replay agrees bitwise and the actual planner reasons are recorded."
+        }
+      ]
+    },
+    {
+      "id": "SELECTED_CPU_REGIONS",
+      "result": "pass",
+      "evidence": [
+        {
+          "path": "raw/P2/137/cases.json",
+          "sha256": "0c01639d7e6020022d21b8e87428b1ba7d3d523ab43c9bc15bb16b006a5e4e3a",
+          "description": "44 ordered real regions, shapes, captured bytes, output and provenance."
+        }
+      ]
+    }
+  ],
+  "science_claims": [
+    {
+      "claim": "Natural replanning occurred on new held-out seed 137.",
+      "status": "supported",
+      "evidence_ids": [
+        "ACTUAL_WALKER_PREFIX"
+      ]
+    },
+    {
+      "claim": "Reuse occurs in this four-step prefix.",
+      "status": "not_observed",
+      "evidence_ids": [
+        "ACTUAL_WALKER_PREFIX"
+      ]
+    }
+  ],
+  "blockers": [],
+  "costs": {
+    "wall_time_s": 28.566185,
+    "architectural_runs": 0,
+    "rtl_runs": 0,
+    "synthesis_runs": 0,
+    "gpu_container_starts": 2,
+    "gpu_active_kernel_time_s": null
+  },
+  "next_steps": [
+    "Use only the selected work and true FP32 operands in the pre-registered CPU timing and ablation study."
+  ]
+}

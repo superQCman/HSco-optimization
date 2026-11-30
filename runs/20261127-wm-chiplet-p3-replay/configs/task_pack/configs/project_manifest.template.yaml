@@ -1,0 +1,88 @@
+# Template only: null means unknown, never zero or already verified.
+schema_version: "1.0"
+project:
+  id: wm_cpu_npu_chiplet_dse
+  task_pack_version: v1_20261126
+  repo_root: null
+  git_commit: null
+  dirty_patch_sha256: null
+  authorization_scope: current_workspace_and_explicitly_configured_paths
+  execution_mode: single_workload_on_shared_hardware
+  phase: P0
+  capability_audit_status: not_started
+hardware:
+  architecture_id: null
+  cpu_isa: null
+  cpu_microarchitecture: null
+  cpu_frequency_hz: null
+  npu_precision: null
+  accumulator_precision: null
+  cpu_chiplets: null
+  npu_chiplets: null
+  memory_consistency: null
+  dram_controller_location: null
+  d2d_protocol: null
+  process_node: null
+  clock_conversion_spec: null
+  rtl_supported_variants_manifest: null
+workloads:
+  - id: td_mpc2_adarep
+    repository: null
+    commit: null
+    checkpoint_path: null
+    checkpoint_sha256: null
+    dataset_manifest: null
+    algorithm_config: null
+    quality_contract: null
+    counterfactual_trace_reuse_verified: false
+    status: not_started
+  - id: cosmos_worldcache
+    repository: null
+    commit: null
+    checkpoint_path: null
+    checkpoint_sha256: null
+    dataset_manifest: null
+    algorithm_config: null
+    quality_contract: null
+    counterfactual_trace_reuse_verified: false
+    status: not_started
+  - id: worldparticle
+    repository: null
+    commit: null
+    checkpoint_path: null
+    checkpoint_sha256: null
+    dataset_manifest: null
+    algorithm_config: null
+    quality_contract: null
+    counterfactual_trace_reuse_verified: false
+    status: not_started
+backends:
+  functional_reference: {name: null, version: null, status: not_started}
+  cpu_sim: {name: null, version: null, status: not_started}
+  npu_sim: {name: null, version: null, status: not_started}
+  network_sim: {name: null, version: null, status: not_started}
+  dram_sim: {name: null, version: null, status: not_started}
+  rtl_sim: {name: null, version: null, status: not_started}
+  synthesis: {name: null, version: null, status: not_started}
+objective:
+  type: weighted_normalized_mean_latency
+  weights: {td_mpc2_adarep: 0.3333333333333333, cosmos_worldcache: 0.3333333333333333, worldparticle: 0.3333333333333333}
+  reference_design: null
+  workload_evaluation_scope: null
+  area_limit_mm2: null
+  power_limit_w: null
+  power_scope: complete_declared_workload_window_average
+  unknown_constraints_policy: do_not_claim_full_feasibility
+validation:
+  targets_are_proposed_not_results: true
+  primary_error_denominator: high_fidelity_reference
+  per_workload_e2e_mape_max: 0.10
+  per_workload_e2e_p95_ape_max: 0.20
+  finite_gold_regret_max: 0.05
+  calibration_manifest: null
+  development_manifest: null
+  final_test_manifest: null
+  frozen_before_test: false
+budgets:
+  first_invocation_policy: execution_policy.template.yaml
+  stage_budget_lock: null

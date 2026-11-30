@@ -1,0 +1,22 @@
+id,phase,result,evidence,limitation
+A01,P0,blocked,raw/P0/provenance_and_policy.log|environment/td_source.sha256,Workspace has no Git metadata
+parent-audit,P0,pass,CAPABILITY_MATRIX.csv|raw/P0/inherit_audit_evidence.log,
+A02,P1,pass,VARIABLE_EFFECTS.csv|derived/PAIR_COMPARISON.json,"One active search variable, SRAM per Tile"
+A03,P1,blocked,OPERATOR_SUPPORT.csv|raw/P2/td_capture/equivalence.json,FP32 functional checks passed. Target ISA cycle and RTL mechanisms remain unavailable
+A04,P1,pass,raw/P1/freeze_followup_inputs.log|raw/P3/test_mechanisms.log,
+A05,P2,pass,raw/P2/td_capture/qualification.json|raw/P2/capture_paired_01.log,
+A06,P2,pass,raw/P2/td_capture/qualification.json|workloads/tdmpc2_adarep/trace_audit.json,
+A07,P2,pass,raw/P2/td_capture/equivalence.json|raw/P2/td_capture/qualification.json,Paired common-FP32 case only
+A08,P2,pass,workloads/tdmpc2_adarep/state_manifest.json|configs/TD_SCENARIO.json,
+A09,P2,pass,raw/P2/td_capture/paired.json|raw/P2/td_capture/qualification.json,Ordered single pair
+A10,P3,pass,raw/P3/test_mechanisms.log,
+A11,P3,pass,raw/P3/test_mechanisms.log|raw/P3/verify_event_streams.log,
+A12,P3,pass,raw/P3/test_mechanisms.log|raw/P3/verify_event_streams.log,
+A13,P3,pass,derived/PAIR_COMPARISON.json|raw/P3/verify_event_streams.log,Modeled address-independent memory
+A14,P3,pass,derived/PAIR_COMPARISON.json|raw/P2/td_capture/qualification.json,
+A15,P3,pass,raw/P3/test_mechanisms.log|derived/PAIR_COMPARISON.json|raw/P3/verify_event_streams.log,Modeled communication queues
+A16,P3,pass,raw/P3/test_mechanisms.log|raw/P3/verify_event_streams.log,
+A17,P3,pass,derived/PAIR_COMPARISON.json|raw/P3/verify_event_streams.log,
+A18,P3,pass,raw/P3/verify_event_streams.log|workloads/tdmpc2_adarep/trace_audit.json,Offline replay with predecessor visibility gates
+A32,P3,pass,configs/BUDGET_LOCK.json|derived/BUDGET_USED.json,
+P3-real-counterfactual-quality,P3,pass,raw/P2/td_capture/equivalence.json|raw/P2/td_capture/qualification.json|derived/PAIR_COMPARISON.json,

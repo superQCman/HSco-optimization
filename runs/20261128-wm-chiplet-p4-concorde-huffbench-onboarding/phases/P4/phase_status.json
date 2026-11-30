@@ -1,0 +1,122 @@
+{
+  "schema_version": "1.0",
+  "phase": "P4",
+  "run_id": "20261128-wm-chiplet-p4-concorde-huffbench-onboarding",
+  "status": "partial",
+  "scope": "Figure 14 few-label experiment with two disjoint same-program input slices and corrected branch-predictor statistics.",
+  "gates": [
+    {
+      "id": "F14A",
+      "result": "pass",
+      "evidence": [
+        {
+          "path": "derived/tail_trace_proof.json",
+          "sha256": "6081a238028151cf02f7bcf8048d8460f3457bb4369d5e6e2a42be026e0bf286",
+          "description": "tail_trace_proof.json"
+        },
+        {
+          "path": "derived/tail_capture.json",
+          "sha256": "3fdabc476b5dd4e9ee84951168d15a89e92fef96eee0b1d7e919e447e2dbf368",
+          "description": "tail_capture.json"
+        },
+        {
+          "path": "derived/tail_full_archive_parity.json",
+          "sha256": "e401e23e9410f7f082e03a64ebcfcafd64b7969c03eef28ba7cddbff13041ff0",
+          "description": "tail_full_archive_parity.json"
+        }
+      ],
+      "limitation": null
+    },
+    {
+      "id": "F14B",
+      "result": "pass",
+      "evidence": [
+        {
+          "path": "derived/features_identity.json",
+          "sha256": "744262332ac100017bfe336832fe78195216b48d581241cdb6804ea14039f5d0",
+          "description": "features_identity.json"
+        },
+        {
+          "path": "derived/prediction_seal.json",
+          "sha256": "827423e9f3ac0b7d2094a6c26f23a3c67b77c338724fe27a40354dbbda49a358",
+          "description": "prediction_seal.json"
+        },
+        {
+          "path": "derived/adaptation_scores.json",
+          "sha256": "0b6a741eaf68d0f8ba9459db85b8e9b06f8eca111d56e6984b28b2a879cb8351",
+          "description": "adaptation_scores.json"
+        }
+      ],
+      "limitation": null
+    },
+    {
+      "id": "F14C",
+      "result": "pass",
+      "evidence": [
+        {
+          "path": "derived/adaptation_scores.json",
+          "sha256": "0b6a741eaf68d0f8ba9459db85b8e9b06f8eca111d56e6984b28b2a879cb8351",
+          "description": "adaptation_scores.json"
+        },
+        {
+          "path": "derived/figure14_public_huffbench.pdf",
+          "sha256": "108c383b2ddb8b594ae09ab5adf1ab9fc288e72de5c948e740de0625b74721ce",
+          "description": "figure14_public_huffbench.pdf"
+        }
+      ],
+      "limitation": "All 1/3/8 label fits use one calibration input and the eight-anchor result is a small local comparator."
+    },
+    {
+      "id": "F14D",
+      "result": "blocked",
+      "evidence": [],
+      "limitation": "Author source, privately timed labels, checkpoints and original hardware settings are still unavailable."
+    }
+  ],
+  "science_claims": [
+    {
+      "claim": "The previously truncated third input has a complete official trace and independently qualified eight O3 references.",
+      "status": "supported",
+      "evidence_ids": [
+        "F14A",
+        "F14B"
+      ]
+    },
+    {
+      "claim": "The four adaptation sizes and three seeds were compared with no held-out labels in the training process.",
+      "status": "supported",
+      "evidence_ids": [
+        "F14B",
+        "F14C"
+      ]
+    }
+  ],
+  "blockers": [
+    "The original paper program corpus, author implementation, trained weights and private timing reference remain unavailable."
+  ],
+  "costs": {
+    "wall_time_s": 404.93111700000003,
+    "architecture_O3_runs": 8,
+    "architectural_runs": 12,
+    "architecture_Atomic_runs": 4,
+    "rtl_runs": 0,
+    "synthesis_runs": 0,
+    "reused_O3_labels": 16,
+    "full_feature_runs": 18,
+    "feature_results_reused": 6,
+    "fit_runs": 12,
+    "dynamorio_captures": 1,
+    "dynamorio_official_tool_calls": 2,
+    "new_weight_checkpoints": 0,
+    "new_download_bytes": 0,
+    "new_software_builds": 0,
+    "wall_time_limit_seconds": null,
+    "observed_workspace_scratch_high_bytes": 7856128,
+    "retained_before_seal_allocated_bytes": 6144000,
+    "retention_cap": 16777216
+  },
+  "next_steps": [
+    "Extend the fixed held-out adaptation protocol to a second public program family and verify absolute CPI and signed hardware deltas.",
+    "Use authorized original artifacts to validate the remaining author-version results when they are available."
+  ]
+}

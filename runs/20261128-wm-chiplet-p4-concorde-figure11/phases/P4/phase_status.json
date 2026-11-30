@@ -1,0 +1,101 @@
+{
+  "schema_version": "1.0",
+  "phase": "P4",
+  "run_id": "20261128-wm-chiplet-p4-concorde-figure11",
+  "status": "partial",
+  "scope": "Concorde Figure 11 small-scale public x86 reproduction on 44 fixed held-out pairs.",
+  "gates": [
+    {
+      "id": "P4_FIGURE11_COUNTER_PARITY",
+      "result": "pass",
+      "evidence": [
+        {
+          "path": "derived/raw_trace_index.json",
+          "sha256": "a6cb8772a5dffda11d9275eba2aeda1e299d2ae6eb141a5f3820dcf52243cedf",
+          "description": "44 observed traces plus lossless config and stats hashes"
+        }
+      ]
+    },
+    {
+      "id": "P4_FIGURE11_ALL_INSTRUCTIONS",
+      "result": "pass",
+      "evidence": [
+        {
+          "path": "derived/raw_trace_index.json",
+          "sha256": "a6cb8772a5dffda11d9275eba2aeda1e299d2ae6eb141a5f3820dcf52243cedf",
+          "description": "44 observed traces plus lossless config and stats hashes"
+        },
+        {
+          "path": "derived/figure11_summary.json",
+          "sha256": "62532ad5988c202c03421357206df061198fb398452cac08d1bfac60e61bcbfd",
+          "description": "Whole-instruction and longest-micro-op CDFs with CPI errors"
+        }
+      ],
+      "limitation": "Public x86. Timing is first issued micro-op to last micro-op ready at writeback."
+    },
+    {
+      "id": "P4_FIGURE11_PUBLIC_DISTRIBUTIONS",
+      "result": "pass",
+      "evidence": [
+        {
+          "path": "derived/figure11_summary.json",
+          "sha256": "62532ad5988c202c03421357206df061198fb398452cac08d1bfac60e61bcbfd",
+          "description": "Whole-instruction and longest-micro-op CDFs with CPI errors"
+        },
+        {
+          "path": "derived/figure11.pdf",
+          "sha256": "bb4cd4c4a2c150a14a023e49dab866130a725817281052810cc6763bd22ec6aa",
+          "description": "Publication-style empirical CDFs"
+        }
+      ]
+    },
+    {
+      "id": "P4_FIGURE11_PAPER_TAIL_TREND",
+      "result": "fail",
+      "evidence": [
+        {
+          "path": "derived/figure11_summary.json",
+          "sha256": "62532ad5988c202c03421357206df061198fb398452cac08d1bfac60e61bcbfd",
+          "description": "Whole-instruction and longest-micro-op CDFs with CPI errors"
+        }
+      ],
+      "limitation": "The known-program held-out groups' CPI error is non-monotonic, and 37 of 44 regions have a macro-span ratio of at least 1.5."
+    },
+    {
+      "id": "P4_FIGURE11_AUTHOR_ASSETS",
+      "result": "blocked",
+      "evidence": [],
+      "limitation": "Author labels, same-version implementation, ARM N1 and TAO setup unavailable."
+    }
+  ],
+  "science_claims": [
+    {
+      "claim": "Every functional macroinstruction was aligned and timed without modifying simulated instructions or cycles.",
+      "status": "supported",
+      "evidence_ids": [
+        "P4_FIGURE11_COUNTER_PARITY",
+        "P4_FIGURE11_ALL_INSTRUCTIONS"
+      ]
+    },
+    {
+      "claim": "Figure 11's trend is monotonic within the known-program, unseen-design cohort.",
+      "status": "contradicted",
+      "evidence_ids": [
+        "P4_FIGURE11_PAPER_TAIL_TREND"
+      ]
+    }
+  ],
+  "blockers": [
+    "Matched Concorde, ARM N1 and TAO author setup and original workload labels were unavailable."
+  ],
+  "costs": {
+    "wall_time_s": 70.405494,
+    "architectural_runs": 44,
+    "rtl_runs": 0,
+    "synthesis_runs": 0
+  },
+  "next_steps": [
+    "Freeze a different public program family for independent architecture ranking and CPI generalization.",
+    "Investigate x86 macroinstruction timing definitions and reproduce the comparable scope of the \u00a75.1 evaluation."
+  ]
+}

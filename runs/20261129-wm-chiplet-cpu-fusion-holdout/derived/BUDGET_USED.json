@@ -1,0 +1,179 @@
+{
+  "experimental_queue_closed": true,
+  "wall_limit": null,
+  "jobs_used_and_caps": {
+    "gpu_containers_max": [
+      2,
+      3
+    ],
+    "guest_links_max": [
+      6,
+      9
+    ],
+    "qemu_trace_starts_max": [
+      6,
+      9
+    ],
+    "decode_only_starts_max": [
+      6,
+      9
+    ],
+    "analytic_case_capacity_evaluations_max": [
+      16,
+      22
+    ],
+    "calibration_O3_starts_max": [
+      4,
+      6
+    ],
+    "heldout_O3_starts_max": [
+      12,
+      14
+    ],
+    "native_timing_jobs_max": [
+      6,
+      6
+    ]
+  },
+  "new_fitted_coefficients": 0,
+  "rtl_runs": 0,
+  "synthesis_runs": 0,
+  "public_downloads": 0,
+  "final_artifact_sizes": "manifest.json",
+  "groups_before_packaging": {
+    "freeze": {
+      "commands": 1,
+      "sum_command_wall_s": 3.292466,
+      "approx_active_wall_union_s": 3.292465925216675,
+      "user_plus_system_s": 3.2600000000000002,
+      "largest_command_max_rss_kib": 262108
+    },
+    "gpu_runtime_check": {
+      "commands": 1,
+      "sum_command_wall_s": 0.092565,
+      "approx_active_wall_union_s": 0.09256505966186523,
+      "user_plus_system_s": 0.02,
+      "largest_command_max_rss_kib": 20408
+    },
+    "capture_GPU": {
+      "commands": 2,
+      "sum_command_wall_s": 18.845919000000002,
+      "approx_active_wall_union_s": 18.845918893814087,
+      "user_plus_system_s": 0.35,
+      "largest_command_max_rss_kib": 29772
+    },
+    "common_build": {
+      "commands": 1,
+      "sum_command_wall_s": 3.624433,
+      "approx_active_wall_union_s": 3.6244330406188965,
+      "user_plus_system_s": 3.61,
+      "largest_command_max_rss_kib": 259672
+    },
+    "guest": {
+      "commands": 6,
+      "sum_command_wall_s": 1.266666,
+      "approx_active_wall_union_s": 0.439561128616333,
+      "user_plus_system_s": 1.18,
+      "largest_command_max_rss_kib": 54060
+    },
+    "qemu": {
+      "commands": 6,
+      "sum_command_wall_s": 40.907545999999996,
+      "approx_active_wall_union_s": 22.044107913970947,
+      "user_plus_system_s": 40.81,
+      "largest_command_max_rss_kib": 335380
+    },
+    "nested_decoder": {
+      "commands": 6,
+      "sum_command_wall_s": 3.3838320000000004,
+      "approx_active_wall_union_s": 2.8907132148742676,
+      "user_plus_system_s": 3.31,
+      "largest_command_max_rss_kib": 66688
+    },
+    "decode": {
+      "commands": 6,
+      "sum_command_wall_s": 25.089965,
+      "approx_active_wall_union_s": 13.158246994018555,
+      "user_plus_system_s": 24.99,
+      "largest_command_max_rss_kib": 321756
+    },
+    "encode": {
+      "commands": 6,
+      "sum_command_wall_s": 24.763168,
+      "approx_active_wall_union_s": 13.13997507095337,
+      "user_plus_system_s": 24.660000000000004,
+      "largest_command_max_rss_kib": 337884
+    },
+    "analytic": {
+      "commands": 6,
+      "sum_command_wall_s": 65.627895,
+      "approx_active_wall_union_s": 36.70959401130676,
+      "user_plus_system_s": 65.52,
+      "largest_command_max_rss_kib": 324820
+    },
+    "cal": {
+      "commands": 4,
+      "sum_command_wall_s": 6.523944,
+      "approx_active_wall_union_s": 3.2702810764312744,
+      "user_plus_system_s": 6.27,
+      "largest_command_max_rss_kib": 101824
+    },
+    "seal_predictions": {
+      "commands": 1,
+      "sum_command_wall_s": 0.599448,
+      "approx_active_wall_union_s": 0.5994479656219482,
+      "user_plus_system_s": 0.5800000000000001,
+      "largest_command_max_rss_kib": 15268
+    },
+    "test": {
+      "commands": 12,
+      "sum_command_wall_s": 27.881590000000003,
+      "approx_active_wall_union_s": 13.778650045394897,
+      "user_plus_system_s": 27.22,
+      "largest_command_max_rss_kib": 153864
+    },
+    "native": {
+      "commands": 6,
+      "sum_command_wall_s": 0.7999339999999999,
+      "approx_active_wall_union_s": 0.1347370147705078,
+      "user_plus_system_s": 0.72,
+      "largest_command_max_rss_kib": 17884
+    },
+    "score_heldout": {
+      "commands": 1,
+      "sum_command_wall_s": 0.060522,
+      "approx_active_wall_union_s": 0.06052207946777344,
+      "user_plus_system_s": 0.04,
+      "largest_command_max_rss_kib": 14316
+    },
+    "diagnose_entry": {
+      "commands": 1,
+      "sum_command_wall_s": 0.717536,
+      "approx_active_wall_union_s": 0.7175359725952148,
+      "user_plus_system_s": 0.7000000000000001,
+      "largest_command_max_rss_kib": 44144
+    },
+    "plot_validation": {
+      "commands": 1,
+      "sum_command_wall_s": 0.214561,
+      "approx_active_wall_union_s": 0.21456098556518555,
+      "user_plus_system_s": 0.2,
+      "largest_command_max_rss_kib": 88252
+    }
+  },
+  "timed_gem5": {
+    "cal": {
+      "process_wall_sum_s": 4.256073282999999,
+      "body_only_sum_s": 0.660051892
+    },
+    "test": {
+      "process_wall_sum_s": 16.391874676,
+      "body_only_sum_s": 3.725567963
+    }
+  },
+  "accounting": "Command sum and approximate union for parallel steps. Inner zero-tick decoders already included in decode. GPU jobs sequential. No P8 claim.",
+  "starts_no_experiment": [
+    "Initial GPU visibility check exited 9; approved offline runner used on two idle GPU invocations.",
+    "First invocation of the stage dispatcher tools/queue.py guest failed during Python import before any guest job. Renamed own new dispatcher tools/run_cells.py to avoid a standard-library name collision."
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "purpose": "Seed 119 development only; contiguous from reset observation into first plan, pre-RNG; no target-quality or system-timing claim",
+  "seed": 119,
+  "source_capture": {"steps": [0, 1], "max_launches": 1, "timeout_seconds": 180, "gpu": 0, "image": "sha256:aae95547d2441094f229c6c981cbcd506d1695b7c53dc7d394bbb0e5d4961879", "network": "none", "require_bitwise_against_archived_initial_state_rollout_monitor_checks_and_event_rows": true},
+  "executed_prefix": {"first_event": 0, "past_last_event": 35, "logical_step": 0, "stop_before": "event 35 aten.randn_like.default, first CUDA RNG in initial policy; no CPU output injection", "npu_returns": [5, 9, 20, 24, 28], "expected_branch": "episode_reset", "excluded_source_artifacts": [14], "no_complete_steps_claimed": true},
+  "measurement": {"host_logical_cpu": 28, "native_ELF_runs_max": 1, "gem5_ELF_runs_max": 1, "gem5_timeout_seconds": 180, "SQ": 32, "CPU_clock_Hz": 2000000000, "architecture_source": "shared-path-validation/configs/CPU_QUEUE_ARCHITECTURES.json sq32", "no_artificial_warmup": true, "single_process_no_reset": true, "marker_envelope": "outer window, nested non-overlapping CPU groups, injection groups, one marker-only control; gaps explicit; no marker subtraction", "wait_timing": "No NPU service modeled; mapped return payload accessed only after dispatch, octets copied to a separate CPU-visible buffer. Report injection/visibility costs separately from CPU work, physical NPU wait unmeasured."},
+  "checks": {"native_vs_gem5": "bitwise identical snapshots, descriptors and branch from timed run", "npu_return_bytes": "exact", "CPU_vs_source_and_NPU_request_activation": {"atol": 0.00001, "rtol": 0.00004, "metric": "abs(got-ref) <= atol + rtol * abs(ref), all finite"}, "exact_initial_bytes_copy_and_view_metadata": true},
+  "budget": {"artifact_bytes_max": 32000000, "no_blind_no_old_151": true}
+}

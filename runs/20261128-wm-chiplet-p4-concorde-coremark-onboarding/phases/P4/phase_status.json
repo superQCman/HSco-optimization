@@ -1,0 +1,180 @@
+{
+  "schema_version": "1.0",
+  "phase": "P4",
+  "run_id": "20261128-wm-chiplet-p4-concorde-coremark-onboarding",
+  "status": "partial",
+  "scope": "Public Figure 14 protocol with CoreMark removed, 0/1/3 labelled dynamic slices, and unseen x86 queue depths.",
+  "gates": [
+    {
+      "id": "PUBLIC_FULL_PROGRAM_EXCLUSION",
+      "result": "pass",
+      "evidence": [
+        {
+          "path": "configs/FROZEN_EXPERIMENT.json",
+          "sha256": "9f08112e57952d3801e68d701a56e1575baaedbdc68640bab3aa9945e990aa7c",
+          "description": "FROZEN_EXPERIMENT.json"
+        },
+        {
+          "path": "derived/offline_input_proof.json",
+          "sha256": "0cce3df4f24788543cb1f7a5af721f0632e4fa4fb1a6ae1cb3b02e67e10ca2a6",
+          "description": "offline_input_proof.json"
+        }
+      ]
+    },
+    {
+      "id": "QUALIFIED_TAGE_AND_ANALYTICAL_FEATURES",
+      "result": "pass",
+      "evidence": [
+        {
+          "path": "derived/qualified_regions.json",
+          "sha256": "d8f36d82b9a8399b8fd06126799760616e54428a580de7c34a40da9b4cdb429f",
+          "description": "qualified_regions.json"
+        },
+        {
+          "path": "derived/onboarding_resources.json.gz",
+          "sha256": "8c4722d0d4d8d4b1b91edade77774895acd8cee42e9313da679366c330a3959e",
+          "description": "onboarding_resources.json.gz"
+        }
+      ],
+      "limitation": "One shared table failed while attaching metadata. The same published analyzer recovered cal1 within the original direct analysis allowance."
+    },
+    {
+      "id": "CALIBRATION_AND_EVALUATION_LABEL_ISOLATION",
+      "result": "pass",
+      "evidence": [
+        {
+          "path": "derived/prediction_seal.json",
+          "sha256": "0c99f1ae0320d1ef92a0141be5661e130c8cb26312d756774474e26b040c3b76",
+          "description": "prediction_seal.json"
+        },
+        {
+          "path": "derived/verification.json",
+          "sha256": "0d1bbd7a40f944f8b4b8a6baf00c308c0e900ed66c48c2d65912969876327975",
+          "description": "verification.json"
+        }
+      ]
+    },
+    {
+      "id": "REPLAYED_HARDWARE_AND_PAIRS",
+      "result": "pass",
+      "evidence": [
+        {
+          "path": "derived/holdout_labels.json",
+          "sha256": "5e60512efc83f2b1667357e7efb068a4ad6f64a4a76f55554a5411523e1bc667",
+          "description": "holdout_labels.json"
+        },
+        {
+          "path": "derived/onboarding_summary.json",
+          "sha256": "bc486389a24de75a1ea8b6d2b4847f531ef2f18c8e5bb38116847ae63a9108a5",
+          "description": "onboarding_summary.json"
+        }
+      ]
+    },
+    {
+      "id": "EXTREME_BRANCH_INPUTS_VERIFIED_FROM_NATIVE_WINDOWS",
+      "result": "pass",
+      "evidence": [
+        {
+          "path": "derived/branch_extrapolation_audit.json.gz",
+          "sha256": "32aafaf81128fbff0a234ea20321866dbd74b940043921c6161ac971966abdf9",
+          "description": "branch_extrapolation_audit.json.gz"
+        }
+      ]
+    },
+    {
+      "id": "JOINT_FRESH_ABSOLUTE_AND_DELTA_IMPROVEMENT_0_TO_3",
+      "result": "fail",
+      "evidence": [
+        {
+          "path": "derived/onboarding_summary.json",
+          "sha256": "bc486389a24de75a1ea8b6d2b4847f531ef2f18c8e5bb38116847ae63a9108a5",
+          "description": "onboarding_summary.json"
+        }
+      ],
+      "limitation": "This comparison describes the preselected public cohort and seed set."
+    },
+    {
+      "id": "AUTHOR_ORIGINAL_EXPERIMENTS",
+      "result": "blocked",
+      "evidence": [
+        {
+          "path": "REPRODUCTION_AUDIT.md",
+          "sha256": "5cf9d54f897306e1b26a90febb4e440b093c2dcea9b7534c9c393173880c009c",
+          "description": "REPRODUCTION_AUDIT.md"
+        }
+      ],
+      "limitation": "The executable author artifact, code license, private timing reference and original sample labels remain unverified."
+    }
+  ],
+  "science_claims": [
+    {
+      "claim": "All held-out target cycles were absent from the offline fitter and the two fresh profiles ran after sealing.",
+      "status": "supported",
+      "evidence_ids": [
+        "CALIBRATION_AND_EVALUATION_LABEL_ISOLATION"
+      ]
+    },
+    {
+      "claim": "Three new labels improve both mean CPI error and mean queue delta error on the two fresh test regions.",
+      "status": "contradicted",
+      "evidence_ids": [
+        "JOINT_FRESH_ABSOLUTE_AND_DELTA_IMPROVEMENT_0_TO_3"
+      ]
+    }
+  ],
+  "blockers": [
+    "The executable author artifact, code license, private timing reference and original sample labels remain unverified.",
+    "The small public x86 onboarding does not establish the original paper distribution, speed or error floor."
+  ],
+  "costs": {
+    "architectural_runs": 4,
+    "wall_time_s": 389.200791,
+    "rtl_runs": 0,
+    "synthesis_runs": 0,
+    "new_o3_executions": 3,
+    "new_atomic_executions": 1,
+    "command_count": 18,
+    "logged_failure_count": 1,
+    "direct_analysis_recovery_runs": 1,
+    "successful_shared_table_builds": 4,
+    "failed_shared_table_attempts": 1,
+    "analytical_profile_outputs": 11,
+    "offline_fits": 9,
+    "containers": 1,
+    "label_free_predictions_per_fit": 10,
+    "model_checkpoint_writes": 0,
+    "peak_sampled_scratch_bytes": 987136,
+    "retained_bytes_before_metadata": 2826240,
+    "storage_ceiling_bytes": 8388608,
+    "new_capture_traces": 0,
+    "new_compilations": 0,
+    "new_download_bytes": 0,
+    "wall_time_limit_seconds": null,
+    "top_level_wall_seconds_by_command": {
+      "analyze_coremark_onboarding_recovery": 61.226065,
+      "analyze_coremark_onboarding_slices": 8.606391,
+      "audit_coremark_feature_extrapolation": 6.204798,
+      "collect_coremark_tage_regions": 15.424719,
+      "fit_coremark_onboarding": 219.012904,
+      "freeze_coremark_onboarding": 0.392118,
+      "qualify_coremark_calibration_labels": 23.337265,
+      "qualify_coremark_holdout_labels": 44.081234,
+      "render_coremark_onboarding": 0.24239,
+      "render_coremark_onboarding_log": 0.245752,
+      "score_coremark_onboarding": 0.251191,
+      "seal_coremark_onboarding": 0.208575,
+      "stage_coremark_onboarding_inputs": 1.058801,
+      "verify_coremark_onboarding": 8.908588
+    },
+    "nested_simulator_wall_seconds_by_command": {
+      "atomic_coremark_cut_replay": 14.600048,
+      "o3_onboard_blind_q30": 17.670289,
+      "o3_onboard_blind_q5": 17.850397,
+      "o3_onboard_cal_q18": 18.437532
+    }
+  },
+  "next_steps": [
+    "Check branch coverage and the absolute and paired plateau on a matched, truly distinct held-out public program.",
+    "Preserve the original analytical algorithms and confirm the exact author artifact availability separately."
+  ]
+}

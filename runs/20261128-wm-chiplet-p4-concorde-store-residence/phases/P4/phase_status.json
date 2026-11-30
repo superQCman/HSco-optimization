@@ -1,0 +1,110 @@
+{
+  "schema_version": "1.0",
+  "phase": "P4",
+  "run_id": "20261128-wm-chiplet-p4-concorde-store-residence",
+  "status": "partial",
+  "scope": "Causal output residency by load-queue factorial, development only",
+  "gates": [
+    {
+      "id": "identical_work",
+      "result": "pass",
+      "evidence": [
+        {
+          "path": "derived/intervention_parity.json",
+          "sha256": "1b85d5d6e8014887aaebd3967b481bce7bbe7f8259591f6d5b7b5cf1ea11bb0d",
+          "description": "All 71,469 body events agree"
+        },
+        {
+          "path": "derived/guests.json",
+          "sha256": "49a7aea3edb758a246eee016dfcdd7af83bced50cb0fce1db6203f84a4aeca90",
+          "description": "Native checksums and one differing ELF data byte"
+        }
+      ],
+      "limitation": null
+    },
+    {
+      "id": "write_residency",
+      "result": "pass",
+      "evidence": [
+        {
+          "path": "derived/effects.json",
+          "sha256": "ebefb1fde2bdf3be6e3bd52010c060eb714042440d24b4be9ff3854d339484a2",
+          "description": "Four controlled O3 simulations"
+        },
+        {
+          "path": "derived/counter_reconciliation.json",
+          "sha256": "3555bf385376611f16e65a8c952ff2add784b6c9941ddd618becf68cf4addba0",
+          "description": "Explicit raw hits and accesses qualify missing zero counters"
+        }
+      ],
+      "limitation": null
+    },
+    {
+      "id": "replay_original_model",
+      "result": "pass",
+      "evidence": [
+        {
+          "path": "derived/sealed_baseline_replay.json",
+          "sha256": "6ceda316ea45c26bf81ee8ed3e132de10afe16b7be6a503dc607f76fc9946640",
+          "description": "Same predictor recomputed on each condition"
+        }
+      ],
+      "limitation": null
+    },
+    {
+      "id": "warm_lq_accuracy",
+      "result": "fail",
+      "evidence": [
+        {
+          "path": "derived/sealed_baseline_replay.json",
+          "sha256": "6ceda316ea45c26bf81ee8ed3e132de10afe16b7be6a503dc607f76fc9946640",
+          "description": "20.90% error on warm output and nine LQ entries"
+        }
+      ],
+      "limitation": null
+    },
+    {
+      "id": "independent_new_programs",
+      "result": "not_applicable",
+      "evidence": [],
+      "limitation": "Diagnostic study designed after the residual was disclosed."
+    }
+  ],
+  "science_claims": [
+    {
+      "claim": "Initial write residency causally changes cycles in this paired fixture.",
+      "status": "supported",
+      "evidence_ids": [
+        "identical_work",
+        "write_residency"
+      ]
+    },
+    {
+      "claim": "Warming alone removes the queue-size response.",
+      "status": "contradicted",
+      "evidence_ids": [
+        "write_residency"
+      ]
+    },
+    {
+      "claim": "Full attribution of the warm queue response across retirement and branch speculation.",
+      "status": "inconclusive",
+      "evidence_ids": [
+        "warm_lq_accuracy",
+        "replay_original_model"
+      ]
+    }
+  ],
+  "blockers": [
+    "Timing effects of retirement, allocation and branch speculation have not yet been isolated."
+  ],
+  "costs": {
+    "wall_time_s": 61.207786999999996,
+    "architectural_runs": 4,
+    "rtl_runs": 0,
+    "synthesis_runs": 0
+  },
+  "next_steps": [
+    "Replay a source-derived queue release and post-commit writeback model on both pairs."
+  ]
+}

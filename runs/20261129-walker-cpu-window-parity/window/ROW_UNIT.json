@@ -1,0 +1,82 @@
+[
+  {
+    "event": "6",
+    "outputs": [
+      {
+        "n": 256,
+        "bitwise": 256,
+        "max_abs": 0.0
+      },
+      {
+        "n": 1,
+        "bitwise": 1,
+        "max_abs": 0.0
+      },
+      {
+        "n": 1,
+        "bitwise": 1,
+        "max_abs": 0.0
+      }
+    ]
+  },
+  {
+    "event": "10",
+    "outputs": [
+      {
+        "n": 512,
+        "bitwise": 512,
+        "max_abs": 0.0
+      },
+      {
+        "n": 1,
+        "bitwise": 1,
+        "max_abs": 0.0
+      },
+      {
+        "n": 1,
+        "bitwise": 1,
+        "max_abs": 0.0
+      }
+    ]
+  },
+  {
+    "event": "21",
+    "outputs": [
+      {
+        "n": 12288,
+        "bitwise": 2232,
+        "max_abs": 9.5367431640625e-07
+      },
+      {
+        "n": 24,
+        "bitwise": 24,
+        "max_abs": 0.0
+      },
+      {
+        "n": 24,
+        "bitwise": 0,
+        "max_abs": 5.960464477539063e-08
+      }
+    ]
+  },
+  {
+    "event": "25",
+    "outputs": [
+      {
+        "n": 12288,
+        "bitwise": 12288,
+        "max_abs": 0.0
+      },
+      {
+        "n": 24,
+        "bitwise": 24,
+        "max_abs": 0.0
+      },
+      {
+        "n": 24,
+        "bitwise": 24,
+        "max_abs": 0.0
+      }
+    ]
+  }
+]

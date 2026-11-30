@@ -1,0 +1,95 @@
+{
+  "scope": "P4 fresh factorial and independent extended genuine Walker CPU window, not a retry of the frozen 139 queue.",
+  "development_seed": 149,
+  "holdout_seed": 151,
+  "dev_steps": 1,
+  "steps": 8,
+  "sq": [
+    4,
+    8,
+    16,
+    24,
+    32,
+    48
+  ],
+  "cal_sq": [
+    4,
+    32
+  ],
+  "full_probes": [
+    12,
+    16,
+    23,
+    25,
+    47,
+    49
+  ],
+  "row_probes": [
+    4,
+    7,
+    9,
+    15,
+    16,
+    17,
+    23,
+    25,
+    32,
+    47,
+    49
+  ],
+  "row_counts": [
+    2,
+    3,
+    4,
+    24
+  ],
+  "blind_sq": [
+    8,
+    24,
+    48
+  ],
+  "shape_classes": [
+    "ln_small",
+    "ln_mid",
+    "ln_full",
+    "mul_small",
+    "mul_full"
+  ],
+  "selection": "One initial plan and the first subsequent natural plan at step>=2 inside eight continuous actual steps; no search for a favorable seed. Preserve the old 44 intervals: each selected plan supplies first 17 complete [512,512] LN, first 3 complete broadcast and the 4th broadcast short (12/20 rows), first [24,512] LN short (3/4 rows). Also take the next eleven genuinely distinct complete [24,512] LNs per plan in source order. 66 target ROIs, 396 cells, 990 pairs, 15 window pairs. On absence report actual extent; do not resample.",
+  "development": "First genuine plan from independent seed149. First LN is captured with all 24 authentic rows as factorial backing; first 2 are the short representative, the next distinct 24-row LN is 24-row representative, one full 512-row LN and one complete and one 8-row multiply. Row factorial varies length only in the same original inputs/symbols and starts under identical process reset, two warm and two timed invocations. Test first operand may have a different source slice: pack the selected real input at the head of a fixed 24-row backing; all occupied padding uses actual data, never timed as extra rows. Input bundles and output workspace page aligned. Check real working-set change/static cache-line replays relative to previous 44-ROI archive before target timing.",
+  "frozen_transfer": "Concorde B+R-H plus target ELF-address counterfactual versus matched development class and an entry cost paid once. For LN2/3/4/24 transfer an actual equal-row representative at adjacent development capacities using linear interpolation in inverse q; remove the whole-ROI multiplicative extrapolation from two rows. For full LN transfer residual from same streaming shape using full development probes; multiply keeps previous mechanistic finite-queue shape between 4/32. No fitted coefficients. Charge every measured dev run, including extra row diagnostics, complete profile ancestry and trace preparation. All numerical predictions are sealed before direct target calls.",
+  "factorial_test": "For each n=2,3,4, compare adjacent 15/17 interpolation versus measured 16 and isolate error from scaling true 2-row 16-minus-32 relief by n/2. Verify their exact signed sum equals the legacy 2-row interpolation-and-scale error. Restore native and GPU output parity, same text/addresses, capture retired row-call timestamps where available. q16 is now physically observed on development; 8,24,48 remain untouched at every development size. Separately report 16 with its numeric label removed.",
+  "acceptance": {
+    "accuracy": "MAPE<=5% overall, LN and multiply separately, and unseen capacities overall and by operator. Report every shape family, worst and P95, equal-family means and the new 24-row stratum separately.",
+    "ranking": "Correct every 1% slower-normalized fast/slow/tie comparison within each of 66 ROIs and all 15 projected-sum comparisons. Distinct real ties and material differences mandatory; publish exact signs too. Preserve old core 44 subset, all five original capacities and actual observed new memory regime.",
+    "speed": "Measured total same two designated CPUs including trace acquisition, model rebuild, training/calibration, storage-register/cache analysis and seal; direct one uninterrupted guest per q, no per-case startup inflation. At least 10x in conjunction with accuracy plus all rankings. Report R&D-from-scratch sensitivity charging both previous exhaustive sweeps and their preparation, never conflate with deploying frozen workflow.",
+    "ablation": "Pure, previous size-scaled transfer, same-label inverse, linear, nearest, upper and type-specific simulations-only baseline, numerical shadow withholding exact q16 on development, entry-off, no cross-candidate reuse. Report per-family staged incremental benefit over strongest alternative and all ties, not merely gains over pure. Previous calibration compared as diagnostic, no training on held-out labels. Real standalone entry validation 2 layouts x q4/32.",
+    "no_target_feedback": true
+  },
+  "budget": {
+    "wall_time_limit_s": null,
+    "host_cpus": [
+      27,
+      28
+    ],
+    "parallel_cpu_jobs_max": 2,
+    "gpu_starts_max": 3,
+    "development_gpu_captures": 1,
+    "target_gpu_captures": 1,
+    "max_concurrent_gpu": 1,
+    "dev_stream_o3_starts_max": 8,
+    "dev_row_o3_starts_max": 44,
+    "primary_direct_starts_max": 6,
+    "extra_diagnostic_o3_starts_max": 4,
+    "sq_structural_sweeps_max": 2,
+    "model_builds_max": 4,
+    "guest_builds_or_specializations_max": 10,
+    "zero_tick_decodes_max": 2,
+    "retained_bytes_max": 1200000000,
+    "scratch_bytes_max": 1000000000,
+    "active_new_fit_coefficients": 0,
+    "network_downloads": 0,
+    "rtl": 0
+  },
+  "stop": "No enlargement of any experiment queue. Account failures, keep holdout blind and do not recycle labels as proof."
+}

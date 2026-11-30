@@ -1,0 +1,121 @@
+{
+  "first_invocation_lock": "configs/BUDGET_LOCK.yaml",
+  "meter_scope": "Command ledger through report generation. Counts exclude unmetered attachment preflight and this reporting command.",
+  "cpu_core_hours_scope": "Recorded host child user + system seconds; Docker process CPU and peak RSS/VRAM unavailable.",
+  "gpu_hours_scope": "Dedicated device allocation from container launch through exit, not active kernel time.",
+  "phases": {
+    "P0": {
+      "wall_time_s": 24.566064,
+      "logged_commands": 29,
+      "command_nonzero_exit_count": 3,
+      "measured_shell_child_cpu_s": 7.83,
+      "measured_shell_child_cpu_core_h": 0.002175,
+      "peak_measured_shell_child_rss_kib": 40084,
+      "gpu_container_launches": 1,
+      "single_device_container_allocated_s": 12.237539,
+      "gpu_allocated_h": 0.003399316,
+      "container_cpu_s": null,
+      "gpu_vram_peak_bytes": null,
+      "architectural_runs": 0,
+      "rtl_runs": 0,
+      "synthesis_runs": 0,
+      "analytic_real_replays": 0,
+      "cache_hits": null
+    },
+    "P1": {
+      "wall_time_s": 0.117369,
+      "logged_commands": 1,
+      "command_nonzero_exit_count": 0,
+      "measured_shell_child_cpu_s": 0.11,
+      "measured_shell_child_cpu_core_h": 3.0556e-05,
+      "peak_measured_shell_child_rss_kib": 13432,
+      "gpu_container_launches": 0,
+      "single_device_container_allocated_s": 0,
+      "gpu_allocated_h": 0.0,
+      "container_cpu_s": 0,
+      "gpu_vram_peak_bytes": null,
+      "architectural_runs": 0,
+      "rtl_runs": 0,
+      "synthesis_runs": 0,
+      "analytic_real_replays": 0,
+      "cache_hits": null
+    },
+    "P2": {
+      "wall_time_s": 21.626657,
+      "logged_commands": 8,
+      "command_nonzero_exit_count": 0,
+      "measured_shell_child_cpu_s": 8.45,
+      "measured_shell_child_cpu_core_h": 0.002347222,
+      "peak_measured_shell_child_rss_kib": 226156,
+      "gpu_container_launches": 1,
+      "single_device_container_allocated_s": 13.006561,
+      "gpu_allocated_h": 0.003612934,
+      "container_cpu_s": null,
+      "gpu_vram_peak_bytes": null,
+      "architectural_runs": 0,
+      "rtl_runs": 0,
+      "synthesis_runs": 0,
+      "analytic_real_replays": 0,
+      "cache_hits": null
+    },
+    "P3": {
+      "wall_time_s": 123.483248,
+      "logged_commands": 12,
+      "command_nonzero_exit_count": 1,
+      "measured_shell_child_cpu_s": 94.07,
+      "measured_shell_child_cpu_core_h": 0.026130556,
+      "peak_measured_shell_child_rss_kib": 211796,
+      "gpu_container_launches": 1,
+      "single_device_container_allocated_s": 29.07126,
+      "gpu_allocated_h": 0.00807535,
+      "container_cpu_s": null,
+      "gpu_vram_peak_bytes": null,
+      "architectural_runs": 0,
+      "rtl_runs": 0,
+      "synthesis_runs": 0,
+      "analytic_real_replays": 2,
+      "cache_hits": 0
+    }
+  },
+  "totals": {
+    "actual_real_smoke_scenarios_by_workload": {
+      "tdmpc2_adarep": 1,
+      "cosmos_worldcache": 0,
+      "worldparticle": 0
+    },
+    "hardware_configs_evaluated": 2,
+    "architectural_smoke_runs": 0,
+    "rtl_runs": 0,
+    "synthesis_runs": 0,
+    "gpu_container_launches": 3,
+    "gpu_job_peak_concurrency": 1,
+    "gpu_container_allocated_s": 54.31536,
+    "gpu_allocated_h": 0.0150876,
+    "measured_shell_child_cpu_core_h": 0.030683333,
+    "peak_measured_shell_child_rss_kib": 226156,
+    "paid_cloud_resources": 0,
+    "uploaded_weights_bytes": 0
+  },
+  "consumed_and_remaining": {
+    "P0_jobs": [
+      1,
+      0
+    ],
+    "P2_paired_passes": [
+      2,
+      0
+    ],
+    "P3_tiled_passes": [
+      2,
+      0
+    ],
+    "P3_real_analytic_evaluations": [
+      2,
+      0
+    ],
+    "architectural_smoke_first_invocation": [
+      0,
+      8
+    ]
+  }
+}

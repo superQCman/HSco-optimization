@@ -1,0 +1,37 @@
+acceptance_id,phase,result,evidence,limitation
+A01,P0,blocked,manifest.json|environment/td_source.sha256|raw/P0/direct_git_provenance.log,The workspace has no Git commit or reconstructable dirty patch. Input-byte and vendor pins are available.
+A02,P1,pass,VARIABLE_EFFECTS.csv|raw/P3/mechanism_suite.log|derived/PAIR_COMPARISON.json,SRAM is the only varied hardware parameter. Tiling derives from the feasible capacity.
+A03,P1,blocked,OPERATOR_SUPPORT.csv|ARCHITECTURE_SPEC.md|raw/P0/backend_inventory.log,FP32 source/reference arithmetic verified. CPU ISA timing backend and target FP32 RTL are absent.
+A04,P1,pass,raw/P1/freeze_design_and_scope.log|raw/P3/mechanism_suite.log,
+A05,P2,pass,workloads/tdmpc2_adarep/trace_audit.json|raw/P0/td_source_historical_hash.log|raw/P2/td_paired_capture.log,
+A06,P2,pass,workloads/tdmpc2_adarep/trace_audit.json|workloads/tdmpc2_adarep/semantic_trace.jsonl|raw/P2/derive_real_ir.log,
+A07,P2,fail,raw/P2/td_capture/paired.json|raw/P3/tiled_reference/equivalence.json,"Instrumented source is exact, tiled reference rollouts differ from the captured source from step 3."
+A08,P2,pass,workloads/tdmpc2_adarep/state_manifest.json|configs/TD_SCENARIO.json,
+A09,P2,pass,raw/P2/td_capture/paired.json|derived/PAIR_COMPARISON.json,One ordered pair. Bitwise value digest is archived. Wall-time overhead is descriptive.
+A10,P3,pass,raw/P3/mechanism_suite.log,
+A11,P3,pass,raw/P3/mechanism_suite.log|raw/P3/verify_event_streams.log,
+A12,P3,pass,raw/P3/mechanism_suite.log|derived/PAIR_COMPARISON.json|raw/P3/verify_event_streams.log,
+A13,P3,pass,raw/P3/verify_event_streams.log|derived/PAIR_COMPARISON.json,Addressless DRAM storage and scope-boundary retirements.
+A14,P3,pass,raw/P3/mechanism_suite.log|derived/PAIR_COMPARISON.json|raw/P3/tiled_reference/equivalence.json,Exact blocking and isolated GEMM tolerance checked. Full control quality gate below failed.
+A15,P3,pass,raw/P3/mechanism_suite.log|raw/P3/verify_event_streams.log|derived/PAIR_COMPARISON.json,Event queue and FIFO proof in assumed model. Detailed fabric/DRAM backend still missing.
+A16,P3,pass,raw/P3/mechanism_suite.log|raw/P3/verify_event_streams.log,"Separate transfer events and queue duration, no calibrated target CPI."
+A17,P3,pass,raw/P3/verify_event_streams.log|derived/PAIR_COMPARISON.json,
+A18,P3,pass,raw/P3/verify_event_streams.log|workloads/tdmpc2_adarep/trace_audit.json,Offline trace replay. Branch bodies release after monitor visibility; mapper receives only current call shape and fixed config.
+A19,later,not_run,,Outside the authorized P0–P3 run; no stage pass asserted
+A20,later,not_run,,Outside the authorized P0–P3 run; no stage pass asserted
+A21,later,not_run,,Outside the authorized P0–P3 run; no stage pass asserted
+A22,later,not_run,,Outside the authorized P0–P3 run; no stage pass asserted
+A23,later,not_run,,Outside the authorized P0–P3 run; no stage pass asserted
+A24,later,not_run,,Outside the authorized P0–P3 run; no stage pass asserted
+A25,later,not_run,,Outside the authorized P0–P3 run; no stage pass asserted
+A26,later,not_run,,Outside the authorized P0–P3 run; no stage pass asserted
+A27,later,not_run,,Outside the authorized P0–P3 run; no stage pass asserted
+A28,later,not_run,,Outside the authorized P0–P3 run; no stage pass asserted
+A29,later,not_run,,Outside the authorized P0–P3 run; no stage pass asserted
+A30,later,not_run,,Outside the authorized P0–P3 run; no stage pass asserted
+A31,later,not_run,,Outside the authorized P0–P3 run; no stage pass asserted
+A32,P0,pass,configs/BUDGET_LOCK.yaml|raw/P0/td_gpu_one_action.log,
+A32,P3,pass,configs/BUDGET_LOCK.yaml|raw/P3/tiled_functional_reference.log|derived/PAIR_COMPARISON.json,
+P0-seed106-smoke,P0,pass,raw/P0/td_gpu_one_action.log,
+P0-assets,P0,pass,CAPABILITY_MATRIX.csv|EXISTING_EVIDENCE_INDEX.csv|raw/P0/particle_artifacts.log,
+P3-real-counterfactual-quality,P3,fail,raw/P3/tiled_reference/equivalence.json|derived/candidate_A/evaluation_result.json|derived/candidate_B/evaluation_result.json,

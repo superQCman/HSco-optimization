@@ -1,0 +1,380 @@
+{
+  "status": "partial_verified_reference_design",
+  "support": {
+    "compute": {
+      "1,128,24,1": {
+        "predicted_cycles": 328,
+        "reference_cycles": 328,
+        "absolute_pct_error": 0.0,
+        "case_id": 85,
+        "scope": "real"
+      },
+      "1,128,256,1": {
+        "predicted_cycles": 2184,
+        "reference_cycles": 2184,
+        "absolute_pct_error": 0.0,
+        "case_id": 301,
+        "scope": "holdout"
+      },
+      "1,128,512,1": {
+        "predicted_cycles": 4232,
+        "reference_cycles": 4232,
+        "absolute_pct_error": 0.0,
+        "case_id": 302,
+        "scope": "holdout"
+      },
+      "1,128,518,1": {
+        "predicted_cycles": 4280,
+        "reference_cycles": 4280,
+        "absolute_pct_error": 0.0,
+        "case_id": 303,
+        "scope": "holdout"
+      },
+      "24,12,512,1": {
+        "predicted_cycles": 1088,
+        "reference_cycles": 1088,
+        "absolute_pct_error": 0.0,
+        "case_id": 304,
+        "scope": "holdout"
+      },
+      "24,128,512,1": {
+        "predicted_cycles": 8816,
+        "reference_cycles": 8816,
+        "absolute_pct_error": 0.0,
+        "case_id": 305,
+        "scope": "holdout"
+      },
+      "24,128,518,1": {
+        "predicted_cycles": 8912,
+        "reference_cycles": 8912,
+        "absolute_pct_error": 0.0,
+        "case_id": 306,
+        "scope": "holdout"
+      },
+      "64,101,512,0": {
+        "predicted_cycles": 15160,
+        "reference_cycles": 15160,
+        "absolute_pct_error": 0.0,
+        "case_id": 307,
+        "scope": "holdout"
+      },
+      "64,101,512,1": {
+        "predicted_cycles": 15564,
+        "reference_cycles": 15564,
+        "absolute_pct_error": 0.0,
+        "case_id": 308,
+        "scope": "holdout"
+      },
+      "64,128,512,0": {
+        "predicted_cycles": 17376,
+        "reference_cycles": 17376,
+        "absolute_pct_error": 0.0,
+        "case_id": 309,
+        "scope": "holdout"
+      },
+      "64,128,512,1": {
+        "predicted_cycles": 17888,
+        "reference_cycles": 17888,
+        "absolute_pct_error": 0.0,
+        "case_id": 310,
+        "scope": "holdout"
+      },
+      "64,128,518,0": {
+        "predicted_cycles": 17568,
+        "reference_cycles": 17568,
+        "absolute_pct_error": 0.0,
+        "case_id": 311,
+        "scope": "holdout"
+      },
+      "64,128,518,1": {
+        "predicted_cycles": 18080,
+        "reference_cycles": 18080,
+        "absolute_pct_error": 0.0,
+        "case_id": 312,
+        "scope": "holdout"
+      },
+      "128,12,512,1": {
+        "predicted_cycles": 4408,
+        "reference_cycles": 4408,
+        "absolute_pct_error": 0.0,
+        "case_id": 313,
+        "scope": "holdout"
+      },
+      "128,101,512,0": {
+        "predicted_cycles": 30320,
+        "reference_cycles": 30320,
+        "absolute_pct_error": 0.0,
+        "case_id": 314,
+        "scope": "holdout"
+      },
+      "128,101,512,1": {
+        "predicted_cycles": 31128,
+        "reference_cycles": 31128,
+        "absolute_pct_error": 0.0,
+        "case_id": 315,
+        "scope": "holdout"
+      },
+      "128,128,512,0": {
+        "predicted_cycles": 34752,
+        "reference_cycles": 34752,
+        "absolute_pct_error": 0.0,
+        "case_id": 316,
+        "scope": "holdout"
+      },
+      "128,128,512,1": {
+        "predicted_cycles": 35776,
+        "reference_cycles": 35776,
+        "absolute_pct_error": 0.0,
+        "case_id": 317,
+        "scope": "holdout"
+      },
+      "128,128,518,0": {
+        "predicted_cycles": 35136,
+        "reference_cycles": 35136,
+        "absolute_pct_error": 0.0,
+        "case_id": 318,
+        "scope": "holdout"
+      },
+      "128,128,518,1": {
+        "predicted_cycles": 36160,
+        "reference_cycles": 36160,
+        "absolute_pct_error": 0.0,
+        "case_id": 319,
+        "scope": "holdout"
+      }
+    },
+    "dma": {
+      "dma_read:12896": {
+        "predicted_cycles": 411,
+        "reference_cycles": 411,
+        "absolute_pct_error": 0.0,
+        "case_id": 84,
+        "scope": "real_read"
+      },
+      "dma_write:512": {
+        "predicted_cycles": 21,
+        "reference_cycles": 21,
+        "absolute_pct_error": 0.0,
+        "case_id": 86,
+        "scope": "real_write"
+      },
+      "dma_read:73776": {
+        "predicted_cycles": 2329,
+        "reference_cycles": 2329,
+        "absolute_pct_error": 0.0,
+        "case_id": 401,
+        "scope": "holdout"
+      },
+      "dma_read:132608": {
+        "predicted_cycles": 4181,
+        "reference_cycles": 4181,
+        "absolute_pct_error": 0.0,
+        "case_id": 402,
+        "scope": "holdout"
+      },
+      "dma_read:264704": {
+        "predicted_cycles": 8341,
+        "reference_cycles": 8341,
+        "absolute_pct_error": 0.0,
+        "case_id": 403,
+        "scope": "holdout"
+      },
+      "dma_read:267800": {
+        "predicted_cycles": 8439,
+        "reference_cycles": 8439,
+        "absolute_pct_error": 0.0,
+        "case_id": 404,
+        "scope": "holdout"
+      },
+      "dma_read:286768": {
+        "predicted_cycles": 9037,
+        "reference_cycles": 9037,
+        "absolute_pct_error": 0.0,
+        "case_id": 405,
+        "scope": "holdout"
+      },
+      "dma_read:311808": {
+        "predicted_cycles": 9825,
+        "reference_cycles": 9825,
+        "absolute_pct_error": 0.0,
+        "case_id": 406,
+        "scope": "holdout"
+      },
+      "dma_read:315456": {
+        "predicted_cycles": 9940,
+        "reference_cycles": 9940,
+        "absolute_pct_error": 0.0,
+        "case_id": 407,
+        "scope": "holdout"
+      },
+      "dma_read:337920": {
+        "predicted_cycles": 10647,
+        "reference_cycles": 10647,
+        "absolute_pct_error": 0.0,
+        "case_id": 408,
+        "scope": "holdout"
+      },
+      "dma_read:338324": {
+        "predicted_cycles": 10660,
+        "reference_cycles": 10660,
+        "absolute_pct_error": 0.0,
+        "case_id": 409,
+        "scope": "holdout"
+      },
+      "dma_read:393216": {
+        "predicted_cycles": 12388,
+        "reference_cycles": 12388,
+        "absolute_pct_error": 0.0,
+        "case_id": 410,
+        "scope": "holdout"
+      },
+      "dma_read:393728": {
+        "predicted_cycles": 12405,
+        "reference_cycles": 12405,
+        "absolute_pct_error": 0.0,
+        "case_id": 411,
+        "scope": "holdout"
+      },
+      "dma_read:397824": {
+        "predicted_cycles": 12534,
+        "reference_cycles": 12534,
+        "absolute_pct_error": 0.0,
+        "case_id": 412,
+        "scope": "holdout"
+      },
+      "dma_read:398336": {
+        "predicted_cycles": 12550,
+        "reference_cycles": 12550,
+        "absolute_pct_error": 0.0,
+        "case_id": 413,
+        "scope": "holdout"
+      },
+      "dma_read:468992": {
+        "predicted_cycles": 14775,
+        "reference_cycles": 14775,
+        "absolute_pct_error": 0.0,
+        "case_id": 414,
+        "scope": "holdout"
+      },
+      "dma_read:469396": {
+        "predicted_cycles": 14788,
+        "reference_cycles": 14788,
+        "absolute_pct_error": 0.0,
+        "case_id": 415,
+        "scope": "holdout"
+      },
+      "dma_read:524288": {
+        "predicted_cycles": 16516,
+        "reference_cycles": 16516,
+        "absolute_pct_error": 0.0,
+        "case_id": 416,
+        "scope": "holdout"
+      },
+      "dma_read:524800": {
+        "predicted_cycles": 16533,
+        "reference_cycles": 16533,
+        "absolute_pct_error": 0.0,
+        "case_id": 417,
+        "scope": "holdout"
+      },
+      "dma_read:530432": {
+        "predicted_cycles": 16710,
+        "reference_cycles": 16710,
+        "absolute_pct_error": 0.0,
+        "case_id": 418,
+        "scope": "holdout"
+      },
+      "dma_read:530944": {
+        "predicted_cycles": 16726,
+        "reference_cycles": 16726,
+        "absolute_pct_error": 0.0,
+        "case_id": 419,
+        "scope": "holdout"
+      },
+      "dma_write:1152": {
+        "predicted_cycles": 41,
+        "reference_cycles": 41,
+        "absolute_pct_error": 0.0,
+        "case_id": 421,
+        "scope": "holdout"
+      },
+      "dma_write:6144": {
+        "predicted_cycles": 198,
+        "reference_cycles": 198,
+        "absolute_pct_error": 0.0,
+        "case_id": 422,
+        "scope": "holdout"
+      },
+      "dma_write:12288": {
+        "predicted_cycles": 391,
+        "reference_cycles": 391,
+        "absolute_pct_error": 0.0,
+        "case_id": 423,
+        "scope": "holdout"
+      },
+      "dma_write:25856": {
+        "predicted_cycles": 819,
+        "reference_cycles": 819,
+        "absolute_pct_error": 0.0,
+        "case_id": 424,
+        "scope": "holdout"
+      },
+      "dma_write:32768": {
+        "predicted_cycles": 1036,
+        "reference_cycles": 1036,
+        "absolute_pct_error": 0.0,
+        "case_id": 425,
+        "scope": "holdout"
+      },
+      "dma_write:51712": {
+        "predicted_cycles": 1633,
+        "reference_cycles": 1633,
+        "absolute_pct_error": 0.0,
+        "case_id": 426,
+        "scope": "holdout"
+      },
+      "dma_write:65536": {
+        "predicted_cycles": 2068,
+        "reference_cycles": 2068,
+        "absolute_pct_error": 0.0,
+        "case_id": 427,
+        "scope": "holdout"
+      }
+    }
+  },
+  "array_implementation": "Active output-stationary wave with one local clear, FP32 1-cycle recurrence contract, ideal supplies, 16-wide bias epilogue",
+  "dma_implementation": "Page-aligned packed, 32 B per beat, 128 beat/4 KiB maximum per burst, AXI RAM staging model, unloaded endpoints.",
+  "dma_terms": {
+    "dma_read": {
+      "descriptor_to_first_axi_cycles": 4,
+      "last_axi_to_completed_cycles": 2,
+      "cycles_between_bursts": 1,
+      "development_ids": [
+        84,
+        110,
+        111,
+        112,
+        113
+      ]
+    },
+    "dma_write": {
+      "descriptor_to_first_axi_cycles": 4,
+      "last_axi_to_completed_cycles": 2,
+      "cycles_between_bursts": 1,
+      "development_ids": [
+        86,
+        114,
+        115,
+        116,
+        117
+      ]
+    }
+  },
+  "limit_pct": 5,
+  "dda_assumptions": [
+    "Only target-matched declared structural features",
+    "Equal fixed clocks",
+    "Local stage no inter-chip or DRAM penalty"
+  ],
+  "cpu_d2d_dram_complete_target": null
+}

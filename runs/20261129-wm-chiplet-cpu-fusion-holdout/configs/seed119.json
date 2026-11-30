@@ -1,0 +1,1090 @@
+{
+  "scenario": {
+    "workload_id": "tdmpc2_adarep",
+    "scene_id": "walker-walk-119",
+    "task": "walker-walk",
+    "seed": 119,
+    "steps": 32,
+    "code_commit_declared": "332f19e4aba4bffe2dc736f45ea7f7bdc585903a",
+    "checkpoint": "checkpoints/tdmpc2/walker-walk-1.pt",
+    "checkpoint_sha256": "6b22a70c41e1cf49a8875457afb8b1f643fcba0c6a1f9c3b2e289790e7d8a64b",
+    "weights_revision": "8fb2a82efb3bae96941da440128fe1332e4394fd",
+    "controller": {
+      "interval": 2,
+      "epsilon0": 0.35,
+      "alpha_delta": 0.2,
+      "alpha_l": 0.2,
+      "gamma": 0.1,
+      "window": 10
+    },
+    "planner": {
+      "mpc": true,
+      "model_size": 5,
+      "horizon": 3,
+      "iterations": 6,
+      "num_samples": 512,
+      "num_pi_trajs": 24,
+      "num_elites": 64,
+      "action_dim": 6,
+      "latent_dim": 512,
+      "mlp_dim": 512,
+      "enc_dim": 256,
+      "num_enc_layers": 2,
+      "num_q": 5,
+      "num_bins": 101,
+      "compile": false,
+      "eval_mode": false,
+      "dtype": "torch.float32"
+    },
+    "state": "cold_controller_at_environment_reset",
+    "split": "test",
+    "reference_device": "single local H100 in pinned container; paired tiled eager FP32; TF32 disabled",
+    "quality": {
+      "official": "500-step undiscounted return divided by 1000; not measured in this prefix",
+      "capture": "bitwise action/observation/reward and exact branch/cursor/pinned config",
+      "functional_candidate": "exact reason, cursor and plan-step; compare all window actions, observations and per-step rewards",
+      "gemm_rtol": 0.0001,
+      "gemm_atol": 0.0001,
+      "rollout_rtol": 0.0001,
+      "rollout_atol": 0.0001
+    },
+    "timing_window": "Controller admission at post-reset observation 0 through completion of action 31. Observation readiness after previous action. MuJoCo execution and gap, model initialization, instrumentation, and startup excluded from target.",
+    "reference_arithmetic": {
+      "id": "profile-A-row-partition-full-K-fp32",
+      "rule": "Both candidates execute the canonical A arithmetic subtiles within each candidate's physical SRAM block. Each output uses the full K and original bias; physical blocks never split the canonical row partition.",
+      "capture_profile": "A",
+      "candidate_profiles": [
+        "A",
+        "B"
+      ]
+    }
+  },
+  "effective": {
+    "fidelity": "analytic_event",
+    "hardware": {
+      "accumulator_dtype": "float32",
+      "cpu_chiplets": 1,
+      "cpu_cores": 1,
+      "cpu_dispatch_cycles": 40,
+      "cpu_hz": 2000000000,
+      "cpu_isa": "x86_64",
+      "cpu_setup_cycles": 24,
+      "cpu_view_cycles": 8,
+      "d2d_alignment_bytes": 32,
+      "d2d_bytes_per_cycle": 32,
+      "d2d_header_bytes": 32,
+      "d2d_hz": 800000000,
+      "d2d_links": 1,
+      "d2d_setup_cycles": 8,
+      "dma_bytes_per_cycle": 32,
+      "dma_engines": 1,
+      "dma_hz": 600000000,
+      "dma_setup_cycles": 6,
+      "dram_bytes_per_cycle": 64,
+      "dram_capacity_bytes": 1073741824,
+      "dram_controllers": 1,
+      "dram_hz": 750000000,
+      "dram_setup_cycles": 30,
+      "npu_array_cols": 16,
+      "npu_array_rows": 16,
+      "npu_chiplets": 1,
+      "npu_config_cycles": 16,
+      "npu_dtype": "float32",
+      "npu_hz": 900000000,
+      "npu_sram_bytes_per_tile": 491520,
+      "npu_tiles_per_chiplet": 2
+    },
+    "model_version": "wm-serial-aten-tiled-gemm-v1",
+    "parameter_version": "event-assumptions-v1",
+    "policy": {
+      "controller_issue": "serial_source_semantic_order",
+      "cpu_threads": 1,
+      "cross_operator_npu_residency": false,
+      "decision_information": "revealed_current_ATen_call_only",
+      "double_buffering": false,
+      "extra_recomputation": false,
+      "functional_arithmetic": {
+        "canonical_sram_bytes_per_tile": 491520,
+        "id": "profile-A-row-partition-full-K-fp32"
+      },
+      "id": "fixed-placement-output-stationary-v1",
+      "m_block_candidates": [
+        128,
+        64,
+        32,
+        16,
+        8,
+        4,
+        2,
+        1
+      ],
+      "memory_home": "CPU_attached_DRAM",
+      "n_block_max": 128,
+      "placement": "supported_fp32_GEMM_on_NPU__remaining_ATen_on_CPU",
+      "resource_arbitration": "earliest_available_FIFO_same_time_by_submission_id",
+      "tile_assignment": "row_major_round_robin"
+    },
+    "scenario": {
+      "workload_id": "tdmpc2_adarep",
+      "scene_id": "walker-walk-119",
+      "task": "walker-walk",
+      "seed": 119,
+      "steps": 32,
+      "code_commit_declared": "332f19e4aba4bffe2dc736f45ea7f7bdc585903a",
+      "checkpoint": "checkpoints/tdmpc2/walker-walk-1.pt",
+      "checkpoint_sha256": "6b22a70c41e1cf49a8875457afb8b1f643fcba0c6a1f9c3b2e289790e7d8a64b",
+      "weights_revision": "8fb2a82efb3bae96941da440128fe1332e4394fd",
+      "controller": {
+        "interval": 2,
+        "epsilon0": 0.35,
+        "alpha_delta": 0.2,
+        "alpha_l": 0.2,
+        "gamma": 0.1,
+        "window": 10
+      },
+      "planner": {
+        "mpc": true,
+        "model_size": 5,
+        "horizon": 3,
+        "iterations": 6,
+        "num_samples": 512,
+        "num_pi_trajs": 24,
+        "num_elites": 64,
+        "action_dim": 6,
+        "latent_dim": 512,
+        "mlp_dim": 512,
+        "enc_dim": 256,
+        "num_enc_layers": 2,
+        "num_q": 5,
+        "num_bins": 101,
+        "compile": false,
+        "eval_mode": false,
+        "dtype": "torch.float32"
+      },
+      "state": "cold_controller_at_environment_reset",
+      "split": "test",
+      "reference_device": "single local H100 in pinned container; paired tiled eager FP32; TF32 disabled",
+      "quality": {
+        "official": "500-step undiscounted return divided by 1000; not measured in this prefix",
+        "capture": "bitwise action/observation/reward and exact branch/cursor/pinned config",
+        "functional_candidate": "exact reason, cursor and plan-step; compare all window actions, observations and per-step rewards",
+        "gemm_rtol": 0.0001,
+        "gemm_atol": 0.0001,
+        "rollout_rtol": 0.0001,
+        "rollout_atol": 0.0001
+      },
+      "timing_window": "Controller admission at post-reset observation 0 through completion of action 31. Observation readiness after previous action. MuJoCo execution and gap, model initialization, instrumentation, and startup excluded from target.",
+      "reference_arithmetic": {
+        "id": "profile-A-row-partition-full-K-fp32",
+        "rule": "Both candidates execute the canonical A arithmetic subtiles within each candidate's physical SRAM block. Each output uses the full K and original bias; physical blocks never split the canonical row partition.",
+        "capture_profile": "A",
+        "candidate_profiles": [
+          "A",
+          "B"
+        ]
+      }
+    }
+  },
+  "baseline": {
+    "steps": [
+      {
+        "step": 0,
+        "path": "replan",
+        "reason": "episode_reset",
+        "cursor_before": 0,
+        "plan_before": null,
+        "plan_step": 0,
+        "cursor_after": 1,
+        "deviation": null,
+        "sensitivity": null,
+        "threshold": null,
+        "visibility_event": 15,
+        "controller_objects": {
+          "plan": {
+            "object": 1653,
+            "version": 0,
+            "shape": [
+              3,
+              6
+            ],
+            "stride": [
+              6,
+              1
+            ],
+            "storage_offset_elements": 0,
+            "item_bytes": 4,
+            "dtype": "float32"
+          },
+          "nominal": [
+            {
+              "object": 74,
+              "version": 0,
+              "shape": [
+                1,
+                512
+              ],
+              "stride": [
+                512,
+                1
+              ],
+              "storage_offset_elements": 0,
+              "item_bytes": 4,
+              "dtype": "float32"
+            },
+            {
+              "object": 1669,
+              "version": 0,
+              "shape": [
+                1,
+                512
+              ],
+              "stride": [
+                512,
+                1
+              ],
+              "storage_offset_elements": 0,
+              "item_bytes": 4,
+              "dtype": "float32"
+            },
+            {
+              "object": 1685,
+              "version": 0,
+              "shape": [
+                1,
+                512
+              ],
+              "stride": [
+                512,
+                1
+              ],
+              "storage_offset_elements": 0,
+              "item_bytes": 4,
+              "dtype": "float32"
+            },
+            {
+              "object": 1701,
+              "version": 0,
+              "shape": [
+                1,
+                512
+              ],
+              "stride": [
+                512,
+                1
+              ],
+              "storage_offset_elements": 0,
+              "item_bytes": 4,
+              "dtype": "float32"
+            }
+          ],
+          "latent": {
+            "object": 74,
+            "version": 0,
+            "shape": [
+              1,
+              512
+            ],
+            "stride": [
+              512,
+              1
+            ],
+            "storage_offset_elements": 0,
+            "item_bytes": 4,
+            "dtype": "float32"
+          },
+          "previous_action": {
+            "object": 1653,
+            "version": 0,
+            "shape": [
+              6
+            ],
+            "stride": [
+              1
+            ],
+            "storage_offset_elements": 0,
+            "item_bytes": 4,
+            "dtype": "float32"
+          },
+          "warm_mean": {
+            "object": 62,
+            "version": 1,
+            "shape": [
+              3,
+              6
+            ],
+            "stride": [
+              6,
+              1
+            ],
+            "storage_offset_elements": 0,
+            "item_bytes": 4,
+            "dtype": "float32"
+          }
+        },
+        "reference_checks": {
+          "operator_sha256": "2ae42b7ff60a681bdf057180e71d8e3777687bd33baf9abdaabeed42a4bf7434",
+          "aten_calls": 1845,
+          "controller_state_sha256": {
+            "plan": "e7017b7b74904c9b2745f831924d5d131342fd09edbafbf2298557a6a77bdb04",
+            "latent": "3a80bc4ce467f9fecaab3d9a4848b79dd3fb11db395562eb81093c08bd1e36fb",
+            "previous_action": "86c54f9d0b1ab5dc1d40b164a0ea60bc81ce7f437452411b399251f2e84901eb",
+            "warm_mean": "bc82a915a38ff7b177e856b092def7832336bed3db38113e70c34255142314ad",
+            "cpu_rng": "05e5856f7a9ece3620fdb6c21c3aeeed50b92c3865e18c5a4f51e9300e963333",
+            "cuda_rng": "5e0e13d2e37c44b79ce4d89c3be3aa94dc1d321027483eb45dc14a0bcc511d6d",
+            "nominal_0": "3a80bc4ce467f9fecaab3d9a4848b79dd3fb11db395562eb81093c08bd1e36fb",
+            "nominal_1": "9bbc830c66050c78ec69817e58a26348ef226544fbcd71e4eac21e815705acb4",
+            "nominal_2": "fec92e6a65b937072d0d94a6f161c1a403d13afe6f29e49ebd5a7089894c29c3",
+            "nominal_3": "d12d46df68f6f16da0088ec069fc5cfb907212d17df0551fba39900546fc1db7",
+            "mujoCo_state_sha256": "d7dfe7401a7ef65c9fdb2ec768afbe62cff3cf7b1f1e01200b6f2f9d25975572",
+            "deviation_history_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "sensitivity_history_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          }
+        },
+        "observation": [
+          -0.5767710208892822,
+          0.8169058561325073,
+          0.07873738557100296,
+          0.9968953728675842,
+          -0.9072140455245972,
+          -0.4206692576408386,
+          -0.9992812871932983,
+          -0.03790650889277458,
+          0.3498154580593109,
+          0.9368186593055725,
+          -0.857300341129303,
+          -0.5148165822029114,
+          -0.30675867199897766,
+          -0.9517873525619507,
+          1.2999999523162842,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "action": [
+          -0.5125261545181274,
+          0.9656009674072266,
+          -0.6999574899673462,
+          -0.40768930315971375,
+          -0.16534394025802612,
+          -0.20039084553718567
+        ],
+        "reward": 0.3490954041481018,
+        "next_observation": [
+          -0.3691118359565735,
+          0.9293850064277649,
+          -0.16971810162067413,
+          0.9854926466941833,
+          -0.9224729537963867,
+          -0.38606175780296326,
+          -0.9125882983207703,
+          -0.4088796377182007,
+          0.10974372178316116,
+          0.993959903717041,
+          -0.7929243445396423,
+          -0.6093200445175171,
+          -0.14428308606147766,
+          -0.989536464214325,
+          1.2739872932434082,
+          -0.9400569796562195,
+          0.6034252643585205,
+          -9.60218334197998,
+          -19.549705505371094,
+          12.507841110229492,
+          -16.26173973083496,
+          -19.381242752075195,
+          6.0350141525268555,
+          -2.0654733180999756
+        ]
+      },
+      {
+        "step": 1,
+        "path": "replan",
+        "reason": "deviation_exceeded",
+        "cursor_before": 1,
+        "plan_before": 0,
+        "plan_step": 1,
+        "cursor_after": 1,
+        "deviation": 0.38952264189720154,
+        "sensitivity": 1.0095545053482056,
+        "threshold": 0.2645731374129993,
+        "visibility_event": 1883,
+        "controller_objects": {
+          "plan": {
+            "object": 3302,
+            "version": 0,
+            "shape": [
+              3,
+              6
+            ],
+            "stride": [
+              6,
+              1
+            ],
+            "storage_offset_elements": 0,
+            "item_bytes": 4,
+            "dtype": "float32"
+          },
+          "nominal": [
+            {
+              "object": 1714,
+              "version": 0,
+              "shape": [
+                1,
+                512
+              ],
+              "stride": [
+                512,
+                1
+              ],
+              "storage_offset_elements": 0,
+              "item_bytes": 4,
+              "dtype": "float32"
+            },
+            {
+              "object": 3318,
+              "version": 0,
+              "shape": [
+                1,
+                512
+              ],
+              "stride": [
+                512,
+                1
+              ],
+              "storage_offset_elements": 0,
+              "item_bytes": 4,
+              "dtype": "float32"
+            },
+            {
+              "object": 3334,
+              "version": 0,
+              "shape": [
+                1,
+                512
+              ],
+              "stride": [
+                512,
+                1
+              ],
+              "storage_offset_elements": 0,
+              "item_bytes": 4,
+              "dtype": "float32"
+            },
+            {
+              "object": 3350,
+              "version": 0,
+              "shape": [
+                1,
+                512
+              ],
+              "stride": [
+                512,
+                1
+              ],
+              "storage_offset_elements": 0,
+              "item_bytes": 4,
+              "dtype": "float32"
+            }
+          ],
+          "latent": {
+            "object": 1714,
+            "version": 0,
+            "shape": [
+              1,
+              512
+            ],
+            "stride": [
+              512,
+              1
+            ],
+            "storage_offset_elements": 0,
+            "item_bytes": 4,
+            "dtype": "float32"
+          },
+          "previous_action": {
+            "object": 3302,
+            "version": 0,
+            "shape": [
+              6
+            ],
+            "stride": [
+              1
+            ],
+            "storage_offset_elements": 0,
+            "item_bytes": 4,
+            "dtype": "float32"
+          },
+          "warm_mean": {
+            "object": 62,
+            "version": 2,
+            "shape": [
+              3,
+              6
+            ],
+            "stride": [
+              6,
+              1
+            ],
+            "storage_offset_elements": 0,
+            "item_bytes": 4,
+            "dtype": "float32"
+          }
+        },
+        "reference_checks": {
+          "operator_sha256": "cbe9da3aa73f1e202ebf1d14f08ada50f07b82a60df161e14015ed406262a688",
+          "aten_calls": 1857,
+          "controller_state_sha256": {
+            "plan": "7321c0427f1f07f28b66ab055d950e052800a1b6dc5473b91032d3ee282c246b",
+            "latent": "efdfc72a035635531e6fc6379146d25597e2e6f1b068f293b0946b230ca17e26",
+            "previous_action": "17f5706ca76b35a3ec7b42afb606261e283b369e439b803ee15fbbaf93c966ca",
+            "warm_mean": "ed4d89b182fe856f1bc99b46d2020458faf935036d9175645356feb39219db81",
+            "cpu_rng": "05e5856f7a9ece3620fdb6c21c3aeeed50b92c3865e18c5a4f51e9300e963333",
+            "cuda_rng": "b0d37fdd92b873af1d967af37516242de176c1c6cf236dcbe0d745e046bd4744",
+            "nominal_0": "efdfc72a035635531e6fc6379146d25597e2e6f1b068f293b0946b230ca17e26",
+            "nominal_1": "0733d4f7b4727b2a03ae648fdf19742bab77822b9b129bd1dfebeb161ef1129d",
+            "nominal_2": "48373a6dc6fb176e69b3e5d2876e48168bedcc6b1b00c668515ec04661409d30",
+            "nominal_3": "b5c5afc14b8301367724e6f6b7b8fe84a6cea9f5f1f4f25ad29a90889ff40566",
+            "mujoCo_state_sha256": "76f603eec9687dfc0c4ceb50e77539b8560e2bba9f83300d270e70feb244c5b5",
+            "deviation_history_sha256": "21edc06998d74b20450fdaf609a70725ad06a1ffd685cc754f990d820293148a",
+            "sensitivity_history_sha256": "c4022135af16349b4678d69da7f04ab83aaed2996f140d8c9e6f4c1f39a99683"
+          }
+        },
+        "observation": [
+          -0.3691118359565735,
+          0.9293850064277649,
+          -0.16971810162067413,
+          0.9854926466941833,
+          -0.9224729537963867,
+          -0.38606175780296326,
+          -0.9125882983207703,
+          -0.4088796377182007,
+          0.10974372178316116,
+          0.993959903717041,
+          -0.7929243445396423,
+          -0.6093200445175171,
+          -0.14428308606147766,
+          -0.989536464214325,
+          1.2739872932434082,
+          -0.9400569796562195,
+          0.6034252643585205,
+          -9.60218334197998,
+          -19.549705505371094,
+          12.507841110229492,
+          -16.26173973083496,
+          -19.381242752075195,
+          6.0350141525268555,
+          -2.0654733180999756
+        ],
+        "action": [
+          0.8091120719909668,
+          -0.8803172707557678,
+          -1.0,
+          -0.3932344317436218,
+          0.9783393144607544,
+          0.23670561611652374
+        ],
+        "reward": 0.3409598767757416,
+        "next_observation": [
+          -0.03405602648854256,
+          0.9994199275970459,
+          -0.4260593354701996,
+          0.9046952128410339,
+          -0.9701890349388123,
+          -0.24234932661056519,
+          -0.2929994761943817,
+          -0.9561126232147217,
+          -0.32016366720199585,
+          0.9473622441291809,
+          -0.76255863904953,
+          -0.6469190716743469,
+          -0.12286689877510071,
+          -0.9924231767654419,
+          1.2210931777954102,
+          -1.207541584968567,
+          -0.12915071845054626,
+          -2.545398473739624,
+          -2.4613165855407715,
+          -0.20073559880256653,
+          2.1793527603149414,
+          -9.137190818786621,
+          7.600369453430176,
+          2.804931163787842
+        ]
+      }
+    ],
+    "initial_state": {
+      "physics_state": [
+        0.0,
+        0.0,
+        2.1855667552925073,
+        0.6935893972095191,
+        -2.083798202478219,
+        0.39626731409557325,
+        0.9721445291527329,
+        -2.468964143455745,
+        -0.7182169594412395,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "observation": [
+        -0.5767710208892822,
+        0.8169058561325073,
+        0.07873738557100296,
+        0.9968953728675842,
+        -0.9072140455245972,
+        -0.4206692576408386,
+        -0.9992812871932983,
+        -0.03790650889277458,
+        0.3498154580593109,
+        0.9368186593055725,
+        -0.857300341129303,
+        -0.5148165822029114,
+        -0.30675867199897766,
+        -0.9517873525619507,
+        1.2999999523162842,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "torch_cpu_rng": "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",
+      "torch_cuda_rng": "dwAAAAAAAAAAAAAAAAAAAA==",
+      "plan": null,
+      "forecast": null,
+      "monitor_history": [],
+      "cursor": 0,
+      "planner_warm_mean": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ]
+    }
+  },
+  "nodes": {
+    "25": {
+      "event_id": 25,
+      "logical_step": 0,
+      "stage": "plan",
+      "name": "aten.native_layer_norm.default",
+      "inputs": [
+        {
+          "object": 82,
+          "version": 0,
+          "shape": [
+            24,
+            512
+          ],
+          "stride": [
+            512,
+            1
+          ],
+          "storage_offset_elements": 0,
+          "item_bytes": 4,
+          "dtype": "float32"
+        },
+        {
+          "object": 36,
+          "version": 0,
+          "shape": [
+            512
+          ],
+          "stride": [
+            1
+          ],
+          "storage_offset_elements": 0,
+          "item_bytes": 4,
+          "dtype": "float32"
+        },
+        {
+          "object": 37,
+          "version": 0,
+          "shape": [
+            512
+          ],
+          "stride": [
+            1
+          ],
+          "storage_offset_elements": 0,
+          "item_bytes": 4,
+          "dtype": "float32"
+        }
+      ],
+      "outputs": [
+        {
+          "object": 83,
+          "version": 0,
+          "shape": [
+            24,
+            512
+          ],
+          "stride": [
+            512,
+            1
+          ],
+          "storage_offset_elements": 0,
+          "item_bytes": 4,
+          "dtype": "float32"
+        },
+        {
+          "object": 84,
+          "version": 0,
+          "shape": [
+            24,
+            1
+          ],
+          "stride": [
+            1,
+            1
+          ],
+          "storage_offset_elements": 0,
+          "item_bytes": 4,
+          "dtype": "float32"
+        },
+        {
+          "object": 85,
+          "version": 0,
+          "shape": [
+            24,
+            1
+          ],
+          "stride": [
+            1,
+            1
+          ],
+          "storage_offset_elements": 0,
+          "item_bytes": 4,
+          "dtype": "float32"
+        }
+      ],
+      "produced": [
+        83,
+        84,
+        85
+      ],
+      "inplace_mutations": [],
+      "scalars": {
+        "normalized_shape": [
+          512
+        ],
+        "eps": 1e-05
+      },
+      "index_lists": [],
+      "trajectory_id": "walker-walk-119",
+      "task_id": "0/plan",
+      "op_id": "25",
+      "template_id": "aten.native_layer_norm.default",
+      "reference_event_ids": [
+        25
+      ],
+      "dependencies": [
+        24
+      ],
+      "scalar_literals": [],
+      "visibility_event": 15
+    },
+    "2072": {
+      "event_id": 2072,
+      "logical_step": 1,
+      "stage": "plan",
+      "name": "aten.native_layer_norm.default",
+      "inputs": [
+        {
+          "object": 1891,
+          "version": 0,
+          "shape": [
+            512,
+            512
+          ],
+          "stride": [
+            512,
+            1
+          ],
+          "storage_offset_elements": 0,
+          "item_bytes": 4,
+          "dtype": "float32"
+        },
+        {
+          "object": 22,
+          "version": 0,
+          "shape": [
+            512
+          ],
+          "stride": [
+            1
+          ],
+          "storage_offset_elements": 0,
+          "item_bytes": 4,
+          "dtype": "float32"
+        },
+        {
+          "object": 23,
+          "version": 0,
+          "shape": [
+            512
+          ],
+          "stride": [
+            1
+          ],
+          "storage_offset_elements": 0,
+          "item_bytes": 4,
+          "dtype": "float32"
+        }
+      ],
+      "outputs": [
+        {
+          "object": 1892,
+          "version": 0,
+          "shape": [
+            512,
+            512
+          ],
+          "stride": [
+            512,
+            1
+          ],
+          "storage_offset_elements": 0,
+          "item_bytes": 4,
+          "dtype": "float32"
+        },
+        {
+          "object": 1893,
+          "version": 0,
+          "shape": [
+            512,
+            1
+          ],
+          "stride": [
+            1,
+            1
+          ],
+          "storage_offset_elements": 0,
+          "item_bytes": 4,
+          "dtype": "float32"
+        },
+        {
+          "object": 1894,
+          "version": 0,
+          "shape": [
+            512,
+            1
+          ],
+          "stride": [
+            1,
+            1
+          ],
+          "storage_offset_elements": 0,
+          "item_bytes": 4,
+          "dtype": "float32"
+        }
+      ],
+      "produced": [
+        1892,
+        1893,
+        1894
+      ],
+      "inplace_mutations": [],
+      "scalars": {
+        "normalized_shape": [
+          512
+        ],
+        "eps": 1e-05
+      },
+      "index_lists": [],
+      "trajectory_id": "walker-walk-119",
+      "task_id": "1/plan",
+      "op_id": "2072",
+      "template_id": "aten.native_layer_norm.default",
+      "reference_event_ids": [
+        2072
+      ],
+      "dependencies": [
+        2071
+      ],
+      "scalar_literals": [],
+      "visibility_event": 1883
+    },
+    "2082": {
+      "event_id": 2082,
+      "logical_step": 1,
+      "stage": "plan",
+      "name": "aten.mul.Tensor",
+      "inputs": [
+        {
+          "object": 1903,
+          "version": 0,
+          "shape": [
+            512,
+            101
+          ],
+          "stride": [
+            101,
+            1
+          ],
+          "storage_offset_elements": 0,
+          "item_bytes": 4,
+          "dtype": "float32"
+        },
+        {
+          "object": 1902,
+          "version": 0,
+          "shape": [
+            101
+          ],
+          "stride": [
+            1
+          ],
+          "storage_offset_elements": 0,
+          "item_bytes": 4,
+          "dtype": "float32"
+        }
+      ],
+      "outputs": [
+        {
+          "object": 1904,
+          "version": 0,
+          "shape": [
+            512,
+            101
+          ],
+          "stride": [
+            101,
+            1
+          ],
+          "storage_offset_elements": 0,
+          "item_bytes": 4,
+          "dtype": "float32"
+        }
+      ],
+      "produced": [
+        1904
+      ],
+      "inplace_mutations": [],
+      "scalars": {},
+      "index_lists": [],
+      "trajectory_id": "walker-walk-119",
+      "task_id": "1/plan",
+      "op_id": "2082",
+      "template_id": "aten.mul.Tensor",
+      "reference_event_ids": [
+        2082
+      ],
+      "dependencies": [
+        2080,
+        2081
+      ],
+      "scalar_literals": [],
+      "visibility_event": 1883
+    },
+    "2123": {
+      "event_id": 2123,
+      "logical_step": 1,
+      "stage": "plan",
+      "name": "aten.mul.Tensor",
+      "inputs": [
+        {
+          "object": 1944,
+          "version": 0,
+          "shape": [
+            512,
+            101
+          ],
+          "stride": [
+            101,
+            1
+          ],
+          "storage_offset_elements": 0,
+          "item_bytes": 4,
+          "dtype": "float32"
+        },
+        {
+          "object": 1943,
+          "version": 0,
+          "shape": [
+            101
+          ],
+          "stride": [
+            1
+          ],
+          "storage_offset_elements": 0,
+          "item_bytes": 4,
+          "dtype": "float32"
+        }
+      ],
+      "outputs": [
+        {
+          "object": 1945,
+          "version": 0,
+          "shape": [
+            512,
+            101
+          ],
+          "stride": [
+            101,
+            1
+          ],
+          "storage_offset_elements": 0,
+          "item_bytes": 4,
+          "dtype": "float32"
+        }
+      ],
+      "produced": [
+        1945
+      ],
+      "inplace_mutations": [],
+      "scalars": {},
+      "index_lists": [],
+      "trajectory_id": "walker-walk-119",
+      "task_id": "1/plan",
+      "op_id": "2123",
+      "template_id": "aten.mul.Tensor",
+      "reference_event_ids": [
+        2123
+      ],
+      "dependencies": [
+        2121,
+        2122
+      ],
+      "scalar_literals": [],
+      "visibility_event": 1883
+    }
+  }
+}

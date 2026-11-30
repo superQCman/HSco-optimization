@@ -1,0 +1,91 @@
+{
+  "source": "real paired Walker trajectory",
+  "target_scoring": "functional gate passed; analytic event result is uncalibrated",
+  "source_capture_bitwise_digest": "9749087ed5feb0b0c6b724f23b4f29dac9a9df54706ab4d8b0c83a6b8544e824",
+  "logical_ir_file_sha256": "1fab0d1180d154d364b3db59b7cad015b62e040ec01bf3e4c6018ba9b4eeb938",
+  "candidates": [
+    {
+      "candidate": "A",
+      "hardware_hash": "681217917117be81ec6d2fad9d53004214ba9f537c6299828a7fd8dee8b3ee2f",
+      "effective_config_hash": "ee336e7633f114333c3dc67945151d04ccdfaec3dc91be437619f242525cb10d",
+      "trace_hash": "a05da43f2c4de2fbb0835f1f50840fb367c3bb842827775e86c94b1206c5c8a6",
+      "structural": "feasible",
+      "functional": "feasible",
+      "model_status": "uncalibrated",
+      "valid_target_latency_s": 11.41797562488889,
+      "event_sha256": "2def79b22846cb99eeabe79c81be12c235bd709ac97117dc107d6d3e846a1205",
+      "makespan_ticks": 411047122496,
+      "tick_hz": 36000000000,
+      "event_model_latency_s": 11.41797562488889,
+      "event_count": 1426317,
+      "traffic_and_work": {
+        "dram_read_payload_bytes": 62008800180,
+        "dram_write_payload_bytes": 17189015764,
+        "d2d_message_payload_bytes": 52639210656,
+        "d2d_wire_bytes": 52647268608,
+        "dma_read_payload_bytes": 48666854304,
+        "gemm_blocks": 125130,
+        "npu_macs": 510740666368,
+        "dma_write_payload_bytes": 3972356352
+      },
+      "peak_bytes_by_pool": {
+        "dram": 812562172,
+        "sram.0": 431104,
+        "sram.1": 431104
+      },
+      "d2d_busy_ticks": 74125315080,
+      "d2d_queue_ticks": 14240353012,
+      "representative_op": {
+        "logical_op_id": 204,
+        "blocks": 32,
+        "useful_macs": 134217728,
+        "payload_bytes": 13647872
+      }
+    },
+    {
+      "candidate": "B",
+      "hardware_hash": "5278907fb780a279f752f8df5532e9bcc8ca2afc7303909c8416e18b890e338a",
+      "effective_config_hash": "8134deb7288dc105398f6ec1488bfa3b3812b9c1f3a30ac1a92a933ed055504d",
+      "trace_hash": "a05da43f2c4de2fbb0835f1f50840fb367c3bb842827775e86c94b1206c5c8a6",
+      "structural": "feasible",
+      "functional": "feasible",
+      "model_status": "uncalibrated",
+      "valid_target_latency_s": 10.200800442222222,
+      "event_sha256": "2c38beef36eba30102d4ce4f908b6cb49edb3d620cc2cdefe4bbb9aea90bea3c",
+      "makespan_ticks": 367228815920,
+      "tick_hz": 36000000000,
+      "event_model_latency_s": 10.200800442222222,
+      "event_count": 813837,
+      "traffic_and_work": {
+        "dram_read_payload_bytes": 46096183284,
+        "dram_write_payload_bytes": 17189015764,
+        "d2d_message_payload_bytes": 36726593760,
+        "d2d_wire_bytes": 36730712832,
+        "dma_read_payload_bytes": 32754237408,
+        "gemm_blocks": 63882,
+        "npu_macs": 510740666368,
+        "dma_write_payload_bytes": 3972356352
+      },
+      "peak_bytes_by_pool": {
+        "dram": 812562172,
+        "sram.0": 596480,
+        "sram.1": 596480
+      },
+      "d2d_busy_ticks": 51698559960,
+      "d2d_queue_ticks": 2163942556,
+      "representative_op": {
+        "logical_op_id": 204,
+        "blocks": 16,
+        "useful_macs": 134217728,
+        "payload_bytes": 9445376
+      }
+    }
+  ],
+  "B_minus_A": {
+    "event_model_latency_s": -1.2171751826666666,
+    "event_model_percent_of_A": -10.660166238343246,
+    "gemm_blocks": -61248,
+    "d2d_payload_bytes": -15912616896,
+    "d2d_wire_bytes": -15916555776
+  }
+}

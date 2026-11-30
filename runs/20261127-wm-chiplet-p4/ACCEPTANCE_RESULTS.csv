@@ -1,0 +1,8 @@
+id,result,evidence,limitation
+A19,pass,calibration/CPU_FREEZE.sha256|calibration/NPU_FREEZE.sha256|derived/TRACE_SUPPORT_AND_ADMISSION.json,Development predictions frozen before references. Live predictor reads shape and prior parameters.
+A20,pass,derived/TRACE_SUPPORT_AND_ADMISSION.json|PARAMETER_SUPPORT.md,Unsupported contexts and out-of-range shapes give null.
+A21,pass,derived/CPU_VALIDATION_DEV.json|derived/NPU_ALIGNMENT_DEV.json|SIMULATOR_ALIGNMENT.md,Host kernel measurements are independent of the timing formula. Shared NPU mechanisms are restricted to alignment.
+P4_CPU_DEVELOPMENT,fail,derived/CPU_VALIDATION_DEV.json|VALIDATION_DEV.md,No CPU proxy class passed both frozen development thresholds.
+P4_PHYSICAL_NPU_AND_LINKS,blocked,derived/NPU_ALIGNMENT_DEV.json|SIMULATOR_ALIGNMENT.md,"No independent target NPU cycle, SRAM port or DMA/D2D/DRAM service evidence."
+P4_JOINT_TIMING,blocked,derived/TRACE_SUPPORT_AND_ADMISSION.json|VALIDATION_DEV.md,No qualified parameter replacement and no independent complete target trace timing.
+A32,pass,configs/BUDGET_LOCK.json|derived/BUDGET_USED.json,24 of 24 frozen microbenchmark configuration pairs completed.

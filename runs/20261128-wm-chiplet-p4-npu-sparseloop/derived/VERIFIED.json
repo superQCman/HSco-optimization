@@ -1,0 +1,23 @@
+{
+  "paper_execution_counts": {
+    "timeloop-mapper": 16,
+    "timeloop-model": 126
+  },
+  "paper_successful_unique": {
+    "fig12": 13,
+    "table7": 5,
+    "fig13": 10,
+    "fig15": 96,
+    "fig1": 16
+  },
+  "ref_forecast_before_measurement": true,
+  "tensor_checked": true,
+  "heldout_local_service_keys": {
+    "array": 19,
+    "dma": 26
+  },
+  "direct_full_block_controls": 19,
+  "same_A_B_traffic_work_and_quality": true,
+  "local_pdf_pages": 2,
+  "true_target_PPA_or_system_latency": null
+}

@@ -1,0 +1,46 @@
+# Proposal, not a verified target architecture.
+# Activate only after P1 proves each value legal and supported.
+schema_version: "1.0"
+status: proposed_only
+architecture_spec: null
+fixed_proposal:
+  cpu_chiplets: 1
+  npu_chiplets: 2
+  cpu_isa: null
+  cpu_frequency_hz: null
+  npu_frequency_hz: null
+  precision: null
+  dram_profile_id: null
+  topology_id: null
+hardware_dimensions:
+  cpu.cores: [2, 4, 8]
+  cpu.llc_mib: [2, 4]
+  npu.tiles_per_chiplet: [2, 4]
+  npu.array_shape: [[16, 16], [32, 32]]
+  npu.sram_kib_per_tile: [256, 512]
+  d2d.profile_id: [link_profile_0, link_profile_1]
+raw_hardware_combination_count: 96
+d2d_profile_definitions:
+  link_profile_0: {bandwidth_bytes_s: null, base_latency_s: null, area_source: null, energy_source: null}
+  link_profile_1: {bandwidth_bytes_s: null, base_latency_s: null, area_source: null, energy_source: null}
+software_templates_proposed:
+  - id: conservative_local
+    definition: null
+    legal_operators_manifest: null
+    implementation: null
+    status: not_implemented
+  - id: split_capable
+    definition: null
+    legal_operators_manifest: null
+    implementation: null
+    status: not_implemented
+legality_checks_required:
+  - precision_and_operator_support
+  - cpu_isa_and_backend_match
+  - sram_live_set_reserved_space_partial_sums_double_buffer
+  - tile_group_and_fusion_capability
+  - d2d_topology_ports_and_protocol
+  - target_clock_timing_feasibility
+  - dram_path_and_capacity
+  - model_support_separate_from_physical_legality
+note: Counts after legality/support filtering must be recomputed, not forced to 96.

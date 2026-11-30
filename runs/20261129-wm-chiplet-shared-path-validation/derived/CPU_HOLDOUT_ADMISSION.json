@@ -1,0 +1,28 @@
+{
+  "admitted": false,
+  "abs_error_pct_mean": 46.481486226777726,
+  "prior_abs_error_pct_mean": 46.481486226777726,
+  "rank_acceptance": false,
+  "pair_rank": [
+    {
+      "from": 32,
+      "to": 64,
+      "reference_delta": 0,
+      "old_delta": 0.0,
+      "corrected_delta": 0.0,
+      "direction_matches": true
+    },
+    {
+      "from": 24,
+      "to": 48,
+      "reference_delta": 0,
+      "old_delta": 0.0,
+      "corrected_delta": 0.0,
+      "direction_matches": true
+    }
+  ],
+  "local_scope": "Actual 16x101 slice of event 2082, fixed portable CPU implementation across all four queue capacities. Original workload mul is 512x101; whole operators outside scope.",
+  "sealed_before_O3": true,
+  "new_fit": 0,
+  "counts_exact": true
+}

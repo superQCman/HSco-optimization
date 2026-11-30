@@ -1,0 +1,68 @@
+{
+  "round": "P4 joint calibration on qualified Walker-walk seed 106, 32 actual steps",
+  "order": [
+    "freeze identities and budget",
+    "paired CPU and two-Tile storage diagnosis",
+    "prospectively frozen scoped service decisions",
+    "independent full-window ordering and error audit"
+  ],
+  "gates": {
+    "cpu": "Use exact existing LayerNorm ELF, input, CPI/ROI markers and 2 GHz O3 setup. Vary only SQ capacity. Match output, PC and commit store counts. Report rename/dispatch, write acceptance, response and occupancy separately. 16/32/64 development and 24/48 unseen hardware interventions. Require <=5% absolute interval error on each new point before admitting an accuracy correction; preserve incorrect ordering of queue intervention gains.",
+    "storage": "Compare true request sequences from the original trace with an independent ready/valid and DRAM reference. Include initial and natural replan/reuse strata when present, matched work, read/write bytes, dependencies, admitted and completed requests. Separate local service from shared queue and critical delay. Numerical service replacements require explicit support and held-out checks; 5% is the local target.",
+    "whole": "Confirm all 32 action boundaries, exact branch stream, legal 480/640 KiB mappings, equal MAC and original traffic. Timing-free intent input and independent scheduler/reference. Disclose assumed shared CPU work, staging/reset and bank state, clocks, addresses, device coverage. Use measured difference in this reference and evaluator to assess rank, with independently checkable error. Keep target physical timing and PPA uncalibrated if no independent evidence."
+  },
+  "author_deficits": [
+    "Concorde author code/backend/licence and original ARM/private labels unavailable to the original run",
+    "Sparseloop Fig.12 L07 real mask statistic missing after prior launch cap",
+    "SCNN Fig.11 independent author simulator and reference not in released artifact"
+  ],
+  "queue_budgets": {
+    "cpu": {
+      "o3_starts_max": 6,
+      "development_sizes": [
+        16,
+        32,
+        64
+      ],
+      "holdout_sizes": [
+        24,
+        48
+      ],
+      "archived8_calls": true,
+      "new_gpu_jobs": 0,
+      "observer_builds_max": 3,
+      "new_fit_parameters_max": 0,
+      "events_limit_per_roi": 1500000
+    },
+    "backend": {
+      "downloads_max": 8,
+      "compressed_bytes": 16777216,
+      "build_attempts_max": 3,
+      "public_memory_reference": "Ramulator2 v2.0a, stock upstream controller core",
+      "cpu_cores_max": 4
+    },
+    "storage_and_reference": {
+      "input_intent_tracks": 2,
+      "cap_unique_length_direction_pairs": 180,
+      "cap_independent_reference_transactions": 2500000,
+      "cap_local_rtl_launches": 6,
+      "cap_full_window_evaluations": 8,
+      "output_raw_scope": "full action and selected event boundaries, service keys and hashes; no redundant full waveforms"
+    },
+    "limits": {
+      "wall_limit": null,
+      "retained_bytes": 268435456,
+      "scratch_bytes": 1073741824,
+      "per_process_virtual_bytes": 6442450944,
+      "cores": [
+        27,
+        28,
+        29,
+        30
+      ],
+      "global_install": false,
+      "downloads_weight_or_private": 0,
+      "synthesis_jobs": 0
+    }
+  }
+}

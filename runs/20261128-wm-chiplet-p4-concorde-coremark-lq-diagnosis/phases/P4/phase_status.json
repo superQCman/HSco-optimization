@@ -1,0 +1,158 @@
+{
+  "schema_version": "1.0",
+  "phase": "P4",
+  "run_id": "20261128-wm-chiplet-p4-concorde-coremark-lq-diagnosis",
+  "status": "partial",
+  "scope": "Isolate the qualified full-CoreMark Load Queue capacity pair across the published recurrence, gem5 O3 and frozen fusion heads.",
+  "gates": [
+    {
+      "id": "PASSIVE_O3_PAIR_IDENTICAL_COMMIT_TIMING",
+      "result": "pass",
+      "evidence": [
+        {
+          "path": "derived/replay_proof.json",
+          "sha256": "fe268542100a42715a38334214192bc83f2f937e1ec431dad090550e709572d8",
+          "description": "replay_proof.json"
+        },
+        {
+          "path": "configs/FROZEN_REPLAY_PLAN.json",
+          "sha256": "31c5fe3a44fdc245f57459fa4b6a491a270f48cbfeedfed1e1497b44ad7e7522",
+          "description": "FROZEN_REPLAY_PLAN.json"
+        }
+      ]
+    },
+    {
+      "id": "PAPER_ISOLATED_LQ_WINDOWS_RECURRENCE",
+      "result": "pass",
+      "evidence": [
+        {
+          "path": "derived/resource_pair_diagnosis.json",
+          "sha256": "9664bc0febb2eb1dba5b6ae953ecf3081525ec8bcf6a50efb1173471aac5b965",
+          "description": "resource_pair_diagnosis.json"
+        }
+      ]
+    },
+    {
+      "id": "RENAME_STATS_AND_PHYSICAL_ENDPOINT_OCCUPANCY",
+      "result": "pass",
+      "evidence": [
+        {
+          "path": "derived/queue_and_retire_windows.json.gz",
+          "sha256": "362f1afabd45ac5070a3f0356ac0d7dd6b34aa8ddbdc33c72c048092571977a6",
+          "description": "queue_and_retire_windows.json.gz"
+        },
+        {
+          "path": "derived/verified_lq_explanation.json",
+          "sha256": "141b258626bc5942f24501cd7ad2fc3a52202b517b6df9ea8c15981af0ac4c2d",
+          "description": "verified_lq_explanation.json"
+        }
+      ],
+      "limitation": "Counters describe rename admission attempts and post-CPU-tick LSQ occupancy at separate stages."
+    },
+    {
+      "id": "FROZEN_HEAD_FEATURE_PATH_AND_KEYED_PRIOR_SCORE_CORRECTION",
+      "result": "pass",
+      "evidence": [
+        {
+          "path": "runtime/outputs/load_queue_fusion.json",
+          "sha256": "5323fb0fc3b94c1ac5f25b6a69c06e663fd11307e97a1998d780b2c7878f087d",
+          "description": "load_queue_fusion.json"
+        },
+        {
+          "path": "derived/verified_lq_explanation.json",
+          "sha256": "141b258626bc5942f24501cd7ad2fc3a52202b517b6df9ea8c15981af0ac4c2d",
+          "description": "verified_lq_explanation.json"
+        }
+      ]
+    },
+    {
+      "id": "HARDWARE_DELTA_MAGNITUDE",
+      "result": "fail",
+      "evidence": [
+        {
+          "path": "derived/verified_lq_explanation.json",
+          "sha256": "141b258626bc5942f24501cd7ad2fc3a52202b517b6df9ea8c15981af0ac4c2d",
+          "description": "verified_lq_explanation.json"
+        }
+      ],
+      "limitation": "The 120-label frozen model underestimates the 6-to-36-entry pair by about 3.10 percentage points."
+    },
+    {
+      "id": "AUTHOR_PLATFORM_AND_FIGURES",
+      "result": "blocked",
+      "evidence": [
+        {
+          "path": "REPRODUCTION_AUDIT.md",
+          "sha256": "d69830889b84ebf4aae5a602c23ccc83b26f5a4c573cdac82bd826e7a535a35c",
+          "description": "REPRODUCTION_AUDIT.md"
+        }
+      ],
+      "limitation": "Author executable Concorde artifacts, source license, private reference platform, and original latency labels remain unavailable."
+    }
+  ],
+  "science_claims": [
+    {
+      "claim": "The zero-dependency isolated queue equations reproduce every archived CoreMark Load Queue window cost.",
+      "status": "supported",
+      "evidence_ids": [
+        "PAPER_ISOLATED_LQ_WINDOWS_RECURRENCE"
+      ]
+    },
+    {
+      "claim": "Physical Load Queue fullness in commit-aligned windows is a direct measure of the cycles saved by increasing its capacity.",
+      "status": "contradicted",
+      "evidence_ids": [
+        "RENAME_STATS_AND_PHYSICAL_ENDPOINT_OCCUPANCY"
+      ]
+    },
+    {
+      "claim": "Jointly changing the two Load Queue feature groups only yields the archived small CPI response.",
+      "status": "supported",
+      "evidence_ids": [
+        "FROZEN_HEAD_FEATURE_PATH_AND_KEYED_PRIOR_SCORE_CORRECTION"
+      ]
+    }
+  ],
+  "blockers": [
+    "Author executable Concorde artifacts, source license, private reference platform, and original latency labels remain unavailable.",
+    "The Open-x86 holdouts still have large absolute CPI error and underestimate or mis-rank some isolated design pairs."
+  ],
+  "costs": {
+    "wall_time_s": 127.77161600000001,
+    "architectural_runs": 2,
+    "rtl_runs": 0,
+    "synthesis_runs": 0,
+    "parent_exclusive_wall_s_by_command": {
+      "collect_passive_coremark_lq_pair": 41.352213,
+      "diagnose_replay_and_paper_lq": 4.834196,
+      "freeze_coremark_lq_pair": 2.816822,
+      "render_coremark_lq_diagnostic": 0.422075,
+      "trace_frozen_lq_features_to_cpi": 76.174482,
+      "verify_lq_mechanism_and_fusion": 2.171828
+    },
+    "o3_wall_s_by_nested_command": {
+      "coremark_lq_replay_larger_q36": 19.916465,
+      "coremark_lq_replay_larger_q6": 20.497175
+    },
+    "verified_commands": 8,
+    "replays_qualified": 2,
+    "reference_timing_payloads_reused": 2,
+    "intermediate_stats_dumps_per_replay": 31,
+    "queue_cycles_sampled": 539979,
+    "reconstructed_models": 3,
+    "new_case_labels": 0,
+    "offline_containers": 1,
+    "new_compiler_invocations": 0,
+    "new_capture_replays": 0,
+    "new_download_bytes": 0,
+    "weight_files_written": 0,
+    "highest_observed_scratch_allocated_bytes": 5894144,
+    "frozen_storage_limit_bytes": 4194304,
+    "retained_bytes_before_metadata": 2048000,
+    "wall_time_limit_seconds": null
+  },
+  "next_steps": [
+    "Freeze a Figure 14-style branch-rich public calibration example and an independent region and hardware fit holdout.",
+    "Evaluate both absolute CPI and paired design deltas while retaining the published analytical paths."
+  ]
+}

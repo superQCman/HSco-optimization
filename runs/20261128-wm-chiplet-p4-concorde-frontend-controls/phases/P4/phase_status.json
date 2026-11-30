@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.0",
+  "run_id": "20261128-wm-chiplet-p4-concorde-frontend-controls",
+  "phase": "P4",
+  "status": "partial",
+  "scope": "Intervene on static code residency, predictor and feedback in a public detailed simulator.",
+  "gates": [
+    {
+      "id": "same_work",
+      "result": "pass",
+      "evidence": [
+        {
+          "path": "derived/verified_from_raw.json",
+          "sha256": "a3bd482b60479da9af60514d7c2cf81aaecb83a2ad0463a41d40a48f266c6b45",
+          "description": "Ten passed independent whole-work checks."
+        }
+      ],
+      "limitation": "Ten passed independent whole-work checks."
+    },
+    {
+      "id": "feedback_grid_equivalence",
+      "result": "fail",
+      "evidence": [
+        {
+          "path": "derived/incomplete_cells.json",
+          "sha256": "a5323ada8983acb885626198feb24542453d64b1d4369a5f4b5c24861e69ecdf",
+          "description": "Six runs ceased retiring, two committed surplus instructions."
+        }
+      ],
+      "limitation": "Six runs ceased retiring, two committed surplus instructions."
+    },
+    {
+      "id": "cold_code_effect",
+      "result": "pass",
+      "evidence": [
+        {
+          "path": "derived/paired_effects.csv",
+          "sha256": "4ec0b5ee0ba6e89232d0cbceb9ffec77be08fb908c32413ce424b0ce416ebf17",
+          "description": "Two independent predictor variants for each studied program."
+        }
+      ],
+      "limitation": "Two independent predictor variants for each studied program."
+    },
+    {
+      "id": "target_silicon_or_full_WM",
+      "result": "not_run",
+      "evidence": [],
+      "limitation": "This CPU-kernel experiment supplies x86 simulator references only."
+    }
+  ],
+  "science_claims": [
+    {
+      "claim": "Code priming changes SHA-256 runtime on both tested predictors.",
+      "status": "supported",
+      "evidence_ids": [
+        "cold_code_effect",
+        "same_work"
+      ]
+    },
+    {
+      "claim": "Every 4-cycle feedback intervention preserved the same work.",
+      "status": "contradicted",
+      "evidence_ids": [
+        "feedback_grid_equivalence"
+      ]
+    }
+  ],
+  "blockers": [
+    "Eight high-delay cells have no qualified CPI.",
+    "Branch interval occupancy does not establish causal total runtime savings."
+  ],
+  "next_steps": [
+    "Seal the source-driven frontend extension and score fresh programs and HPCG inputs separately."
+  ],
+  "costs": {
+    "wall_time_s": 192.81558632850647,
+    "architectural_runs": 18,
+    "rtl_runs": 0,
+    "synthesis_runs": 0
+  }
+}

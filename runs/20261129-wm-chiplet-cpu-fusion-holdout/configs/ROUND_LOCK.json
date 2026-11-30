@@ -1,0 +1,140 @@
+{
+  "scope": "P4 single-core target CPU, warm TD-MPC2+AdaReP Walker FP32 complete row slices. Distinct true activations and row counts, frozen fixed mapping per operator.",
+  "cases": [
+    {
+      "id": "cal_ln",
+      "seed": 106,
+      "event": 21,
+      "family": "layernorm",
+      "first_row": 0,
+      "rows": 2,
+      "split": "calibration"
+    },
+    {
+      "id": "cal_mul",
+      "seed": 106,
+      "event": 2082,
+      "family": "multiply",
+      "first_row": 0,
+      "rows": 8,
+      "split": "calibration"
+    },
+    {
+      "id": "test_ln_plan",
+      "seed": 119,
+      "event": 25,
+      "family": "layernorm",
+      "first_row": 2,
+      "rows": 3,
+      "split": "heldout"
+    },
+    {
+      "id": "test_ln_replan",
+      "seed": 119,
+      "event": 2072,
+      "family": "layernorm",
+      "first_row": 31,
+      "rows": 4,
+      "split": "heldout"
+    },
+    {
+      "id": "test_mul_a",
+      "seed": 119,
+      "event": 2082,
+      "family": "multiply",
+      "first_row": 16,
+      "rows": 12,
+      "split": "heldout"
+    },
+    {
+      "id": "test_mul_b",
+      "seed": 119,
+      "event": 2123,
+      "family": "multiply",
+      "first_row": 64,
+      "rows": 20,
+      "split": "heldout"
+    }
+  ],
+  "warm_calls": 2,
+  "timed_calls": 2,
+  "clock_hz": 2000000000,
+  "calibration_sq": [
+    4,
+    32
+  ],
+  "test_sq": [
+    4,
+    32,
+    48
+  ],
+  "anchor_for_sq": {
+    "4": 4,
+    "32": 32,
+    "48": 32
+  },
+  "fusion": "Existing project's Concorde B + actual frontend R - ideal H on each full timed-work functional trace. F(t,q) = A(t,q) + (n_t/n_d)*(G(d,k)-A(d,k)), n=complete executed row-kernel instances, d=the other-seed development region of the same family and layout regime, k=preassigned SQ anchor. No coefficients trained. Reject unsupported op or exceeding 32 KiB nominal warm L1 data footprint. No held-out timings or counters enter A or F. Publish the pure sample-extrapolation ablation G(d,k)*n_t/n_d.",
+  "comparison": "12 distinct (source segment,SQ) cells. 4 source regions within 1 test scenario and 2 families; cells on the same region are correlated. 48 is held out from calibration for both operators. Unit = marker-to-marker cycles at fixed Hz. Same static ELF, bytes, warm-up, logical region and configuration for all compared paths within cell. Output oracle: mul bitwise, all LayerNorm y/mean/rstd against captured common FP32 and independent FP64, abs=1e-5, rel=1e-5. Every measured guest must emit the same bytes as the reference CPU ELF.",
+  "acceptance": {
+    "mape_percent_max": 5,
+    "require_complete": true,
+    "require_each_family_mape_le_5": true,
+    "require_unanchored_sq48_mape_le_5": true,
+    "require_better_than_pure": true,
+    "rank_pairs": [
+      [
+        4,
+        32
+      ],
+      [
+        32,
+        48
+      ],
+      [
+        4,
+        48
+      ]
+    ],
+    "decision": "Report every exact integer direction. A material pair has |delta|/slower cycles >1% in the detailed reference, forecast must call the correct direction outside its own 1% band; reference ties and within-band deltas are separately disclosed and must be classified as within band. At least one material pair. Never grant exact rank where a resolved integer delta has the opposite sign. Accuracy and ranking separately scored.",
+    "reported": [
+      "per-region cycles, signed error",
+      "per-family and overall MAPE",
+      "P95 nearest rank and max APE",
+      "per-SQ MAPE, independent-only",
+      "evaluable coverage and rank",
+      "host time by stage, separately detailed reference and reusable marginal time"
+    ],
+    "use": "scope-limited, one held-out Walker scenario. Full window/other WMs, silicon accuracy, unseen kernels, other cache states, P8 speed remain distinct goals. No re-fit after scoring."
+  },
+  "budget": {
+    "wall_time_limit_s": null,
+    "host_logical_cpus": [
+      27,
+      28,
+      29,
+      30
+    ],
+    "parallel_cpu_jobs_max": 2,
+    "retained_bytes": 536870912,
+    "scratch_bytes": 536870912,
+    "gpu_containers_max": 3,
+    "gpu_passes_per_seed": 1,
+    "gpu_devices_at_once": 1,
+    "guest_links_max": 9,
+    "qemu_trace_starts_max": 9,
+    "decode_only_starts_max": 9,
+    "analytic_case_capacity_evaluations_max": 22,
+    "calibration_O3_starts_max": 6,
+    "heldout_O3_starts_max": 14,
+    "distinct_calibration_points": 4,
+    "distinct_holdout_points": 12,
+    "probe_max_records_per_run": 1500000,
+    "new_fitted_coefficients": 0,
+    "native_timing_batches_per_case": 101,
+    "native_timing_jobs_max": 6,
+    "rtl_runs": 0,
+    "downloads": 0
+  },
+  "extension": "Stop an exhausted queue. Keep partial results and blocked status; no sample substitution after timing, no target data for calibration.",
+  "origin": "Public gem5 24.1.0.2; project Concorde reimplementation/control-variate transfer is a project modification, distinct from author reproduction."
+}

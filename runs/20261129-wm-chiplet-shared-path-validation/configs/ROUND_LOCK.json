@@ -1,0 +1,135 @@
+{
+  "schema_version": "1.0",
+  "scope": "P4 actual CPU queue holdout and P5 minimal two-Tile shared DMA/local SRAM reference. After local admission, replay the independently qualified Walker window.",
+  "invariants": [
+    "Original checkpoint, controller thresholds, FP32 and functional tolerance",
+    "Same physical mapping rules with per-Tile 480/640 KiB",
+    "No online target timing or future-work input to prediction",
+    "Mechanism-derived CPU and NPU updates without new fit coefficients",
+    "Retain negative and unsupported results, stop only the dependent queue"
+  ],
+  "cpu": {
+    "development": "Existing seed-106 LayerNorm event 10 archive, prior stock gem5 and SQ traces. Mechanism changes fixed before new timed runs.",
+    "primary_holdout": {
+      "scenario_seed": 106,
+      "step": 1,
+      "logical_event": 2082,
+      "operator": "aten.mul.Tensor",
+      "scope": "first 16 complete contiguous rows of the actual [512,101] left operand, actual [101] right operand; exact FP32 broadcast multiply in the target SSE2 scalar implementation",
+      "warm_calls": 4,
+      "timed_calls": 4
+    },
+    "fallback_holdout": {
+      "scenario_seed": 106,
+      "step": 0,
+      "logical_event": 12,
+      "operator": "aten._softmax.default",
+      "scope": "actual original CPU event-10 LayerNorm y archive, aliased by event 11 to [1,64,8]. First 16 complete rows of 8, finite FP32 stable softmax in the declared portable mapping.",
+      "trigger": "Use only when exact primary operand capture is blocked before any new gem5 timed run.",
+      "warm_calls": 4,
+      "timed_calls": 4
+    },
+    "configurations": [
+      24,
+      32,
+      48,
+      64
+    ],
+    "rank_pairs": [
+      [
+        32,
+        64
+      ],
+      [
+        24,
+        48
+      ]
+    ],
+    "acceptance": "New independent true CPU region, identical binary/input/output and committed macro trace. MAPE <= 5% versus same-work stock O3 on all four points, all predeclared non-tied ordering directions correct, at least one non-tie. Preserve and report ties by exact integer cycles. Forecast sealed before any new timed gem5 or native collection.",
+    "support": "Local qualified operator/implementation and footprint only. Apply to entire logical op only with complete matched coverage. No real GHz inference from simulated or local host clock.",
+    "native_batches": 101
+  },
+  "npu": {
+    "source_seed": 106,
+    "development_op": 5,
+    "holdout_op": 2071,
+    "candidates": [
+      "A",
+      "B"
+    ],
+    "actual_request_inputs": "Whole dual-Tile dispatch recipes from frozen 106 IR and physical lowering. Real operand bytes when archival replay is accessible; otherwise state timing-only payload boundary explicitly, retaining descriptor lengths, alignment, order and dependencies. Old timing fields are excluded.",
+    "sram": {
+      "banks_per_tile": 4,
+      "stripe_bytes": 32,
+      "local_port": "one read OR write transfer beat per bank per cycle, disjoint bank sets per Tile; bank count is a declared RTL reference design, pending actual target macro and clocks",
+      "private_capacity_KiB": [
+        480,
+        640
+      ]
+    },
+    "shared_dma": {
+      "engines": 1,
+      "beat_bytes": 32,
+      "max_burst_beats": 128,
+      "arbitration": "oldest ready descriptor; lower Tile index breaks a simultaneous tie; one outstanding descriptor through status; reuse pinned verilog-axi DMA plus AXI RAM reference",
+      "clocks_MHz": {
+        "dma": 600,
+        "npu": 900
+      }
+    },
+    "compute_boundary": "Use prior matched operator-shape RTL array-cycle evidence at the fixed clocks, converted to DMA edges as blocking per-Tile compute. D2D/DRAM excluded from this local measured segment.",
+    "acceptance": "Check functionality with exact descriptor and beat byte/tag counts. Match ready/issue/completion and local bytes without violating per-Tile SRAM capacities. Require <=5% absolute full local span error on all declared tail/replan candidates and exact waiting/ownership attribution in cycles within independently qualified mechanics. Report warm/isolated conversion separately. SST/target SRAM timing and D2D scope marked when unknown."
+  },
+  "window": {
+    "workload": "TD-MPC2 + AdaReP Walker-walk",
+    "seed": 119,
+    "steps": 32,
+    "first_step": 0,
+    "mode": "fresh pinned common-FP32 three-pass capture and same-weight functional A/B",
+    "candidates": [
+      "A",
+      "B"
+    ],
+    "target": "Independent event reference with matching clocks, legal mapping, same work/bytes and complete action boundaries. Record ranking and absolute error only for covered timing. Integrate a local service only after its local gate passes. Follow independent NPU and archival preparation when CPU/exact target path is blocked.",
+    "frozen_policies": "Original config with changed seed and scene labels. No substitute seed after results, no invented unobserved dynamics."
+  },
+  "budget": {
+    "host_cores": [
+      27,
+      28,
+      29,
+      30
+    ],
+    "wall_time_limit_s": null,
+    "scratch_bytes": 1073741824,
+    "retained_bytes": 268435456,
+    "cpu": {
+      "guest_builds_max": 4,
+      "model_builds_max": 3,
+      "functional_starts_max": 4,
+      "gem5_O3_starts_max": 6,
+      "max_readonly_probe_rows_per_roi": 1500000,
+      "native_timed_jobs_max": 1,
+      "new_fitted_coefficients_max": 0
+    },
+    "npu": {
+      "RTL_builds_max": 4,
+      "RTL_simulation_starts_max": 6,
+      "max_local_payload_B": 67108864,
+      "initial_fixture_count": 3,
+      "full_target_synthesis_jobs_max": 0,
+      "external_backend_builds_max": 0
+    },
+    "gpu": {
+      "starts_max": 2,
+      "original_seed_passes_max": 1,
+      "heldout_passes_max": 3,
+      "devices_at_once": 1
+    },
+    "window": {
+      "event_evaluations_max": 6,
+      "stock_RAM_requests_64B_max": 2000000
+    },
+    "public_downloads_max": 0
+  }
+}

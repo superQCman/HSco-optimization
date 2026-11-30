@@ -1,0 +1,51 @@
+{
+  "admitted": true,
+  "cycles_includes_notional_array_wait": true,
+  "real_byte_identity_verified": true,
+  "cases": {
+    "tail_A": {
+      "events": 4,
+      "actual_span_cycles": 1074,
+      "predicted_span_cycles": 1074,
+      "old_instant_reassignment_cycles": 1073,
+      "span_abs_error_pct": 0.0,
+      "fifo_order_match": true,
+      "max_wait_error_cycles": 0,
+      "total_real_wait_cycles": 606,
+      "defined_ready_boundaries_matched": true,
+      "verified_payload": true,
+      "raw_trace": "runs/20261129-wm-chiplet-shared-path-validation/raw/P5/rtl_shared_tail_A.log",
+      "pass": true
+    },
+    "replan_A": {
+      "events": 64,
+      "actual_span_cycles": 446142,
+      "predicted_span_cycles": 446142,
+      "old_instant_reassignment_cycles": 446111,
+      "span_abs_error_pct": 0.0,
+      "fifo_order_match": true,
+      "max_wait_error_cycles": 0,
+      "total_real_wait_cycles": 59399,
+      "defined_ready_boundaries_matched": true,
+      "verified_payload": true,
+      "raw_trace": "runs/20261129-wm-chiplet-shared-path-validation/raw/P5/rtl_shared_replan_A.log",
+      "pass": true
+    },
+    "replan_B": {
+      "events": 32,
+      "actual_span_cycles": 362102,
+      "predicted_span_cycles": 362102,
+      "old_instant_reassignment_cycles": 362101,
+      "span_abs_error_pct": 0.0,
+      "fifo_order_match": true,
+      "max_wait_error_cycles": 0,
+      "total_real_wait_cycles": 18806,
+      "defined_ready_boundaries_matched": true,
+      "verified_payload": true,
+      "raw_trace": "runs/20261129-wm-chiplet-shared-path-validation/raw/P5/rtl_shared_replan_B.log",
+      "pass": true
+    }
+  },
+  "scope": "Declared one-owner RTL path. Four disjoint 32 B interleaved banks per Tile, phase-separated compute and transfer. Real tensors in memory, array completion via the prior matching RTL boundary.",
+  "target_design_assumptions": "Nominal clocks and architectural staging, no PPA or full chiplet timing."
+}

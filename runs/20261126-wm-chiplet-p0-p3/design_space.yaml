@@ -1,0 +1,12 @@
+id: td_p3_v0
+calibration: uncalibrated
+shape_support: checked_at_lowering
+candidates:
+  - file: configs/effective_A.json
+  - file: configs/effective_B.json
+open_hardware:
+  npu_sram_bytes_per_tile: [491520, 655360]
+software_templates: [fixed-placement-output-stationary-v1]
+derived_software: [GEMM_output_blocks, round_robin_assignment]
+frozen_or_removed: [cpu_cores, cpu_microarchitecture, cpu_isa, cpu_hz, cpu_threads, llc, npu_chiplets, npu_tiles_per_chiplet, npu_array_shape, npu_dtype, accumulator_dtype, sram_bank_ports, intra_chiplet_noc, d2d_bandwidth, d2d_protocol, dram_geometry, data_home, extra_recomputation, operator_fusion, reconfiguration, double_buffering]
+ppa_constraints: unknown

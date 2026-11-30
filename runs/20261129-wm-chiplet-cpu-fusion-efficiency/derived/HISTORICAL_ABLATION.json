@@ -1,0 +1,29 @@
+{
+  "seed": 119,
+  "role": "previous experiment only",
+  "source_sha256": "c50ee15b849d957f7bb9cf9b2b1cd9cb2c8c35b06e73c2eab53c12dca4cec9af",
+  "results": {
+    "pure": {
+      "mape": 28.4496222885568,
+      "blind48_mape": 26.539037834753586,
+      "pairs_correct": 12,
+      "material_correct": 4,
+      "pair_count": 12
+    },
+    "sample_only": {
+      "mape": 1.1286943065499737,
+      "blind48_mape": 0.7499813661956206,
+      "pairs_correct": 8,
+      "material_correct": 4,
+      "pair_count": 12
+    },
+    "fused": {
+      "mape": 1.1017211957862179,
+      "blind48_mape": 0.6426117012784338,
+      "pairs_correct": 8,
+      "material_correct": 4,
+      "pair_count": 12
+    }
+  },
+  "gain_over_sim_only_pp": 0.02697311076375586
+}

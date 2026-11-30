@@ -1,0 +1,67 @@
+{
+  "status": "partial; RNG and matched-input topk qualified, two-step live actions not admitted",
+  "archive_manifest_entries": {
+    "rng": 41,
+    "selection": 24,
+    "guest": 173,
+    "probe": 35
+  },
+  "rng_development": [
+    [
+      "walker-119",
+      143336,
+      0
+    ],
+    [
+      "walker-381217",
+      143336,
+      0
+    ]
+  ],
+  "live_development": [
+    {
+      "attempt": 1,
+      "two_step_function_pass": false,
+      "action_max_abs": [
+        1.0401010513305664e-05,
+        0.7348483800888062
+      ],
+      "live_topk_order_failures": 5
+    },
+    {
+      "attempt": 2,
+      "two_step_function_pass": false,
+      "action_max_abs": [
+        5.841255187988281e-06,
+        0.7348506450653076
+      ],
+      "live_topk_order_failures": 6
+    },
+    {
+      "attempt": 3,
+      "two_step_function_pass": false,
+      "action_max_abs": [
+        3.993511199951172e-06,
+        0.7348536252975464
+      ],
+      "live_topk_order_failures": 4
+    },
+    {
+      "attempt": 4,
+      "two_step_function_pass": false,
+      "action_max_abs": [
+        6.377696990966797e-06,
+        0.7348494529724121
+      ],
+      "live_topk_order_failures": 8
+    }
+  ],
+  "SQ32_checkpoint_transition_cycles_not_whole_window": 2145068,
+  "SQ23_24_25_new_verified_points": 0,
+  "new_blind_window_references": 0,
+  "planned_blind_window_references": 10,
+  "timing_MAPE": null,
+  "same_quality_speedup": null,
+  "P3_cpu_parameters_changed": false,
+  "P4_CPU_closed": false
+}

@@ -1,0 +1,57 @@
+{
+  "cells": 220,
+  "pure_and_fused_identical_correct_pair_sets": true,
+  "verified_method_summaries": {
+    "all": {
+      "pure": {
+        "mape": 21.140325952507524,
+        "correct": 402
+      },
+      "sim_nearest": {
+        "mape": 12.047100486477808,
+        "correct": 258
+      },
+      "sim_inverse": {
+        "mape": 1.121865975378016,
+        "correct": 372
+      },
+      "fused": {
+        "mape": 2.0375186504975202,
+        "correct": 402
+      }
+    },
+    "blind": {
+      "pure": {
+        "mape": 21.02155654582585,
+        "correct": 130
+      },
+      "sim_nearest": {
+        "mape": 20.010673758988922,
+        "correct": 82
+      },
+      "sim_inverse": {
+        "mape": 1.801949573822601,
+        "correct": 112
+      },
+      "fused": {
+        "mape": 3.326425974151229,
+        "correct": 130
+      }
+    }
+  },
+  "all_additional_correct_blind_pairs_from": {
+    "s0_e293": "mul_full",
+    "s1_e2164": "mul_full",
+    "s1_e2123": "mul_full",
+    "s0_e252": "mul_full",
+    "s1_e2082": "mul_full",
+    "s0_e211": "mul_full"
+  },
+  "new_blind_pair_regressions": 0,
+  "phase_schemas_and_gate_hashes": [
+    "P2",
+    "P4"
+  ],
+  "clock_ratio_recomputed": 31.14221493446538,
+  "semantic_scope": "Independent reconstruction from primary references, original endpoint labels and frozen predictions. No new measurements or model training."
+}

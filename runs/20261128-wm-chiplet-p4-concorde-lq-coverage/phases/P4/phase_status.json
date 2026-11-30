@@ -1,0 +1,147 @@
+{
+  "schema_version": "1.0",
+  "phase": "P4",
+  "status": "partial",
+  "run_id": "20261128-wm-chiplet-p4-concorde-lq-coverage",
+  "scope": "Figure 12 feature ablation and Figure 14-style size-matched coverage control, with all HPCG timing held out.",
+  "gates": [
+    {
+      "id": "POINTER_FEATURES",
+      "result": "pass",
+      "limitation": null,
+      "evidence": [
+        {
+          "path": "configs/GRID.json",
+          "sha256": "a1a05b45602be4fbd8ecf2e3c1747142e278e8543bb7833166f9341d8502a020",
+          "description": "GRID.json"
+        },
+        {
+          "path": "derived/pointer_analytical_identity.json",
+          "sha256": "194a66721d156dd52a1995c3b1102b3f7c4333fe6f914ea5e013018393dbbb2a",
+          "description": "pointer_analytical_identity.json"
+        }
+      ]
+    },
+    {
+      "id": "DISJOINT_TRAIN_AND_TEST",
+      "result": "pass",
+      "limitation": null,
+      "evidence": [
+        {
+          "path": "derived/prediction_seal.json",
+          "sha256": "0101515580ac6a732511f42a3162117779d9904869e1be7d3feecf4ae4f7fd9a",
+          "description": "prediction_seal.json"
+        },
+        {
+          "path": "derived/verification.json",
+          "sha256": "8d5a71c30d3fb2f72d0d500307103d9f8cd99b9bef539bbcae168d82716a2b45",
+          "description": "verification.json"
+        }
+      ]
+    },
+    {
+      "id": "COVERAGE_AND_FEATURE_ABLATION",
+      "result": "pass",
+      "limitation": null,
+      "evidence": [
+        {
+          "path": "derived/coverage_summary.json",
+          "sha256": "aaf23f849fda4f95dba7c29f19cf6348587568c8229f2f444898085ff25a46dd",
+          "description": "coverage_summary.json"
+        },
+        {
+          "path": "derived/load_queue_coverage.pdf",
+          "sha256": "be104188374ea34bf42e7b35cc1ac4eb89294486add44e3fa23031fa0984f593",
+          "description": "load_queue_coverage.pdf"
+        }
+      ]
+    },
+    {
+      "id": "TRANSFERRED_QUEUE_SENSITIVITY",
+      "result": "fail",
+      "limitation": "Matched extreme-depth samples do not recover the held-out queue effect for either HPCG layout.",
+      "evidence": [
+        {
+          "path": "derived/coverage_summary.json",
+          "sha256": "aaf23f849fda4f95dba7c29f19cf6348587568c8229f2f444898085ff25a46dd",
+          "description": "coverage_summary.json"
+        },
+        {
+          "path": "derived/training_pair_diagnosis.json",
+          "sha256": "d0e8bab1e1fb19fda991d489b6153a5049e099a634d4032b944d1d59b6b44791",
+          "description": "training_pair_diagnosis.json"
+        }
+      ]
+    },
+    {
+      "id": "AUTHOR_ORIGINAL_RESULTS",
+      "result": "blocked",
+      "limitation": "The authors' runnable implementation, weights, labels and timing platform remain unavailable.",
+      "evidence": [
+        {
+          "path": "environment/UPSTREAM_STATUS.md",
+          "sha256": "f8f32579d425a8791b72d342c0345d20745ea680a1a066f0f6b1f8b5c84c951c",
+          "description": "UPSTREAM_STATUS.md"
+        }
+      ]
+    }
+  ],
+  "science_claims": [
+    {
+      "claim": "All 18 fits use disjoint HPCG and pointer-check evaluation labels, and the three historical baseline states match.",
+      "status": "supported",
+      "evidence_ids": [
+        "DISJOINT_TRAIN_AND_TEST"
+      ]
+    },
+    {
+      "claim": "Four labels at Load Queue 4 and 56 are sufficient to recover the cycle difference in both HPCG layouts.",
+      "status": "contradicted",
+      "evidence_ids": [
+        "COVERAGE_AND_FEATURE_ABLATION",
+        "TRANSFERRED_QUEUE_SENSITIVITY"
+      ]
+    },
+    {
+      "claim": "Analytical resource cycles preserve the queue change and material configuration ordering on this HPCG grid.",
+      "status": "supported",
+      "evidence_ids": [
+        "COVERAGE_AND_FEATURE_ABLATION"
+      ]
+    },
+    {
+      "claim": "The authors' Figure 12 and Figure 14 quantitative results are reproduced.",
+      "status": "inconclusive",
+      "evidence_ids": [
+        "AUTHOR_ORIGINAL_RESULTS"
+      ]
+    }
+  ],
+  "blockers": [
+    "The private timing oracle and author-version artifact are missing.",
+    "Absolute CPI and transferred queue sensitivity are outside a qualified CPU DSE use."
+  ],
+  "costs": {
+    "wall_time_s": 96.09228799999998,
+    "architectural_runs": 0,
+    "rtl_runs": 0,
+    "synthesis_runs": 0,
+    "recorded_commands": 9,
+    "analytic_resource_runs": 12,
+    "atomic_tage_references_reused": 2,
+    "pointer_o3_references_reused": 12,
+    "hpcg_o3_references_reused": 17,
+    "offline_fit_runs": 18,
+    "offline_fit_containers": 3,
+    "new_builds": 0,
+    "new_download_bytes": 0,
+    "new_checkpoint_files": 0,
+    "wall_time_limit_seconds": null,
+    "retained_allocation_before_summary_bytes": 1437696,
+    "retention_cap_bytes": 4194304
+  },
+  "next_steps": [
+    "Use the paper's training-size experiment to expand memory-parallel training coverage and require a matched q4/q56 fit in-domain.",
+    "Keep both HPCG layouts independent and report the recovery of absolute CPI and the paired hardware effect separately."
+  ]
+}

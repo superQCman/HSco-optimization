@@ -1,0 +1,378 @@
+[
+  {
+    "step": 0,
+    "final_slots": [
+      62,
+      62
+    ],
+    "iterations": [
+      {
+        "event": 425,
+        "different_members": [],
+        "ordering_changes": [
+          {
+            "position": 35,
+            "reference_id": 420,
+            "target_id": 487,
+            "source_scores": [
+              181.18511962890625,
+              181.1848907470703
+            ],
+            "live_scores": [
+              181.18502807617188,
+              181.18504333496094
+            ]
+          },
+          {
+            "position": 36,
+            "reference_id": 487,
+            "target_id": 420,
+            "source_scores": [
+              181.1848907470703,
+              181.18511962890625
+            ],
+            "live_scores": [
+              181.18504333496094,
+              181.18502807617188
+            ]
+          }
+        ],
+        "max_input_score_diff": 0.000152587890625,
+        "chosen_if_final": null
+      },
+      {
+        "event": 690,
+        "different_members": [],
+        "ordering_changes": [
+          {
+            "position": 57,
+            "reference_id": 210,
+            "target_id": 322,
+            "source_scores": [
+              181.2638702392578,
+              181.2637481689453
+            ],
+            "live_scores": [
+              181.2637481689453,
+              181.26380920410156
+            ]
+          },
+          {
+            "position": 58,
+            "reference_id": 322,
+            "target_id": 210,
+            "source_scores": [
+              181.2637481689453,
+              181.2638702392578
+            ],
+            "live_scores": [
+              181.26380920410156,
+              181.2637481689453
+            ]
+          }
+        ],
+        "max_input_score_diff": 0.00018310546875,
+        "chosen_if_final": null
+      },
+      {
+        "event": 955,
+        "different_members": [],
+        "ordering_changes": [],
+        "max_input_score_diff": 0.000152587890625,
+        "chosen_if_final": null
+      },
+      {
+        "event": 1220,
+        "different_members": [],
+        "ordering_changes": [],
+        "max_input_score_diff": 0.0001983642578125,
+        "chosen_if_final": null
+      },
+      {
+        "event": 1485,
+        "different_members": [],
+        "ordering_changes": [
+          {
+            "position": 52,
+            "reference_id": 65,
+            "target_id": 173,
+            "source_scores": [
+              181.93568420410156,
+              181.93563842773438
+            ],
+            "live_scores": [
+              181.93565368652344,
+              181.9356689453125
+            ]
+          },
+          {
+            "position": 53,
+            "reference_id": 173,
+            "target_id": 65,
+            "source_scores": [
+              181.93563842773438,
+              181.93568420410156
+            ],
+            "live_scores": [
+              181.9356689453125,
+              181.93565368652344
+            ]
+          }
+        ],
+        "max_input_score_diff": 0.00018310546875,
+        "chosen_if_final": null
+      },
+      {
+        "event": 1750,
+        "different_members": [],
+        "ordering_changes": [
+          {
+            "position": 34,
+            "reference_id": 81,
+            "target_id": 213,
+            "source_scores": [
+              182.0694580078125,
+              182.06944274902344
+            ],
+            "live_scores": [
+              182.0694580078125,
+              182.06951904296875
+            ]
+          },
+          {
+            "position": 35,
+            "reference_id": 213,
+            "target_id": 81,
+            "source_scores": [
+              182.06944274902344,
+              182.0694580078125
+            ],
+            "live_scores": [
+              182.06951904296875,
+              182.0694580078125
+            ]
+          }
+        ],
+        "max_input_score_diff": 0.000152587890625,
+        "chosen_if_final": [
+          292,
+          292
+        ]
+      }
+    ]
+  },
+  {
+    "step": 1,
+    "final_slots": [
+      25,
+      25
+    ],
+    "iterations": [
+      {
+        "event": 2296,
+        "different_members": [],
+        "ordering_changes": [],
+        "max_input_score_diff": 0.00018310546875,
+        "chosen_if_final": null
+      },
+      {
+        "event": 2561,
+        "different_members": [],
+        "ordering_changes": [
+          {
+            "position": 50,
+            "reference_id": 236,
+            "target_id": 112,
+            "source_scores": [
+              182.270751953125,
+              182.2707061767578
+            ],
+            "live_scores": [
+              182.27066040039062,
+              182.27076721191406
+            ]
+          },
+          {
+            "position": 51,
+            "reference_id": 112,
+            "target_id": 236,
+            "source_scores": [
+              182.2707061767578,
+              182.270751953125
+            ],
+            "live_scores": [
+              182.27076721191406,
+              182.27066040039062
+            ]
+          }
+        ],
+        "max_input_score_diff": 0.000152587890625,
+        "chosen_if_final": null
+      },
+      {
+        "event": 2826,
+        "different_members": [],
+        "ordering_changes": [
+          {
+            "position": 15,
+            "reference_id": 113,
+            "target_id": 507,
+            "source_scores": [
+              182.8987579345703,
+              182.8987274169922
+            ],
+            "live_scores": [
+              182.89871215820312,
+              182.8987274169922
+            ]
+          },
+          {
+            "position": 16,
+            "reference_id": 507,
+            "target_id": 113,
+            "source_scores": [
+              182.8987274169922,
+              182.8987579345703
+            ],
+            "live_scores": [
+              182.8987274169922,
+              182.89871215820312
+            ]
+          }
+        ],
+        "max_input_score_diff": 0.000152587890625,
+        "chosen_if_final": null
+      },
+      {
+        "event": 3091,
+        "different_members": [],
+        "ordering_changes": [
+          {
+            "position": 21,
+            "reference_id": 340,
+            "target_id": 377,
+            "source_scores": [
+              182.89993286132812,
+              182.8998565673828
+            ],
+            "live_scores": [
+              182.89987182617188,
+              182.89993286132812
+            ]
+          },
+          {
+            "position": 22,
+            "reference_id": 377,
+            "target_id": 340,
+            "source_scores": [
+              182.8998565673828,
+              182.89993286132812
+            ],
+            "live_scores": [
+              182.89993286132812,
+              182.89987182617188
+            ]
+          }
+        ],
+        "max_input_score_diff": 0.00018310546875,
+        "chosen_if_final": null
+      },
+      {
+        "event": 3356,
+        "different_members": [],
+        "ordering_changes": [],
+        "max_input_score_diff": 0.000152587890625,
+        "chosen_if_final": null
+      },
+      {
+        "event": 3621,
+        "different_members": [],
+        "ordering_changes": [
+          {
+            "position": 13,
+            "reference_id": 415,
+            "target_id": 109,
+            "source_scores": [
+              183.14059448242188,
+              183.14053344726562
+            ],
+            "live_scores": [
+              183.14053344726562,
+              183.14053344726562
+            ]
+          },
+          {
+            "position": 14,
+            "reference_id": 109,
+            "target_id": 415,
+            "source_scores": [
+              183.14053344726562,
+              183.14059448242188
+            ],
+            "live_scores": [
+              183.14053344726562,
+              183.14053344726562
+            ]
+          },
+          {
+            "position": 25,
+            "reference_id": 417,
+            "target_id": 232,
+            "source_scores": [
+              183.1268310546875,
+              183.1267547607422
+            ],
+            "live_scores": [
+              183.126708984375,
+              183.12680053710938
+            ]
+          },
+          {
+            "position": 26,
+            "reference_id": 232,
+            "target_id": 417,
+            "source_scores": [
+              183.1267547607422,
+              183.1268310546875
+            ],
+            "live_scores": [
+              183.12680053710938,
+              183.126708984375
+            ]
+          },
+          {
+            "position": 45,
+            "reference_id": 248,
+            "target_id": 164,
+            "source_scores": [
+              183.09246826171875,
+              183.09242248535156
+            ],
+            "live_scores": [
+              183.0924072265625,
+              183.09242248535156
+            ]
+          },
+          {
+            "position": 46,
+            "reference_id": 164,
+            "target_id": 248,
+            "source_scores": [
+              183.09242248535156,
+              183.09246826171875
+            ],
+            "live_scores": [
+              183.09242248535156,
+              183.0924072265625
+            ]
+          }
+        ],
+        "max_input_score_diff": 0.000213623046875,
+        "chosen_if_final": [
+          417,
+          232
+        ]
+      }
+    ]
+  }
+]

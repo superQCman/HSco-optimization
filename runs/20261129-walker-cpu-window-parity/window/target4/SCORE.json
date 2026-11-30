@@ -1,0 +1,391 @@
+{
+  "initial_state_exact": true,
+  "window_function_within_scenario_tolerance": false,
+  "steps": [
+    {
+      "observation": {
+        "passed": true,
+        "exact": true,
+        "max_abs": 0.0
+      },
+      "action": {
+        "passed": true,
+        "exact": false,
+        "max_abs": 6.377696990966797e-06
+      },
+      "next_observation": {
+        "passed": true,
+        "exact": false,
+        "max_abs": 0.000225067138671875
+      },
+      "reward": {
+        "passed": true,
+        "exact": false,
+        "max_abs": 1.7583370208740234e-06
+      },
+      "branch_exact": true,
+      "reason": "episode_reset",
+      "monitor_values": {
+        "deviation": null,
+        "sensitivity": null,
+        "threshold": null
+      }
+    },
+    {
+      "observation": {
+        "passed": true,
+        "exact": false,
+        "max_abs": 0.000225067138671875
+      },
+      "action": {
+        "passed": false,
+        "exact": false,
+        "max_abs": 0.7348494529724121
+      },
+      "next_observation": {
+        "passed": false,
+        "exact": false,
+        "max_abs": 8.140347003936768
+      },
+      "reward": {
+        "passed": true,
+        "exact": false,
+        "max_abs": 0.0001214444637298584
+      },
+      "branch_exact": true,
+      "reason": "deviation_exceeded",
+      "monitor_values": {
+        "deviation": {
+          "passed": true,
+          "exact": false,
+          "max_abs": 1.0728836059570312e-06
+        },
+        "sensitivity": {
+          "passed": true,
+          "exact": false,
+          "max_abs": 4.410743713378906e-06
+        },
+        "threshold": {
+          "passed": true,
+          "exact": false,
+          "max_abs": 2.9016425601158247e-07
+        }
+      }
+    }
+  ],
+  "operator_sequence_exact": true,
+  "live_operator_count": 3702,
+  "source_operator_count": 3702,
+  "geometry_mismatches": 0,
+  "live_npu_GEMMs": 340,
+  "exact_rng_counter_transitions": 46,
+  "tested_rng_transitions": 46,
+  "all_logged_discrete_selections_match": false,
+  "by_check": {
+    "aten.randn_like.default|sample|pass": 18,
+    "aten.randn.default|sample|pass": 14,
+    "aten.randperm.default|sample|pass": 12,
+    "aten.index.Tensor|indices_1|pass": 20,
+    "aten.topk.default|scores|pass": 12,
+    "aten.topk.default|values|pass": 12,
+    "aten.topk.default|indices|fail": 8,
+    "aten.index.Tensor|indices_1|fail": 16,
+    "aten.max.dim|indices_2|pass": 12,
+    "aten.topk.default|indices|pass": 4,
+    "aten.exponential_.default|sample|pass": 2,
+    "aten.argmax.default|indices_1|pass": 2,
+    "aten.index_select.default|indices_1|pass": 2,
+    "aten.stack.default|monitor|pass": 1
+  },
+  "discrepancies": [
+    {
+      "source_event": 425,
+      "step": 0,
+      "op": "aten.topk.default",
+      "field": "indices",
+      "outside": 2,
+      "count": 64,
+      "first": 35,
+      "reference": 420,
+      "live": 487,
+      "max_abs": 67.0
+    },
+    {
+      "source_event": 426,
+      "step": 0,
+      "op": "aten.index.Tensor",
+      "field": "indices_1",
+      "outside": 2,
+      "count": 64,
+      "first": 35,
+      "reference": 420,
+      "live": 487,
+      "max_abs": 67.0
+    },
+    {
+      "source_event": 428,
+      "step": 0,
+      "op": "aten.index.Tensor",
+      "field": "indices_1",
+      "outside": 2,
+      "count": 64,
+      "first": 35,
+      "reference": 420,
+      "live": 487,
+      "max_abs": 67.0
+    },
+    {
+      "source_event": 690,
+      "step": 0,
+      "op": "aten.topk.default",
+      "field": "indices",
+      "outside": 2,
+      "count": 64,
+      "first": 57,
+      "reference": 210,
+      "live": 322,
+      "max_abs": 112.0
+    },
+    {
+      "source_event": 691,
+      "step": 0,
+      "op": "aten.index.Tensor",
+      "field": "indices_1",
+      "outside": 2,
+      "count": 64,
+      "first": 57,
+      "reference": 210,
+      "live": 322,
+      "max_abs": 112.0
+    },
+    {
+      "source_event": 693,
+      "step": 0,
+      "op": "aten.index.Tensor",
+      "field": "indices_1",
+      "outside": 2,
+      "count": 64,
+      "first": 57,
+      "reference": 210,
+      "live": 322,
+      "max_abs": 112.0
+    },
+    {
+      "source_event": 1485,
+      "step": 0,
+      "op": "aten.topk.default",
+      "field": "indices",
+      "outside": 2,
+      "count": 64,
+      "first": 52,
+      "reference": 65,
+      "live": 173,
+      "max_abs": 108.0
+    },
+    {
+      "source_event": 1486,
+      "step": 0,
+      "op": "aten.index.Tensor",
+      "field": "indices_1",
+      "outside": 2,
+      "count": 64,
+      "first": 52,
+      "reference": 65,
+      "live": 173,
+      "max_abs": 108.0
+    },
+    {
+      "source_event": 1488,
+      "step": 0,
+      "op": "aten.index.Tensor",
+      "field": "indices_1",
+      "outside": 2,
+      "count": 64,
+      "first": 52,
+      "reference": 65,
+      "live": 173,
+      "max_abs": 108.0
+    },
+    {
+      "source_event": 1750,
+      "step": 0,
+      "op": "aten.topk.default",
+      "field": "indices",
+      "outside": 2,
+      "count": 64,
+      "first": 34,
+      "reference": 81,
+      "live": 213,
+      "max_abs": 132.0
+    },
+    {
+      "source_event": 1751,
+      "step": 0,
+      "op": "aten.index.Tensor",
+      "field": "indices_1",
+      "outside": 2,
+      "count": 64,
+      "first": 34,
+      "reference": 81,
+      "live": 213,
+      "max_abs": 132.0
+    },
+    {
+      "source_event": 1753,
+      "step": 0,
+      "op": "aten.index.Tensor",
+      "field": "indices_1",
+      "outside": 2,
+      "count": 64,
+      "first": 34,
+      "reference": 81,
+      "live": 213,
+      "max_abs": 132.0
+    },
+    {
+      "source_event": 2561,
+      "step": 1,
+      "op": "aten.topk.default",
+      "field": "indices",
+      "outside": 2,
+      "count": 64,
+      "first": 50,
+      "reference": 236,
+      "live": 112,
+      "max_abs": 124.0
+    },
+    {
+      "source_event": 2562,
+      "step": 1,
+      "op": "aten.index.Tensor",
+      "field": "indices_1",
+      "outside": 2,
+      "count": 64,
+      "first": 50,
+      "reference": 236,
+      "live": 112,
+      "max_abs": 124.0
+    },
+    {
+      "source_event": 2564,
+      "step": 1,
+      "op": "aten.index.Tensor",
+      "field": "indices_1",
+      "outside": 2,
+      "count": 64,
+      "first": 50,
+      "reference": 236,
+      "live": 112,
+      "max_abs": 124.0
+    },
+    {
+      "source_event": 2826,
+      "step": 1,
+      "op": "aten.topk.default",
+      "field": "indices",
+      "outside": 2,
+      "count": 64,
+      "first": 15,
+      "reference": 113,
+      "live": 507,
+      "max_abs": 394.0
+    },
+    {
+      "source_event": 2827,
+      "step": 1,
+      "op": "aten.index.Tensor",
+      "field": "indices_1",
+      "outside": 2,
+      "count": 64,
+      "first": 15,
+      "reference": 113,
+      "live": 507,
+      "max_abs": 394.0
+    },
+    {
+      "source_event": 2829,
+      "step": 1,
+      "op": "aten.index.Tensor",
+      "field": "indices_1",
+      "outside": 2,
+      "count": 64,
+      "first": 15,
+      "reference": 113,
+      "live": 507,
+      "max_abs": 394.0
+    },
+    {
+      "source_event": 3091,
+      "step": 1,
+      "op": "aten.topk.default",
+      "field": "indices",
+      "outside": 2,
+      "count": 64,
+      "first": 21,
+      "reference": 340,
+      "live": 377,
+      "max_abs": 37.0
+    },
+    {
+      "source_event": 3092,
+      "step": 1,
+      "op": "aten.index.Tensor",
+      "field": "indices_1",
+      "outside": 2,
+      "count": 64,
+      "first": 21,
+      "reference": 340,
+      "live": 377,
+      "max_abs": 37.0
+    },
+    {
+      "source_event": 3094,
+      "step": 1,
+      "op": "aten.index.Tensor",
+      "field": "indices_1",
+      "outside": 2,
+      "count": 64,
+      "first": 21,
+      "reference": 340,
+      "live": 377,
+      "max_abs": 37.0
+    },
+    {
+      "source_event": 3621,
+      "step": 1,
+      "op": "aten.topk.default",
+      "field": "indices",
+      "outside": 6,
+      "count": 64,
+      "first": 13,
+      "reference": 415,
+      "live": 109,
+      "max_abs": 306.0
+    },
+    {
+      "source_event": 3622,
+      "step": 1,
+      "op": "aten.index.Tensor",
+      "field": "indices_1",
+      "outside": 6,
+      "count": 64,
+      "first": 13,
+      "reference": 415,
+      "live": 109,
+      "max_abs": 306.0
+    },
+    {
+      "source_event": 3624,
+      "step": 1,
+      "op": "aten.index.Tensor",
+      "field": "indices_1",
+      "outside": 6,
+      "count": 64,
+      "first": 13,
+      "reference": 415,
+      "live": 109,
+      "max_abs": 306.0
+    }
+  ],
+  "timing_reference": false
+}

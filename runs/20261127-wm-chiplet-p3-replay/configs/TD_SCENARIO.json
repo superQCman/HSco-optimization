@@ -1,0 +1,60 @@
+{
+  "workload_id": "tdmpc2_adarep",
+  "scene_id": "walker-walk-106",
+  "task": "walker-walk",
+  "seed": 106,
+  "steps": 32,
+  "code_commit_declared": "332f19e4aba4bffe2dc736f45ea7f7bdc585903a",
+  "checkpoint": "checkpoints/tdmpc2/walker-walk-1.pt",
+  "checkpoint_sha256": "6b22a70c41e1cf49a8875457afb8b1f643fcba0c6a1f9c3b2e289790e7d8a64b",
+  "weights_revision": "8fb2a82efb3bae96941da440128fe1332e4394fd",
+  "controller": {
+    "interval": 2,
+    "epsilon0": 0.35,
+    "alpha_delta": 0.2,
+    "alpha_l": 0.2,
+    "gamma": 0.1,
+    "window": 10
+  },
+  "planner": {
+    "mpc": true,
+    "model_size": 5,
+    "horizon": 3,
+    "iterations": 6,
+    "num_samples": 512,
+    "num_pi_trajs": 24,
+    "num_elites": 64,
+    "action_dim": 6,
+    "latent_dim": 512,
+    "mlp_dim": 512,
+    "enc_dim": 256,
+    "num_enc_layers": 2,
+    "num_q": 5,
+    "num_bins": 101,
+    "compile": false,
+    "eval_mode": false,
+    "dtype": "torch.float32"
+  },
+  "state": "cold_controller_at_environment_reset",
+  "split": "development",
+  "reference_device": "single local H100 in pinned container; paired tiled eager FP32; TF32 disabled",
+  "quality": {
+    "official": "500-step undiscounted return divided by 1000; not measured in this prefix",
+    "capture": "bitwise action/observation/reward and exact branch/cursor/pinned config",
+    "functional_candidate": "exact reason, cursor and plan-step; compare all window actions, observations and per-step rewards",
+    "gemm_rtol": 0.0001,
+    "gemm_atol": 0.0001,
+    "rollout_rtol": 0.0001,
+    "rollout_atol": 0.0001
+  },
+  "timing_window": "Controller admission at post-reset observation 0 through completion of action 31. Observation readiness after previous action. MuJoCo execution and gap, model initialization, instrumentation, and startup excluded from target.",
+  "reference_arithmetic": {
+    "id": "profile-A-row-partition-full-K-fp32",
+    "rule": "Both candidates execute the canonical A arithmetic subtiles within each candidate's physical SRAM block. Each output uses the full K and original bias; physical blocks never split the canonical row partition.",
+    "capture_profile": "A",
+    "candidate_profiles": [
+      "A",
+      "B"
+    ]
+  }
+}

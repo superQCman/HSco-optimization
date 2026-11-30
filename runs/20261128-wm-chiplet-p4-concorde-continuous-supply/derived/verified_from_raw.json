@@ -1,0 +1,36 @@
+{
+  "model_seal_verified": true,
+  "seal_before_every_new_O3": true,
+  "new_ref_cases": 16,
+  "whole_trace_inputs": 14,
+  "all_untimed_uops": 367213,
+  "archive_members_validated": {
+    "untimed": 84,
+    "detailed": 80
+  },
+  "gem5_cycles_recounted": 740761,
+  "matched_body_PC_and_store_flags": 130224,
+  "independent_MAPE_pct": {
+    "all_new": 3.6170042938773532,
+    "unseen_program": 2.8479696196305886,
+    "unseen_HPCG_input": 4.386038968124118
+  },
+  "same_denominator_MAPE_pct": {
+    "all_new": 3.6571094666130923,
+    "unseen_program": 2.9292948707879183,
+    "unseen_HPCG_input": 4.384924062438267
+  },
+  "timing": {
+    "total_primary_one_preparation_per_program_and_cache_s": 13.117018927,
+    "total_head_with_tables_and_fresh_schedule_process_s": 4.811347997,
+    "median_head_from_prepared_tables_ms": 300.817016,
+    "median_inclusive_single_query_ms": 1461.183063,
+    "event_schedule_component_only_s": 0.193249894,
+    "gem5_instrumented_roi_s": 1.483078035,
+    "gem5_instrumented_processes_wall_s": 13.151162,
+    "trace_collection_excluded_from_primary": true
+  },
+  "checked_by_primary_only_replay": 16,
+  "all_new_fits": 0,
+  "source": "raw archive SHA and decompressed byte count, region markers, effective clock and raw retired instructions. Alternate primary implementation recomputed all 16 B,R,H."
+}

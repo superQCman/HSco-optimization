@@ -1,0 +1,62 @@
+{
+  "source_forecast": "c33e866d98ae0c467dea012391da6e0be8d5bcd55105d5b58cb7ec09d42ddacc",
+  "groups": {
+    "ln_small": {
+      "count": 12,
+      "target_minus_scaled_dev_resource_min": 0.0,
+      "max": 0.0,
+      "exact_zero": 12,
+      "nonzero_entry": 0,
+      "model_rule_difference_samples": [],
+      "sparse_two_q_max_abs_cycles_vs_type": 4696.0436507936465
+    },
+    "ln_mid": {
+      "count": 132,
+      "target_minus_scaled_dev_resource_min": 0.0,
+      "max": 0.0,
+      "exact_zero": 132,
+      "nonzero_entry": 0,
+      "model_rule_difference_samples": [],
+      "sparse_two_q_max_abs_cycles_vs_type": 33644.97815076803
+    },
+    "ln_full": {
+      "count": 204,
+      "target_minus_scaled_dev_resource_min": 0.0,
+      "max": 0.0,
+      "exact_zero": 204,
+      "nonzero_entry": 0,
+      "model_rule_difference_samples": [],
+      "sparse_two_q_max_abs_cycles_vs_type": 556172.358894228
+    },
+    "mul_full": {
+      "count": 36,
+      "target_minus_scaled_dev_resource_min": 0.0,
+      "max": 0.0,
+      "exact_zero": 36,
+      "nonzero_entry": 0,
+      "model_rule_difference_samples": [],
+      "sparse_two_q_max_abs_cycles_vs_type": 0.0
+    },
+    "mul_small": {
+      "count": 12,
+      "target_minus_scaled_dev_resource_min": 0.0,
+      "max": 0.0,
+      "exact_zero": 12,
+      "nonzero_entry": 0,
+      "model_rule_difference_samples": [
+        {
+          "id": "s0_e476",
+          "q": 4,
+          "cycles": 10.5
+        },
+        {
+          "id": "s2_e4219",
+          "q": 4,
+          "cycles": 17.5
+        }
+      ],
+      "sparse_two_q_max_abs_cycles_vs_type": 17.5
+    }
+  },
+  "scope": "All values are computed from the production forecast only. Positive target-minus-development meaning increased modeled cycle pressure. Exact equality in this benchmark scope can occur with matched shape, layout, warm state."
+}

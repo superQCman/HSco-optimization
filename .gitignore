@@ -1,0 +1,33 @@
+# Do not add credentials or local machine state to this curated snapshot.
+.aws/
+.claude/
+.codex/
+.agents/
+.env
+.env.*
+.envs/
+*.pem
+*.key
+credentials.json
+__pycache__/
+*.pyc
+
+# Dependencies, binaries, caches, checkpoints and bulk artifacts are stored elsewhere.
+.cache/
+.build/
+runtime/
+build/
+sources/
+checkpoints/
+*.bin
+*.so
+*.o
+*.pt
+*.pth
+*.safetensors
+*.npy
+*.npz
+*.zip
+*.tar
+*.tar.gz
+*.ckpt

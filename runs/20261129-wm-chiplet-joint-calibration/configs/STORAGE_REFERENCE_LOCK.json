@@ -1,0 +1,1165 @@
+{
+  "input_sha256": {
+    "runs/20261129-wm-chiplet-joint-calibration/derived/WINDOW_NEUTRAL_WORK.json": "ce88dbaa9719d05dba082b86d26a38f1ce7291d1e225c70764bdb116329b59df",
+    "runs/20261129-wm-chiplet-joint-calibration/configs/DDR_CASES.txt": "4fd7410b24d4d46cb6d6f43a4a915fc7cd2e81f240c1f278b6762c17ff22cb00",
+    "runs/20261129-wm-chiplet-joint-calibration/configs/DDR_RoBaRaCoCh.yaml": "bcc915c852b84447cd3a8fee9adcd79b542e0f4e632ad984e7b59f713e34b1b1",
+    "runs/20261129-wm-chiplet-joint-calibration/configs/DDR_MOP4CLXOR.yaml": "9e70df4a2145448e0f0b947abf52e915bb497f6222d999e4f34c73c4d8d52892"
+  },
+  "mappers": [
+    "RoBaRaCoCh",
+    "MOP4CLXOR"
+  ],
+  "preset": "DDR4_2933W",
+  "component_reference": "Ramulator2 v2.0a",
+  "tile_regions_stride_B": 2097152,
+  "line_B": 64,
+  "ddr_period_ps": 682,
+  "cycles_from_accept_to_read": "Official controller callbacks",
+  "cycles_from_accept_to_write": "Observed final WR command plus nCWL+nBL to completion of data transfer",
+  "case_generators": {
+    "diagnosis_and_holdout": "All exact (Tile, direction, byte length) keys; group by direction/size hash before any DDR measurement.",
+    "local_pair": "First real read from each Tile at common ready boundary. Serialized hold-the-memory-state vs concurrent admission control.",
+    "direct_recipe": "Retain live DDR commands and row state across every descriptor at its independent schedule's actual admission, within each selected whole operator.",
+    "full_reference": "Same actual recipes independently scheduled with cold isolated descriptor costs in each clock phase and warm error separately tested. Independent CPU timing exists for one ROI only."
+  },
+  "analytic_candidate": {
+    "read_start_cycles": 45,
+    "write_start_cycles": 41,
+    "equation": "1 edge after external submission + nRCD + nCL/nCWL + nBL + (ceil(line_count/2)-1) * cadence",
+    "cadence_cycles": {
+      "RoBaRaCoCh": 8,
+      "MOP4CLXOR": 4
+    },
+    "operating_range": "Each streaming request alone, two channels, aligned packed regions; approximates row transitions and controller policy. No fitted parameters.",
+    "unit_gate": "Every heldout exact key within 5% for a mapper/direction before admission.",
+    "prior_equation": "30 + ceil(payload_B/64) at 750 MHz"
+  },
+  "unique_lengths_by_direction": 28,
+  "counts_by_case_group": {
+    "diagnosis_length": 32,
+    "heldout_length": 22,
+    "real_dual_tile_read": 12
+  },
+  "isolated_and_pair_lines_per_mapper": 284209,
+  "direct_lines_per_mapper": 365092,
+  "all_planned_reference_lines": 1298602,
+  "cases": [
+    {
+      "id": 1,
+      "group": "diagnosis_length",
+      "serial": true,
+      "requests": [
+        {
+          "tile": 0,
+          "direction": "read",
+          "length_B": 12896,
+          "base_B": 0,
+          "ready_cycle": 0
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "group": "diagnosis_length",
+      "serial": true,
+      "requests": [
+        {
+          "tile": 0,
+          "direction": "read",
+          "length_B": 73776,
+          "base_B": 0,
+          "ready_cycle": 0
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "group": "heldout_length",
+      "serial": true,
+      "requests": [
+        {
+          "tile": 0,
+          "direction": "read",
+          "length_B": 132608,
+          "base_B": 0,
+          "ready_cycle": 0
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "group": "diagnosis_length",
+      "serial": true,
+      "requests": [
+        {
+          "tile": 0,
+          "direction": "read",
+          "length_B": 264704,
+          "base_B": 0,
+          "ready_cycle": 0
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "group": "heldout_length",
+      "serial": true,
+      "requests": [
+        {
+          "tile": 0,
+          "direction": "read",
+          "length_B": 267800,
+          "base_B": 0,
+          "ready_cycle": 0
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "group": "heldout_length",
+      "serial": true,
+      "requests": [
+        {
+          "tile": 0,
+          "direction": "read",
+          "length_B": 286768,
+          "base_B": 0,
+          "ready_cycle": 0
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "group": "heldout_length",
+      "serial": true,
+      "requests": [
+        {
+          "tile": 0,
+          "direction": "read",
+          "length_B": 311808,
+          "base_B": 0,
+          "ready_cycle": 0
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "group": "heldout_length",
+      "serial": true,
+      "requests": [
+        {
+          "tile": 0,
+          "direction": "read",
+          "length_B": 315456,
+          "base_B": 0,
+          "ready_cycle": 0
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "group": "diagnosis_length",
+      "serial": true,
+      "requests": [
+        {
+          "tile": 0,
+          "direction": "read",
+          "length_B": 337920,
+          "base_B": 0,
+          "ready_cycle": 0
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "group": "diagnosis_length",
+      "serial": true,
+      "requests": [
+        {
+          "tile": 0,
+          "direction": "read",
+          "length_B": 338324,
+          "base_B": 0,
+          "ready_cycle": 0
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "group": "diagnosis_length",
+      "serial": true,
+      "requests": [
+        {
+          "tile": 0,
+          "direction": "read",
+          "length_B": 393216,
+          "base_B": 0,
+          "ready_cycle": 0
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "group": "diagnosis_length",
+      "serial": true,
+      "requests": [
+        {
+          "tile": 0,
+          "direction": "read",
+          "length_B": 393728,
+          "base_B": 0,
+          "ready_cycle": 0
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "group": "heldout_length",
+      "serial": true,
+      "requests": [
+        {
+          "tile": 0,
+          "direction": "read",
+          "length_B": 397824,
+          "base_B": 0,
+          "ready_cycle": 0
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "group": "diagnosis_length",
+      "serial": true,
+      "requests": [
+        {
+          "tile": 0,
+          "direction": "read",
+          "length_B": 398336,
+          "base_B": 0,
+          "ready_cycle": 0
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "group": "diagnosis_length",
+      "serial": true,
+      "requests": [
+        {
+          "tile": 0,
+          "direction": "read",
+          "length_B": 468992,
+          "base_B": 0,
+          "ready_cycle": 0
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "group": "heldout_length",
+      "serial": true,
+      "requests": [
+        {
+          "tile": 0,
+          "direction": "read",
+          "length_B": 469396,
+          "base_B": 0,
+          "ready_cycle": 0
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "group": "diagnosis_length",
+      "serial": true,
+      "requests": [
+        {
+          "tile": 0,
+          "direction": "read",
+          "length_B": 524288,
+          "base_B": 0,
+          "ready_cycle": 0
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "group": "diagnosis_length",
+      "serial": true,
+      "requests": [
+        {
+          "tile": 0,
+          "direction": "read",
+          "length_B": 524800,
+          "base_B": 0,
+          "ready_cycle": 0
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "group": "heldout_length",
+      "serial": true,
+      "requests": [
+        {
+          "tile": 0,
+          "direction": "read",
+          "length_B": 530432,
+          "base_B": 0,
+          "ready_cycle": 0
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "group": "diagnosis_length",
+      "serial": true,
+      "requests": [
+        {
+          "tile": 0,
+          "direction": "read",
+          "length_B": 530944,
+          "base_B": 0,
+          "ready_cycle": 0
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "group": "heldout_length",
+      "serial": true,
+      "requests": [
+        {
+          "tile": 0,
+          "direction": "write",
+          "length_B": 512,
+          "base_B": 0,
+          "ready_cycle": 0
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "group": "diagnosis_length",
+      "serial": true,
+      "requests": [
+        {
+          "tile": 0,
+          "direction": "write",
+          "length_B": 1152,
+          "base_B": 0,
+          "ready_cycle": 0
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "group": "diagnosis_length",
+      "serial": true,
+      "requests": [
+        {
+          "tile": 0,
+          "direction": "write",
+          "length_B": 6144,
+          "base_B": 0,
+          "ready_cycle": 0
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "group": "diagnosis_length",
+      "serial": true,
+      "requests": [
+        {
+          "tile": 0,
+          "direction": "write",
+          "length_B": 12288,
+          "base_B": 0,
+          "ready_cycle": 0
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "group": "heldout_length",
+      "serial": true,
+      "requests": [
+        {
+          "tile": 0,
+          "direction": "write",
+          "length_B": 25856,
+          "base_B": 0,
+          "ready_cycle": 0
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "group": "heldout_length",
+      "serial": true,
+      "requests": [
+        {
+          "tile": 0,
+          "direction": "write",
+          "length_B": 32768,
+          "base_B": 0,
+          "ready_cycle": 0
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "group": "diagnosis_length",
+      "serial": true,
+      "requests": [
+        {
+          "tile": 0,
+          "direction": "write",
+          "length_B": 51712,
+          "base_B": 0,
+          "ready_cycle": 0
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "group": "diagnosis_length",
+      "serial": true,
+      "requests": [
+        {
+          "tile": 0,
+          "direction": "write",
+          "length_B": 65536,
+          "base_B": 0,
+          "ready_cycle": 0
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "group": "diagnosis_length",
+      "serial": true,
+      "requests": [
+        {
+          "tile": 1,
+          "direction": "read",
+          "length_B": 12896,
+          "base_B": 2097152,
+          "ready_cycle": 0
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "group": "heldout_length",
+      "serial": true,
+      "requests": [
+        {
+          "tile": 1,
+          "direction": "read",
+          "length_B": 132608,
+          "base_B": 2097152,
+          "ready_cycle": 0
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "group": "diagnosis_length",
+      "serial": true,
+      "requests": [
+        {
+          "tile": 1,
+          "direction": "read",
+          "length_B": 264704,
+          "base_B": 2097152,
+          "ready_cycle": 0
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "group": "heldout_length",
+      "serial": true,
+      "requests": [
+        {
+          "tile": 1,
+          "direction": "read",
+          "length_B": 267800,
+          "base_B": 2097152,
+          "ready_cycle": 0
+        }
+      ]
+    },
+    {
+      "id": 33,
+      "group": "heldout_length",
+      "serial": true,
+      "requests": [
+        {
+          "tile": 1,
+          "direction": "read",
+          "length_B": 286768,
+          "base_B": 2097152,
+          "ready_cycle": 0
+        }
+      ]
+    },
+    {
+      "id": 34,
+      "group": "heldout_length",
+      "serial": true,
+      "requests": [
+        {
+          "tile": 1,
+          "direction": "read",
+          "length_B": 311808,
+          "base_B": 2097152,
+          "ready_cycle": 0
+        }
+      ]
+    },
+    {
+      "id": 35,
+      "group": "heldout_length",
+      "serial": true,
+      "requests": [
+        {
+          "tile": 1,
+          "direction": "read",
+          "length_B": 315456,
+          "base_B": 2097152,
+          "ready_cycle": 0
+        }
+      ]
+    },
+    {
+      "id": 36,
+      "group": "diagnosis_length",
+      "serial": true,
+      "requests": [
+        {
+          "tile": 1,
+          "direction": "read",
+          "length_B": 337920,
+          "base_B": 2097152,
+          "ready_cycle": 0
+        }
+      ]
+    },
+    {
+      "id": 37,
+      "group": "diagnosis_length",
+      "serial": true,
+      "requests": [
+        {
+          "tile": 1,
+          "direction": "read",
+          "length_B": 338324,
+          "base_B": 2097152,
+          "ready_cycle": 0
+        }
+      ]
+    },
+    {
+      "id": 38,
+      "group": "diagnosis_length",
+      "serial": true,
+      "requests": [
+        {
+          "tile": 1,
+          "direction": "read",
+          "length_B": 393216,
+          "base_B": 2097152,
+          "ready_cycle": 0
+        }
+      ]
+    },
+    {
+      "id": 39,
+      "group": "diagnosis_length",
+      "serial": true,
+      "requests": [
+        {
+          "tile": 1,
+          "direction": "read",
+          "length_B": 393728,
+          "base_B": 2097152,
+          "ready_cycle": 0
+        }
+      ]
+    },
+    {
+      "id": 40,
+      "group": "heldout_length",
+      "serial": true,
+      "requests": [
+        {
+          "tile": 1,
+          "direction": "read",
+          "length_B": 397824,
+          "base_B": 2097152,
+          "ready_cycle": 0
+        }
+      ]
+    },
+    {
+      "id": 41,
+      "group": "diagnosis_length",
+      "serial": true,
+      "requests": [
+        {
+          "tile": 1,
+          "direction": "read",
+          "length_B": 398336,
+          "base_B": 2097152,
+          "ready_cycle": 0
+        }
+      ]
+    },
+    {
+      "id": 42,
+      "group": "diagnosis_length",
+      "serial": true,
+      "requests": [
+        {
+          "tile": 1,
+          "direction": "read",
+          "length_B": 468992,
+          "base_B": 2097152,
+          "ready_cycle": 0
+        }
+      ]
+    },
+    {
+      "id": 43,
+      "group": "heldout_length",
+      "serial": true,
+      "requests": [
+        {
+          "tile": 1,
+          "direction": "read",
+          "length_B": 469396,
+          "base_B": 2097152,
+          "ready_cycle": 0
+        }
+      ]
+    },
+    {
+      "id": 44,
+      "group": "diagnosis_length",
+      "serial": true,
+      "requests": [
+        {
+          "tile": 1,
+          "direction": "read",
+          "length_B": 524288,
+          "base_B": 2097152,
+          "ready_cycle": 0
+        }
+      ]
+    },
+    {
+      "id": 45,
+      "group": "diagnosis_length",
+      "serial": true,
+      "requests": [
+        {
+          "tile": 1,
+          "direction": "read",
+          "length_B": 524800,
+          "base_B": 2097152,
+          "ready_cycle": 0
+        }
+      ]
+    },
+    {
+      "id": 46,
+      "group": "heldout_length",
+      "serial": true,
+      "requests": [
+        {
+          "tile": 1,
+          "direction": "read",
+          "length_B": 530432,
+          "base_B": 2097152,
+          "ready_cycle": 0
+        }
+      ]
+    },
+    {
+      "id": 47,
+      "group": "diagnosis_length",
+      "serial": true,
+      "requests": [
+        {
+          "tile": 1,
+          "direction": "read",
+          "length_B": 530944,
+          "base_B": 2097152,
+          "ready_cycle": 0
+        }
+      ]
+    },
+    {
+      "id": 48,
+      "group": "heldout_length",
+      "serial": true,
+      "requests": [
+        {
+          "tile": 1,
+          "direction": "write",
+          "length_B": 512,
+          "base_B": 2097152,
+          "ready_cycle": 0
+        }
+      ]
+    },
+    {
+      "id": 49,
+      "group": "diagnosis_length",
+      "serial": true,
+      "requests": [
+        {
+          "tile": 1,
+          "direction": "write",
+          "length_B": 6144,
+          "base_B": 2097152,
+          "ready_cycle": 0
+        }
+      ]
+    },
+    {
+      "id": 50,
+      "group": "diagnosis_length",
+      "serial": true,
+      "requests": [
+        {
+          "tile": 1,
+          "direction": "write",
+          "length_B": 12288,
+          "base_B": 2097152,
+          "ready_cycle": 0
+        }
+      ]
+    },
+    {
+      "id": 51,
+      "group": "heldout_length",
+      "serial": true,
+      "requests": [
+        {
+          "tile": 1,
+          "direction": "write",
+          "length_B": 25856,
+          "base_B": 2097152,
+          "ready_cycle": 0
+        }
+      ]
+    },
+    {
+      "id": 52,
+      "group": "heldout_length",
+      "serial": true,
+      "requests": [
+        {
+          "tile": 1,
+          "direction": "write",
+          "length_B": 32768,
+          "base_B": 2097152,
+          "ready_cycle": 0
+        }
+      ]
+    },
+    {
+      "id": 53,
+      "group": "diagnosis_length",
+      "serial": true,
+      "requests": [
+        {
+          "tile": 1,
+          "direction": "write",
+          "length_B": 51712,
+          "base_B": 2097152,
+          "ready_cycle": 0
+        }
+      ]
+    },
+    {
+      "id": 54,
+      "group": "diagnosis_length",
+      "serial": true,
+      "requests": [
+        {
+          "tile": 1,
+          "direction": "write",
+          "length_B": 65536,
+          "base_B": 2097152,
+          "ready_cycle": 0
+        }
+      ]
+    },
+    {
+      "id": 55,
+      "group": "real_dual_tile_read",
+      "serial": true,
+      "requests": [
+        {
+          "tile": 0,
+          "direction": "read",
+          "length_B": 12896,
+          "base_B": 0,
+          "ready_cycle": 0
+        },
+        {
+          "tile": 1,
+          "direction": "read",
+          "length_B": 12896,
+          "base_B": 2097152,
+          "ready_cycle": 0
+        }
+      ],
+      "hardware": "A",
+      "op": 5,
+      "step": 0,
+      "branch": "replan",
+      "recipe": "04a13813b31333c1e76d"
+    },
+    {
+      "id": 56,
+      "group": "real_dual_tile_read",
+      "serial": false,
+      "requests": [
+        {
+          "tile": 0,
+          "direction": "read",
+          "length_B": 12896,
+          "base_B": 0,
+          "ready_cycle": 0
+        },
+        {
+          "tile": 1,
+          "direction": "read",
+          "length_B": 12896,
+          "base_B": 2097152,
+          "ready_cycle": 0
+        }
+      ],
+      "hardware": "A",
+      "op": 5,
+      "step": 0,
+      "branch": "replan",
+      "recipe": "04a13813b31333c1e76d"
+    },
+    {
+      "id": 57,
+      "group": "real_dual_tile_read",
+      "serial": true,
+      "requests": [
+        {
+          "tile": 0,
+          "direction": "read",
+          "length_B": 398336,
+          "base_B": 0,
+          "ready_cycle": 0
+        },
+        {
+          "tile": 1,
+          "direction": "read",
+          "length_B": 398336,
+          "base_B": 2097152,
+          "ready_cycle": 0
+        }
+      ],
+      "hardware": "A",
+      "op": 2071,
+      "step": 1,
+      "branch": "replan",
+      "recipe": "a8736285e22a09bea9cd"
+    },
+    {
+      "id": 58,
+      "group": "real_dual_tile_read",
+      "serial": false,
+      "requests": [
+        {
+          "tile": 0,
+          "direction": "read",
+          "length_B": 398336,
+          "base_B": 0,
+          "ready_cycle": 0
+        },
+        {
+          "tile": 1,
+          "direction": "read",
+          "length_B": 398336,
+          "base_B": 2097152,
+          "ready_cycle": 0
+        }
+      ],
+      "hardware": "A",
+      "op": 2071,
+      "step": 1,
+      "branch": "replan",
+      "recipe": "a8736285e22a09bea9cd"
+    },
+    {
+      "id": 59,
+      "group": "real_dual_tile_read",
+      "serial": true,
+      "requests": [
+        {
+          "tile": 0,
+          "direction": "read",
+          "length_B": 12896,
+          "base_B": 0,
+          "ready_cycle": 0
+        },
+        {
+          "tile": 1,
+          "direction": "read",
+          "length_B": 12896,
+          "base_B": 2097152,
+          "ready_cycle": 0
+        }
+      ],
+      "hardware": "A",
+      "op": 29944,
+      "step": 16,
+      "branch": "reuse",
+      "recipe": "04a13813b31333c1e76d"
+    },
+    {
+      "id": 60,
+      "group": "real_dual_tile_read",
+      "serial": false,
+      "requests": [
+        {
+          "tile": 0,
+          "direction": "read",
+          "length_B": 12896,
+          "base_B": 0,
+          "ready_cycle": 0
+        },
+        {
+          "tile": 1,
+          "direction": "read",
+          "length_B": 12896,
+          "base_B": 2097152,
+          "ready_cycle": 0
+        }
+      ],
+      "hardware": "A",
+      "op": 29944,
+      "step": 16,
+      "branch": "reuse",
+      "recipe": "04a13813b31333c1e76d"
+    },
+    {
+      "id": 61,
+      "group": "real_dual_tile_read",
+      "serial": true,
+      "requests": [
+        {
+          "tile": 0,
+          "direction": "read",
+          "length_B": 12896,
+          "base_B": 0,
+          "ready_cycle": 0
+        },
+        {
+          "tile": 1,
+          "direction": "read",
+          "length_B": 12896,
+          "base_B": 2097152,
+          "ready_cycle": 0
+        }
+      ],
+      "hardware": "B",
+      "op": 5,
+      "step": 0,
+      "branch": "replan",
+      "recipe": "04a13813b31333c1e76d"
+    },
+    {
+      "id": 62,
+      "group": "real_dual_tile_read",
+      "serial": false,
+      "requests": [
+        {
+          "tile": 0,
+          "direction": "read",
+          "length_B": 12896,
+          "base_B": 0,
+          "ready_cycle": 0
+        },
+        {
+          "tile": 1,
+          "direction": "read",
+          "length_B": 12896,
+          "base_B": 2097152,
+          "ready_cycle": 0
+        }
+      ],
+      "hardware": "B",
+      "op": 5,
+      "step": 0,
+      "branch": "replan",
+      "recipe": "04a13813b31333c1e76d"
+    },
+    {
+      "id": 63,
+      "group": "real_dual_tile_read",
+      "serial": true,
+      "requests": [
+        {
+          "tile": 0,
+          "direction": "read",
+          "length_B": 530944,
+          "base_B": 0,
+          "ready_cycle": 0
+        },
+        {
+          "tile": 1,
+          "direction": "read",
+          "length_B": 530944,
+          "base_B": 2097152,
+          "ready_cycle": 0
+        }
+      ],
+      "hardware": "B",
+      "op": 2071,
+      "step": 1,
+      "branch": "replan",
+      "recipe": "c60dbb1844e673f2a251"
+    },
+    {
+      "id": 64,
+      "group": "real_dual_tile_read",
+      "serial": false,
+      "requests": [
+        {
+          "tile": 0,
+          "direction": "read",
+          "length_B": 530944,
+          "base_B": 0,
+          "ready_cycle": 0
+        },
+        {
+          "tile": 1,
+          "direction": "read",
+          "length_B": 530944,
+          "base_B": 2097152,
+          "ready_cycle": 0
+        }
+      ],
+      "hardware": "B",
+      "op": 2071,
+      "step": 1,
+      "branch": "replan",
+      "recipe": "c60dbb1844e673f2a251"
+    },
+    {
+      "id": 65,
+      "group": "real_dual_tile_read",
+      "serial": true,
+      "requests": [
+        {
+          "tile": 0,
+          "direction": "read",
+          "length_B": 12896,
+          "base_B": 0,
+          "ready_cycle": 0
+        },
+        {
+          "tile": 1,
+          "direction": "read",
+          "length_B": 12896,
+          "base_B": 2097152,
+          "ready_cycle": 0
+        }
+      ],
+      "hardware": "B",
+      "op": 29944,
+      "step": 16,
+      "branch": "reuse",
+      "recipe": "04a13813b31333c1e76d"
+    },
+    {
+      "id": 66,
+      "group": "real_dual_tile_read",
+      "serial": false,
+      "requests": [
+        {
+          "tile": 0,
+          "direction": "read",
+          "length_B": 12896,
+          "base_B": 0,
+          "ready_cycle": 0
+        },
+        {
+          "tile": 1,
+          "direction": "read",
+          "length_B": 12896,
+          "base_B": 2097152,
+          "ready_cycle": 0
+        }
+      ],
+      "hardware": "B",
+      "op": 29944,
+      "step": 16,
+      "branch": "reuse",
+      "recipe": "04a13813b31333c1e76d"
+    }
+  ],
+  "diagnostic": [
+    {
+      "hardware": "A",
+      "op": 5,
+      "step": 0,
+      "branch": "replan",
+      "recipe": "04a13813b31333c1e76d"
+    },
+    {
+      "hardware": "A",
+      "op": 2071,
+      "step": 1,
+      "branch": "replan",
+      "recipe": "a8736285e22a09bea9cd"
+    },
+    {
+      "hardware": "A",
+      "op": 29944,
+      "step": 16,
+      "branch": "reuse",
+      "recipe": "04a13813b31333c1e76d"
+    },
+    {
+      "hardware": "B",
+      "op": 5,
+      "step": 0,
+      "branch": "replan",
+      "recipe": "04a13813b31333c1e76d"
+    },
+    {
+      "hardware": "B",
+      "op": 2071,
+      "step": 1,
+      "branch": "replan",
+      "recipe": "c60dbb1844e673f2a251"
+    },
+    {
+      "hardware": "B",
+      "op": 29944,
+      "step": 16,
+      "branch": "reuse",
+      "recipe": "04a13813b31333c1e76d"
+    }
+  ],
+  "direct_ops": {
+    "04a13813b31333c1e76d": 420,
+    "a8736285e22a09bea9cd": 215552,
+    "c60dbb1844e673f2a251": 149120
+  }
+}

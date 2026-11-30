@@ -1,0 +1,15 @@
+{
+  "verified_labels": 220,
+  "verified_raw_input_members": 240,
+  "ordering_recomputed": 440,
+  "fused_pairs_correct": 402,
+  "all_output_hashes": {
+    "4": "f7e3035c47ab896a9acaeb178e2a8feceaf733bf6d5d616a0ce46e4188509d7e",
+    "8": "f7e3035c47ab896a9acaeb178e2a8feceaf733bf6d5d616a0ce46e4188509d7e",
+    "16": "f7e3035c47ab896a9acaeb178e2a8feceaf733bf6d5d616a0ce46e4188509d7e",
+    "32": "f7e3035c47ab896a9acaeb178e2a8feceaf733bf6d5d616a0ce46e4188509d7e",
+    "48": "f7e3035c47ab896a9acaeb178e2a8feceaf733bf6d5d616a0ce46e4188509d7e"
+  },
+  "legacy_training_jobs": 32,
+  "git": "blocked"
+}

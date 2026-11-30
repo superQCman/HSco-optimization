@@ -1,0 +1,57 @@
+{
+  "decision": "development partial: no blind admission, do not close P4 CPU",
+  "source_dev": {
+    "seed": 119,
+    "complete_source_steps": 2,
+    "events": 3730,
+    "routing": {
+      "boundary/control": 28,
+      "CPU": 3362,
+      "NPU": 340
+    },
+    "native_isolated_cpu_calls": {
+      "bitwise": 2434,
+      "within_tolerance": 875,
+      "allocation_only": 6,
+      "value_mismatch": 47
+    }
+  },
+  "native_gem5_prefix": {
+    "source_span_inclusive": [
+      0,
+      34
+    ],
+    "SQ": 32,
+    "cpu_group_cycles": 5731306,
+    "stub_visibility_cycles": 427271,
+    "edge_cycles": 126,
+    "outer_cycles": 6158703,
+    "physical_npu_wait": null,
+    "marker_only_outside_window": 18,
+    "verified_output_bytes": 364752,
+    "verified_npu_requests": 5,
+    "initial_cuda_rng_seed": 119,
+    "first_rng_device_offset_before_after": [
+      0,
+      4
+    ]
+  },
+  "module_dev": {
+    "seed": 149,
+    "case": "s0_e66",
+    "q23_cycles_incomplete_output": 253094,
+    "q23_exit": 1,
+    "q24_q25": "not started; stop rule"
+  },
+  "formal_acceptance": {
+    "full_target_CPU_steps": 0,
+    "blind_reference_runs": 0,
+    "planned_reference_runs": 10,
+    "cold_speed_ratio": null,
+    "window_mape": null,
+    "window_choice_loss": null,
+    "P3_parameter_admission": false,
+    "Concorde_increment": "not tested in new domain"
+  },
+  "old_151": "not resumed by this round"
+}

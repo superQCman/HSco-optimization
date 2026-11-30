@@ -1,0 +1,121 @@
+{
+  "fig1": {
+    "case_statuses": {
+      "matched_release": 16
+    },
+    "paper_metric": {
+      "density_points": 8,
+      "fewer_cycles": {
+        "0.01": [
+          "coordinate_list"
+        ],
+        "0.02": [
+          "coordinate_list"
+        ],
+        "0.04": [
+          "coordinate_list"
+        ],
+        "0.08": [
+          "coordinate_list"
+        ],
+        "0.1": [
+          "coordinate_list"
+        ],
+        "0.2": [
+          "coordinate_list"
+        ],
+        "0.4": [
+          "coordinate_list"
+        ],
+        "0.8": [
+          "bitmask"
+        ]
+      },
+      "less_energy": {
+        "0.01": [
+          "coordinate_list"
+        ],
+        "0.02": [
+          "coordinate_list"
+        ],
+        "0.04": [
+          "coordinate_list"
+        ],
+        "0.08": [
+          "bitmask"
+        ],
+        "0.1": [
+          "bitmask"
+        ],
+        "0.2": [
+          "bitmask"
+        ],
+        "0.4": [
+          "bitmask"
+        ],
+        "0.8": [
+          "bitmask"
+        ]
+      }
+    }
+  },
+  "fig12": {
+    "case_statuses": {
+      "matched_release": 13,
+      "failed_execution": 1
+    },
+    "paper_metric": {
+      "uniform_reference_layers": 8,
+      "uniform_mape_pct": 3.458471308552959,
+      "actual_mask_layers": 2,
+      "actual_mask_mape_pct": 9.429282413543223e-05
+    }
+  },
+  "table7": {
+    "case_statuses": {
+      "matched_release": 5
+    },
+    "paper_metric": {
+      "ratios_rounded": [
+        1.2,
+        1.4,
+        1.7,
+        1.9,
+        1.9
+      ],
+      "match_published": true,
+      "mape_vs_published_hardware_pct": 1.1111111111111116
+    }
+  },
+  "fig13": {
+    "case_statuses": {
+      "computed": 10
+    },
+    "paper_metric": {
+      "paper_plot_points": 8,
+      "paper_script_mape_pct": 7.548824917898194,
+      "unrounded_ape_all_nondense_pct": 7.364012476249734
+    }
+  },
+  "fig15": {
+    "case_statuses": {
+      "matched_release": 96
+    },
+    "paper_metric": {
+      "configurations": 24,
+      "scope": "Selected authors' ResNet50 layers at weight density 0.5",
+      "STC_2_to_4_speedup_vs_dense": 2.0,
+      "energy_scope": "supplied 45-nm ERT; text summaries are rounded"
+    }
+  },
+  "scope": "Public MICRO22 artifact points, released fixed mappings (except Fig.1 mapper), externally reported baselines where provided. SCNN Fig.11 simulator/reference not released here. No generalization to chiplet FP32 timing.",
+  "successful_cases": {
+    "fig12": 13,
+    "table7": 5,
+    "fig13": 10,
+    "fig15": 96,
+    "fig1": 16
+  },
+  "executions_with_status_records": 141,
+  "fig12_remaining_release_points": 1
+}

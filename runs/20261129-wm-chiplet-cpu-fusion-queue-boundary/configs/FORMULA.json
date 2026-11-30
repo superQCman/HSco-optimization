@@ -1,0 +1,12 @@
+{
+  "name": "CAPACITY_TRANSFER",
+  "frozen_before": "New seed139 direct references. Declared during preparation; no new development cycles or target timing read by model author before formula lock.",
+  "anchors": "Only seed106. LN classes: 4,12,15,17,32,47,49. Multiply classes: 4,32.",
+  "equations": [
+    "A(r,q): unchanged Concorde structural trace solver with matched target ELF layout and cache/queue state; E(r,q) one entry-line service term.",
+    "For LN, estimate representative steady Gd(q) from inverse-capacity interpolation of measured development cycles with the entry term removed, using the adjacent anchors. Residual at the candidate is Gd(q) minus A(d,q). Target cycles = A(t,q) + row_ratio * [Gd(q)-A(d,q)] + E(t,q). This matched difference removes the nonlinear tiny-template shape shared by target and representative from the measured boundary transfer.",
+    "For multiply and legacy comparisons retain prior two-anchor residual weighting by analytical finite-queue capacity shape. For same-label alternatives register row scaling times nearest, piecewise inverse-capacity, piecewise linear or next higher (saturated) measured representative. Hold outside span constant in simulation-only methods. Coincident anchors exact. Equal-distance nearest selects higher.",
+    "Diagnostic forecasts: separate store hit/miss once at target entry and compare to switching off just that term. Primary forecast and implementation sealed before target gem5."
+  ],
+  "condition": "Only reuse same canonical bound CPU code/shape family/dtype/one core/warm protocol. Target layout/row count recomputed. No near-boundary tolerance changes."
+}

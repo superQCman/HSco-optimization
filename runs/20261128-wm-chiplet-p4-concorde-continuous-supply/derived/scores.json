@@ -1,0 +1,331 @@
+{
+  "summary": {
+    "all_new": {
+      "points": 16,
+      "MAPE_pct": {
+        "primary": 3.6170042938773594,
+        "previous": 16.777489309612157,
+        "standalone": 3.34687354514682,
+        "backend": 30.233193859780346
+      },
+      "mean_signed_primary_pct": -2.1983966988033226,
+      "worst_primary_pct": 11.480057408465127,
+      "under_5_individually": 14
+    },
+    "historical_development": {
+      "points": 51,
+      "MAPE_pct": {
+        "primary": 5.562479672702974,
+        "previous": 6.806040440172002,
+        "standalone": 3.2293252081359656,
+        "backend": 19.266541803327662
+      },
+      "mean_signed_primary_pct": -2.6405735690449674,
+      "worst_primary_pct": 16.978513181906617,
+      "under_5_individually": 32
+    },
+    "natural_development": {
+      "points": 40,
+      "MAPE_pct": {
+        "primary": 5.440615820716916,
+        "previous": 6.5031257753831255,
+        "standalone": 2.9327097224524965,
+        "backend": 18.541271544539498
+      },
+      "mean_signed_primary_pct": -2.265176653054728,
+      "worst_primary_pct": 16.978513181906617,
+      "under_5_individually": 26
+    },
+    "unseen_program": {
+      "points": 8,
+      "MAPE_pct": {
+        "primary": 2.8479696196305913,
+        "previous": 29.31515296551769,
+        "standalone": 3.3185767696887467,
+        "backend": 56.22656206585407
+      },
+      "mean_signed_primary_pct": -2.8479696196305913,
+      "worst_primary_pct": 3.934528502614132,
+      "under_5_individually": 8
+    },
+    "unseen_HPCG_input": {
+      "points": 8,
+      "MAPE_pct": {
+        "primary": 4.386038968124127,
+        "previous": 4.239825653706629,
+        "standalone": 3.3751703206048935,
+        "backend": 4.239825653706629
+      },
+      "mean_signed_primary_pct": -1.5488237779760534,
+      "worst_primary_pct": 11.480057408465127,
+      "under_5_individually": 6
+    },
+    "embench_ud_lu": {
+      "points": 4,
+      "MAPE_pct": {
+        "primary": 4.976460701911073,
+        "previous": 22.91023620735927,
+        "standalone": 5.856626286311095,
+        "backend": 28.81911345812619
+      },
+      "mean_signed_primary_pct": -4.976460701911073,
+      "worst_primary_pct": 5.059476899618431,
+      "under_5_individually": 2
+    },
+    "embench_aes128": {
+      "points": 4,
+      "MAPE_pct": {
+        "primary": 5.911006672866559,
+        "previous": 9.753383127296589,
+        "standalone": 0.9408870169159811,
+        "backend": 11.726389857783387
+      },
+      "mean_signed_primary_pct": 5.911006672866559,
+      "worst_primary_pct": 7.832941460174547,
+      "under_5_individually": 2
+    },
+    "wiki_insertion": {
+      "points": 4,
+      "MAPE_pct": {
+        "primary": 16.317081005273575,
+        "previous": 3.62137669568221,
+        "standalone": 1.223388827846622,
+        "backend": 33.03235449538685
+      },
+      "mean_signed_primary_pct": -16.317081005273575,
+      "worst_primary_pct": 16.583459865673788,
+      "under_5_individually": 0
+    },
+    "nettle_sha256_compress": {
+      "points": 4,
+      "MAPE_pct": {
+        "primary": 0.28346034987433155,
+        "previous": 1.252130052024214,
+        "standalone": 0.045881033694616935,
+        "backend": 80.44550630840038
+      },
+      "mean_signed_primary_pct": 0.28346034987433155,
+      "worst_primary_pct": 0.294998298385285,
+      "under_5_individually": 4
+    },
+    "embench_matmult_int": {
+      "points": 4,
+      "MAPE_pct": {
+        "primary": 12.09694141536107,
+        "previous": 12.88606408229609,
+        "standalone": 7.770348870223281,
+        "backend": 12.88606408229609
+      },
+      "mean_signed_primary_pct": -12.09694141536107,
+      "worst_primary_pct": 16.978513181906617,
+      "under_5_individually": 0
+    },
+    "embench_aha_mont64": {
+      "points": 4,
+      "MAPE_pct": {
+        "primary": 1.6559134335666803,
+        "previous": 2.3609505932651764,
+        "standalone": 0.689751399905747,
+        "backend": 6.256170247494386
+      },
+      "mean_signed_primary_pct": 1.6559134335666803,
+      "worst_primary_pct": 1.6559134335666803,
+      "under_5_individually": 4
+    },
+    "hpcg_v4_local": {
+      "points": 4,
+      "MAPE_pct": {
+        "primary": 4.074977247837571,
+        "previous": 3.9272682370585397,
+        "standalone": 3.498051902280938,
+        "backend": 3.9272682370585397
+      },
+      "mean_signed_primary_pct": -0.4319216420287293,
+      "worst_primary_pct": 4.513755879408832,
+      "under_5_individually": 4
+    },
+    "hpcg_v4_permuted": {
+      "points": 4,
+      "MAPE_pct": {
+        "primary": 1.529353800389441,
+        "previous": 1.2506821775811612,
+        "standalone": 3.62916963554743,
+        "backend": 1.2506821775811612
+      },
+      "mean_signed_primary_pct": 0.7743782007193639,
+      "worst_primary_pct": 3.1073633008967816,
+      "under_5_individually": 4
+    },
+    "hpcg_v5_local": {
+      "points": 4,
+      "MAPE_pct": {
+        "primary": 4.408000111660684,
+        "previous": 4.339499376805617,
+        "standalone": 3.3242992989467313,
+        "backend": 4.339499376805617
+      },
+      "mean_signed_primary_pct": -0.6070838914279424,
+      "worst_primary_pct": 5.021037215235912,
+      "under_5_individually": 2
+    },
+    "hpcg_v5_permuted": {
+      "points": 4,
+      "MAPE_pct": {
+        "primary": 3.152963468428177,
+        "previous": 2.7296672044623884,
+        "standalone": 2.348692952852524,
+        "backend": 2.7296672044623884
+      },
+      "mean_signed_primary_pct": 3.152963468428177,
+      "worst_primary_pct": 3.510216608344918,
+      "under_5_individually": 4
+    },
+    "embench_nsichneu": {
+      "points": 4,
+      "MAPE_pct": {
+        "primary": 3.9062145166496753,
+        "previous": 43.90987851946247,
+        "standalone": 1.1518301429620847,
+        "backend": 97.73269672013522
+      },
+      "mean_signed_primary_pct": -3.9062145166496753,
+      "worst_primary_pct": 3.934528502614132,
+      "under_5_individually": 4
+    },
+    "embench_st": {
+      "points": 4,
+      "MAPE_pct": {
+        "primary": 1.7897247226115076,
+        "previous": 14.720427411572912,
+        "standalone": 5.485323396415409,
+        "backend": 14.720427411572912
+      },
+      "mean_signed_primary_pct": -1.7897247226115076,
+      "worst_primary_pct": 1.7897247226115076,
+      "under_5_individually": 4
+    },
+    "hpcg_v6_local": {
+      "points": 4,
+      "MAPE_pct": {
+        "primary": 7.451956725914813,
+        "previous": 7.379208250492425,
+        "standalone": 3.8917997507196347,
+        "backend": 7.379208250492425
+      },
+      "mean_signed_primary_pct": -4.02308994287173,
+      "worst_primary_pct": 11.480057408465127,
+      "under_5_individually": 2
+    },
+    "hpcg_v6_permuted": {
+      "points": 4,
+      "MAPE_pct": {
+        "primary": 1.3201212103334414,
+        "previous": 1.1004430569208328,
+        "standalone": 2.8585408904901524,
+        "backend": 1.1004430569208328
+      },
+      "mean_signed_primary_pct": 0.9254423869196227,
+      "worst_primary_pct": 3.0530635431315067,
+      "under_5_individually": 4
+    }
+  },
+  "separate_5pct_gates": {
+    "unseen_program": true,
+    "unseen_HPCG_input": true
+  },
+  "joint_pass": true,
+  "reference_clocks_recomputed": 16,
+  "holdout_seal_finish_then_first_O3_indices": [
+    75,
+    77
+  ],
+  "body_pc_store_matches": 130224,
+  "eligible_hardware_pairs": 5,
+  "direction_correct_eligible": 5,
+  "local_hpcg_queue_decomposition": {
+    "gem5_cycles_saved": 15090,
+    "B_cycles_saved": 5941.479217084903,
+    "exposed_cycles_saved": -18,
+    "whole_R_cycles_saved": 17152,
+    "primary_cycles_saved": 5923.479217084896,
+    "O3_Q15_rename_LQ_full_events": "57633"
+  },
+  "same_denominator_MAPE_pct": {
+    "all_new": 3.657109466613093,
+    "unseen_program": 2.9292948707879156,
+    "unseen_HPCG_input": 4.384924062438271
+  },
+  "development_entry_line_identity": {
+    "embench_ud_lu": {
+      "same_addresses_as_gem5": true,
+      "truth": [
+        "0x401000",
+        "0x401040",
+        "0x401080",
+        "0x4010c0",
+        "0x401100",
+        "0x4012c0",
+        "0x401300",
+        "0x401340",
+        "0x401380",
+        "0x4013c0"
+      ],
+      "continuous": [
+        "0x401000",
+        "0x401040",
+        "0x401080",
+        "0x4010c0",
+        "0x401100",
+        "0x4012c0",
+        "0x401300",
+        "0x401340",
+        "0x401380",
+        "0x4013c0"
+      ],
+      "reset": [
+        "0x4012c0",
+        "0x401300",
+        "0x401340",
+        "0x401380",
+        "0x4013c0"
+      ]
+    },
+    "embench_aes128": {
+      "same_addresses_as_gem5": true,
+      "truth": [
+        "0x4013c0",
+        "0x401400",
+        "0x401440",
+        "0x401480",
+        "0x4014c0",
+        "0x401500",
+        "0x401540",
+        "0x401580",
+        "0x4015c0"
+      ],
+      "continuous": [
+        "0x4013c0",
+        "0x401400",
+        "0x401440",
+        "0x401480",
+        "0x4014c0",
+        "0x401500",
+        "0x401540",
+        "0x401580",
+        "0x4015c0"
+      ],
+      "reset": [
+        "0x4013c0",
+        "0x401400",
+        "0x401440",
+        "0x401480",
+        "0x401500",
+        "0x401540",
+        "0x401580",
+        "0x4015c0"
+      ]
+    }
+  },
+  "formula": "Mean per-point absolute [(B+R-H)/body_macros / (gem5_cycles/gem5_retired) - 1] * 100. Finite signed numerator, no clipping. Countercheck separately compares target cycles with identical denominator.",
+  "scope": "One pinned host, public x86 gem5 O3 only; two new distinct programs and two inputs of one sparse kernel with four hardware settings each; prior 51 controls/development are descriptive."
+}

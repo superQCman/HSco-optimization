@@ -1,0 +1,115 @@
+{
+  "schema_version": "1.0",
+  "phase": "P4",
+  "run_id": "20261129-wm-chiplet-shared-path-validation",
+  "status": "partial",
+  "scope": "2026-11-29 TD-MPC2+AdaReP CPU/sharing and independent Walker-119 validation round.",
+  "gates": [
+    {
+      "id": "CPU_MATCHED_UNSEEN_OPERATOR",
+      "result": "pass",
+      "limitation": "Real broadcast multiply slice and four identical retired traces/outputs.",
+      "evidence": [
+        {
+          "path": "raw/P4/real_roi_provenance.json",
+          "sha256": "3ba0750c2fb52b683f42ec49a420f5362e5faf17f3dc8061cdf9905ee484960d",
+          "description": "Real broadcast multiply slice and four identical retired traces/outputs."
+        },
+        {
+          "path": "derived/CPU_FORECAST_SEAL.json",
+          "sha256": "890fbdde84be2dcfddea838c4281718d0f8172f7b7c3bdd0dcd11ecf45cdf4ac",
+          "description": "Real broadcast multiply slice and four identical retired traces/outputs."
+        },
+        {
+          "path": "derived/CPU_REAL_HOLDOUT.csv",
+          "sha256": "1ff5e6ede4845c436ea97d527c436c81c61898db8e581762802681cf151848f0",
+          "description": "Real broadcast multiply slice and four identical retired traces/outputs."
+        }
+      ]
+    },
+    {
+      "id": "CPU_5_PERCENT",
+      "result": "fail",
+      "limitation": "46.48% holdout error, outside the 5% limit.",
+      "evidence": [
+        {
+          "path": "derived/CPU_HOLDOUT_ADMISSION.json",
+          "sha256": "cd4ab856c994a8f691a85944dfe04c831973c26a1fcbf351a5d6c34da6645fdf",
+          "description": "46.48% holdout error, outside the 5% limit."
+        },
+        {
+          "path": "derived/CPU_RESIDUAL_DIAGNOSIS.json",
+          "sha256": "b6c51687ab2bbe29f5aa5224af39b4f8f4bfda124605a67d01659c1d3d116aae",
+          "description": "46.48% holdout error, outside the 5% limit."
+        }
+      ]
+    },
+    {
+      "id": "CPU_CAPACITY_DIRECTION_EVIDENCE",
+      "result": "fail",
+      "limitation": "Actual ties and no SQ saturation in this slice, so the non-tie effect gate has no evidence.",
+      "evidence": [
+        {
+          "path": "derived/CPU_HOLDOUT_ADMISSION.json",
+          "sha256": "cd4ab856c994a8f691a85944dfe04c831973c26a1fcbf351a5d6c34da6645fdf",
+          "description": "Actual ties and no SQ saturation in this slice, so the non-tie effect gate has no evidence."
+        },
+        {
+          "path": "derived/CPU_RESIDUAL_DIAGNOSIS.json",
+          "sha256": "b6c51687ab2bbe29f5aa5224af39b4f8f4bfda124605a67d01659c1d3d116aae",
+          "description": "Actual ties and no SQ saturation in this slice, so the non-tie effect gate has no evidence."
+        }
+      ]
+    },
+    {
+      "id": "COST_LIMITS",
+      "result": "pass",
+      "limitation": "Preregistered queues, storage and true completed transactions accounted.",
+      "evidence": [
+        {
+          "path": "configs/ROUND_LOCK.json",
+          "sha256": "ddba686ed4b3589e0f6961fb8731e0f3fbb63814cced09c3be406ea9db369a20",
+          "description": "Preregistered queues, storage and true completed transactions accounted."
+        },
+        {
+          "path": "derived/BUDGET_USED.json",
+          "sha256": "58bae4462ffcbdc5e1b679a3897b34ec16eb0e3fba3880a4400089aeda3c572e",
+          "description": "Preregistered queues, storage and true completed transactions accounted."
+        },
+        {
+          "path": "derived/EVIDENCE_AUDIT.json",
+          "sha256": "cb54db6d517c6225302e4505856daba2868eaa5cc5161291dff298bf3cee9baf",
+          "description": "Preregistered queues, storage and true completed transactions accounted."
+        }
+      ]
+    }
+  ],
+  "science_claims": [
+    {
+      "claim": "The carried CPU update reaches 5% on the observed new TD segment.",
+      "status": "contradicted",
+      "evidence_ids": [
+        "CPU_5_PERCENT"
+      ]
+    },
+    {
+      "claim": "This CPU segment exhibits an ordering difference due to SQ capacity.",
+      "status": "not_observed",
+      "evidence_ids": [
+        "CPU_CAPACITY_DIRECTION_EVIDENCE"
+      ]
+    }
+  ],
+  "blockers": [
+    "Observed CPU slice had no SQ capacity effect; the combined Concorde model fails the independent 5% gate."
+  ],
+  "costs": {
+    "wall_time_s": 67.83357000000001,
+    "architectural_runs": 4,
+    "rtl_runs": 0,
+    "synthesis_runs": 0
+  },
+  "next_steps": [
+    "Pair another real write-dense region that exhibits capacity sensitivity, locate the backend scheduling residual and test separate holdout."
+  ]
+}

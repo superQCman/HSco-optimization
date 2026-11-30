@@ -1,0 +1,13 @@
+{
+  "scope": "Additional diagnostic contrasts using existing development observations. Retain all original acceptance thresholds, simulations and counts.",
+  "frozen_before_target_reference": true,
+  "methods": {
+    "two_anchor_fused": "Same-row dev q4/32 only, frozen structural capacity transfer, layout service and once-at-entry term.",
+    "two_point_inverse": "Same matched geometry and same q4/32 only; interpolate latency against inverse queue capacity, clamp outside sampled interval.",
+    "two_point_family": "Same matched geometry and same q4/32 only; LN inverse-capacity, broadcast upper bracket.",
+    "row_scaled": "Scale two-row LN over the two to 24 rows and omit q16 at its development grid. Isolates old conjunction of scaling and sparse interpolation; factorial separates its two effects.",
+    "without_exact16": "On every LN remove exact SQ16 development timing, interpolate from available nearest neighbors; retain same target observations and do not re-fit."
+  },
+  "cost_rule": "All equal-budget full and sparse comparisons report their admitted development labels as well as the complete measured campaign. Sparse two-point paths are diagnostic accuracy comparisons; no end-to-end time claim for an unexecuted sparse route.",
+  "challenge": "At matched full development budget test the strongest registered simulation-only rule by blind MAPE with entry and ranking tracked separately. Publish ties, number of independently rescued/spoiled decisions, and cost. A positive contribution requires a lower blind MAPE by at least 0.5 percentage points or correction of one or more blind capacity pairs with no new mistakes; the benchmark may be inconclusive or negative."
+}

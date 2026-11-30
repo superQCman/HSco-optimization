@@ -1,0 +1,304 @@
+{
+  "schema_version": "1.0",
+  "phase": "P4",
+  "run_id": "20261129-wm-chiplet-joint-calibration",
+  "status": "partial",
+  "scope": "Walker-walk seed 106, two legal SRAM maps at shared serial ATen admission. Public analytical method, matching independent device-level checks and nominal conditional full-window order.",
+  "gates": [
+    {
+      "id": "TRACE_IDENTITY_A19",
+      "result": "pass",
+      "limitation": "Frozen functional identity and serialized legal mappings. No target timing counters used as predictor inputs.",
+      "evidence": [
+        {
+          "path": "configs/ROUND_GATE.json",
+          "sha256": "d9ab13f92562bce9ef755ab9b586fa2cbb9f2dbc62ecfeb6b53173c0bcda0455",
+          "description": "Matched local evidence in the joint round."
+        },
+        {
+          "path": "manifest.start.json",
+          "sha256": "77a24123f14101b0c002fdf8d3a196c55673067e14d885e94b4e54bdf32f8a19",
+          "description": "Matched local evidence in the joint round."
+        },
+        {
+          "path": "derived/WINDOW_NEUTRAL_WORK.json",
+          "sha256": "ce88dbaa9719d05dba082b86d26a38f1ce7291d1e225c70764bdb116329b59df",
+          "description": "Matched local evidence in the joint round."
+        }
+      ]
+    },
+    {
+      "id": "CPU_WRITE_QUEUE_DIAGNOSIS_A21",
+      "result": "pass",
+      "limitation": "Same actual eight-call LayerNorm, five paired gem5 interventions; localize credit and service boundaries.",
+      "evidence": [
+        {
+          "path": "derived/CPU_SQ_COMPARISON.csv",
+          "sha256": "c9bbce18dc96d3bcb91072434ab5521d90a3d9e2622147b2f1a9cdc906412fe3",
+          "description": "Matched local evidence in the joint round."
+        },
+        {
+          "path": "derived/CPU_SQ_FORENSICS.json",
+          "sha256": "3f443a67b6418c800e3ac12453b5f976c0f475e00345447ed230bfe2855423cd",
+          "description": "Matched local evidence in the joint round."
+        },
+        {
+          "path": "derived/JOINT_EVIDENCE_AUDIT.json",
+          "sha256": "aec0bd39bf307d3639a0bee4149bdfe6e127732a23d177e72b6bf6c84b237e1e",
+          "description": "Matched local evidence in the joint round."
+        }
+      ]
+    },
+    {
+      "id": "CPU_TIMING_ADMISSION_5PCT_A20",
+      "result": "fail",
+      "limitation": "Preserved predictor with heldout errors of 7.16% and 7.63%; no timing replacement.",
+      "evidence": [
+        {
+          "path": "derived/CPU_CORRECTED_SEAL.json",
+          "sha256": "f8373a8a38490684d9bd3e1d878b63b12501f53bd12d7974a91cfadc163c7ec0",
+          "description": "Matched local evidence in the joint round."
+        },
+        {
+          "path": "derived/CPU_SQ_FINAL.json",
+          "sha256": "314cb1ad48d47f0dd3360e2ed082b8acee031a5a9e89e2af256b8e6391d28db6",
+          "description": "Matched local evidence in the joint round."
+        }
+      ]
+    },
+    {
+      "id": "DUAL_TILE_STORAGE_DIAGNOSIS_A21",
+      "result": "pass",
+      "limitation": "Actual trajectory request shapes with two independent address layouts and selected continuous operator checks.",
+      "evidence": [
+        {
+          "path": "derived/DDR_REAL_DUAL_TILE.csv",
+          "sha256": "3fc38cea778c00047148a861048e89884aee6dcdebba7af26043613e19d5d7d4",
+          "description": "Matched local evidence in the joint round."
+        },
+        {
+          "path": "derived/STORAGE_SELECTED_EVENTS.csv",
+          "sha256": "55933000ef5c5a32a31f1e4f20d1fa9546f843a23c22e25d8cfd5b4b4dee50df",
+          "description": "Matched local evidence in the joint round."
+        },
+        {
+          "path": "derived/STORAGE_SELECTED_OPS.csv",
+          "sha256": "a4caa136d01661813be60bfba2624e4687397e7492f932465d1e18b282ab7e26",
+          "description": "Matched local evidence in the joint round."
+        }
+      ]
+    },
+    {
+      "id": "PACKED_XOR_DRAM_SERVICE_A20",
+      "result": "pass",
+      "limitation": "Declared MOP4CLXOR staging only. A different address map is a different support domain.",
+      "evidence": [
+        {
+          "path": "derived/DDR_SERVICE_ADMISSION.json",
+          "sha256": "e3bcab9d0a44f9694016648eef3555c37b9502cdb458d3a79d6826c46d3f6869",
+          "description": "Matched local evidence in the joint round."
+        },
+        {
+          "path": "derived/DDR_SERVICE_ERRORS.csv",
+          "sha256": "c8045ed48b6af7e6f96959e81bcb01c543b796bafdc7786e2c12bb0afc1dddd1",
+          "description": "Matched local evidence in the joint round."
+        }
+      ]
+    },
+    {
+      "id": "LINEAR_MAP_DRAM_SERVICE_A20",
+      "result": "fail",
+      "limitation": "Frozen single-cadence analytical service misses 5% maximum in both directions under RoBaRaCoCh.",
+      "evidence": [
+        {
+          "path": "derived/DDR_SERVICE_ADMISSION.json",
+          "sha256": "e3bcab9d0a44f9694016648eef3555c37b9502cdb458d3a79d6826c46d3f6869",
+          "description": "Matched local evidence in the joint round."
+        },
+        {
+          "path": "derived/DDR_SERVICE_ERRORS.csv",
+          "sha256": "c8045ed48b6af7e6f96959e81bcb01c543b796bafdc7786e2c12bb0afc1dddd1",
+          "description": "Matched local evidence in the joint round."
+        }
+      ]
+    },
+    {
+      "id": "SCOPED_FULL_WINDOW_ORDER_A21",
+      "result": "pass",
+      "limitation": "Independent component composition over all 32 steps. Common CPU cancels under fixed admission; staged addresses and modeled D2D shared.",
+      "evidence": [
+        {
+          "path": "derived/JOINT_WINDOW_COMPARISON.json",
+          "sha256": "c36aa707e38bacfa309f67d08d3e044ccb5ebe1b6e56f0cdaa1255492ec9d973",
+          "description": "Matched local evidence in the joint round."
+        },
+        {
+          "path": "derived/WINDOW_LATENCY_BY_ACTION.csv",
+          "sha256": "2444a5068939398654f5f52ceb54a7d4049b34034d5705938ddfff0403f8da99",
+          "description": "Matched local evidence in the joint round."
+        },
+        {
+          "path": "derived/JOINT_EVIDENCE_AUDIT.json",
+          "sha256": "aec0bd39bf307d3639a0bee4149bdfe6e127732a23d177e72b6bf6c84b237e1e",
+          "description": "Matched local evidence in the joint round."
+        }
+      ]
+    },
+    {
+      "id": "TARGET_ABSOLUTE_TIMING",
+      "result": "blocked",
+      "limitation": "Independent complete CPU and target bank/port/clock/D2D evidence needed.",
+      "evidence": [
+        {
+          "path": "derived/CPU_COMMON_PROXY.json",
+          "sha256": "4a996268221e17b724ae53e53e8ba44eb59a2b84e8042be2df2744fb33ec2122",
+          "description": "Matched local evidence in the joint round."
+        },
+        {
+          "path": "configs/WINDOW_REFERENCE_SEAL.json",
+          "sha256": "4a6be7f28f132e80ad42297019bff0160ff34eb20dd91741bf727c8ef7793caf",
+          "description": "Matched local evidence in the joint round."
+        }
+      ]
+    },
+    {
+      "id": "P5_TIMING_AND_PPA",
+      "result": "not_run",
+      "limitation": "No new RTL or synthesis in scope.",
+      "evidence": []
+    },
+    {
+      "id": "AUTHOR_FULL_ARTIFACTS",
+      "result": "blocked",
+      "limitation": "Exact original artifacts remain incomplete; public and local qualified inputs allow other gates.",
+      "evidence": [
+        {
+          "path": "derived/AUTHOR_ARTIFACT_GAPS.json",
+          "sha256": "396fb39430392f6211ca7d6e94a23ea8a5899880ebdc4cf2b1c95ee6d5a98813",
+          "description": "Matched local evidence in the joint round."
+        }
+      ]
+    },
+    {
+      "id": "ENVIRONMENT_GIT_A01",
+      "result": "blocked",
+      "limitation": "This workspace exposes no readable Git HEAD or tracked worktree metadata; pinned inputs and reproducible logs available.",
+      "evidence": [
+        {
+          "path": "environment/host.json",
+          "sha256": "d9b15d3fbc8c9e22ef15e621ab73e11ab6c01a90ce5b7463d1794de681721b39",
+          "description": "Matched local evidence in the joint round."
+        },
+        {
+          "path": "manifest.start.json",
+          "sha256": "77a24123f14101b0c002fdf8d3a196c55673067e14d885e94b4e54bdf32f8a19",
+          "description": "Matched local evidence in the joint round."
+        }
+      ]
+    },
+    {
+      "id": "FROZEN_BUDGET_A32",
+      "result": "pass",
+      "limitation": "All logged simulation/build queues and counts at or below their frozen limits.",
+      "evidence": [
+        {
+          "path": "derived/BUDGET_USED.json",
+          "sha256": "a822b973aa44370341e47ed99ac18368718821f41eea6d9f14a03e2c0caf2550",
+          "description": "Matched local evidence in the joint round."
+        },
+        {
+          "path": "cost_ledger.csv",
+          "sha256": "542f55f8fb11293ef9c6ec3b21908edddc93cf803efc62b401d37f5bf5b3f160",
+          "description": "Matched local evidence in the joint round."
+        }
+      ]
+    }
+  ],
+  "science_claims": [
+    {
+      "claim": "Warm cache service medians agree, but CPU rename credit starvation and physical occupancy are distinct.",
+      "status": "supported",
+      "evidence_ids": [
+        "CPU_WRITE_QUEUE_DIAGNOSIS_A21"
+      ]
+    },
+    {
+      "claim": "The carried CPU predictor meets 5% error on the two new real LayerNorm queue capacities.",
+      "status": "contradicted",
+      "evidence_ids": [
+        "CPU_TIMING_ADMISSION_5PCT_A20"
+      ]
+    },
+    {
+      "claim": "The same storage bytes and dependencies can experience different DDR and following DMA waits under address mapping changes.",
+      "status": "supported",
+      "evidence_ids": [
+        "DUAL_TILE_STORAGE_DIAGNOSIS_A21"
+      ]
+    },
+    {
+      "claim": "640 KiB precedes 480 KiB for each tested address mapping under this admitted schedule.",
+      "status": "supported",
+      "evidence_ids": [
+        "SCOPED_FULL_WINDOW_ORDER_A21"
+      ]
+    },
+    {
+      "claim": "Absolute target timing, validated end-to-end DSE speed/accuracy, or PPA across three WMs.",
+      "status": "inconclusive",
+      "evidence_ids": [
+        "TARGET_ABSOLUTE_TIMING",
+        "P5_TIMING_AND_PPA"
+      ]
+    }
+  ],
+  "blockers": [
+    "Concorde author and original platform artifacts; L07 true mask and author SCNN reference absent.",
+    "CPU reference scope limited to one actual kernel; queue capacity heldout gate failed.",
+    "Real SRAM bank/ports, D2D handshake and frequencies, absolute full-target timing and PPA unavailable in this round.",
+    "Git HEAD and dirty-patch source unavailable in the current mounted project."
+  ],
+  "costs": {
+    "wall_time_s": 1734.0,
+    "sum_command_wall_time_s": 677.2421899999999,
+    "host_CPU_time_s": 835.6900000000002,
+    "delegate_wall_time_s": 182.732468,
+    "delegate_billed_cost": null,
+    "peak_command_RSS_KiB": 714328,
+    "architectural_runs": 143,
+    "new_O3": 5,
+    "new_O3_cap": 6,
+    "new_SQ_observer_builds": 1,
+    "new_SQ_observer_build_cap": 3,
+    "DDR_builds": 3,
+    "DDR_builds_cap": 3,
+    "DDR_contexts_table_pairs": 132,
+    "DDR_contexts_live_recipe": 6,
+    "DDR_64B_requests": 1298602,
+    "DDR_64B_request_cap": 2500000,
+    "unique_length_directions": 28,
+    "unique_length_direction_cap": 180,
+    "full_window_evaluations": 8,
+    "full_window_evaluation_cap": 8,
+    "public_archives": 4,
+    "public_archives_cap": 8,
+    "public_archive_bytes": 1759098,
+    "public_archive_cap_bytes": 16777216,
+    "retained_bytes_at_preseal": 12516425,
+    "retained_bytes_cap": 268435456,
+    "scratch_bytes_at_preseal": 73393983,
+    "scratch_bytes_cap": 1073741824,
+    "partitions_logged": 30,
+    "synthesis_runs": 0,
+    "rtl_runs": 0,
+    "GPU_jobs": 0,
+    "GPU_hours": 0,
+    "physics_wall_limit_s": null,
+    "scope": "Distinct gem5 and DDR-controller contexts counted as architectural runs, independent recipe evaluations listed separately. End-of-run file sizes, per-command RSS and host process time. Wall span includes concurrent work; later archive-only verification is not part of measured experiments."
+  },
+  "next_steps": [
+    "Pair one more distinct real CPU section, represent delayed IEW-to-rename credits and port readiness explicitly, test an independent real WM holdout.",
+    "Freeze SRAM bank and shared DMA service arbitration and DDR address mapping; test the same two-Tile tail and natural replan requests on RTL.",
+    "Run separate Walker scenarios for a matched whole-window result and then finite P6 DSE. Preserve P7/P8 gates for all three WMs."
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "schema_version": "1.0",
+  "phase": "P4",
+  "run_id": "20261128-wm-chiplet-p4-concorde-ipc-audit",
+  "status": "partial",
+  "scope": "Isolated ALU encoding audit with frozen heads and independently replayed 192-byte Huffman input.",
+  "gates": [
+    {
+      "id": "P4_EQ6_AND_CDF_REFERENCE",
+      "result": "pass",
+      "evidence": [
+        {
+          "path": "derived/eq6_audit.json",
+          "sha256": "22645508efd9e0f3fd6b79723de76348e1da0ed4c352dcb0832790e1b9c5eddd",
+          "description": "Raw equation check and byte-exact CDF blocks"
+        }
+      ]
+    },
+    {
+      "id": "P4_FIXED_HEAD_ATTRIBUTION",
+      "result": "pass",
+      "evidence": [
+        {
+          "path": "derived/prediction_seal.json",
+          "sha256": "e61ab4988108ead41eba27b09d81c1ecd1632518d206a3b7980fae68b3bd62c9",
+          "description": "Four frozen models, prior numerical parity and label separation"
+        },
+        {
+          "path": "derived/ipc_evaluation.json",
+          "sha256": "a7b40680e5207c90b99dfa9aa48a673246fbedbe63a2b8c9d87773d01fe5f3ac",
+          "description": "Held-out CPI and hardware rank, plus counterfactual controls"
+        }
+      ]
+    },
+    {
+      "id": "P4_SECOND_HUFFMAN_HOLDOUT",
+      "result": "pass",
+      "evidence": [
+        {
+          "path": "derived/ipc_evaluation.json",
+          "sha256": "a7b40680e5207c90b99dfa9aa48a673246fbedbe63a2b8c9d87773d01fe5f3ac",
+          "description": "Held-out CPI and hardware rank, plus counterfactual controls"
+        },
+        {
+          "path": "raw/P4/gem5_archive_index.json",
+          "sha256": "b919993e075e84bad2f528263efec9913462437e558a34f70028bf398f3b453f",
+          "description": "Cycle counters and effective designs"
+        }
+      ]
+    },
+    {
+      "id": "P4_AUTHOR_MATCHED_ENVIRONMENT",
+      "result": "blocked",
+      "evidence": [],
+      "limitation": "Matched original implementation, ARM N1/TAO platform and original labels are unavailable."
+    }
+  ],
+  "science_claims": [
+    {
+      "claim": "The observed 800 isolated integer-issue IPC follows Eq. (6) for a 400-event window with two integer operations and issue width four.",
+      "status": "supported",
+      "evidence_ids": [
+        "P4_EQ6_AND_CDF_REFERENCE"
+      ]
+    },
+    {
+      "claim": "In the two unseen Huffman inputs, the old model's large overprediction is sensitive to the integer issue block alone.",
+      "status": "supported",
+      "evidence_ids": [
+        "P4_FIXED_HEAD_ATTRIBUTION"
+      ]
+    }
+  ],
+  "blockers": [
+    "Matched original Concorde, ARM N1, TAO and labels unavailable"
+  ],
+  "costs": {
+    "wall_time_s": 13.642444,
+    "architectural_runs": 10,
+    "rtl_runs": 0,
+    "synthesis_runs": 0
+  },
+  "next_steps": [
+    "Audit a consistent throughput encoding with a separate preregistered validation protocol",
+    "Continue comparing published generalization, timing and speed protocols with matched public controls"
+  ]
+}

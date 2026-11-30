@@ -1,0 +1,154 @@
+{
+  "schema_version": "1.0",
+  "phase": "P4",
+  "run_id": "20261128-wm-chiplet-p4-concorde-dynamorio-huff",
+  "status": "partial",
+  "scope": "Restored official DynamoRIO capture, confirm repeated stores and prefetch on public Huffbench.",
+  "gates": [
+    {
+      "id": "DH1",
+      "result": "pass",
+      "evidence": [
+        {
+          "path": "derived/dhr_archive_replay.json",
+          "sha256": "a029388e603d7e8a0bae438d877287a24020d64716fc3b2aaec4f1281e699a4f",
+          "description": "dhr_archive_replay.json"
+        }
+      ],
+      "limitation": null
+    },
+    {
+      "id": "DH2",
+      "result": "pass",
+      "evidence": [
+        {
+          "path": "derived/huff_trace_parity.json",
+          "sha256": "26725d4258e7e367fc0da19fbc6a69c3ae019b998e053c3f1dd9f52d1c25fa49",
+          "description": "huff_trace_parity.json"
+        },
+        {
+          "path": "derived/huff_archive_index.json",
+          "sha256": "fb0aaa3af07e8fba2271a9803e58dd3853a601d28a6501f178dee7ac1b399dd4",
+          "description": "huff_archive_index.json"
+        }
+      ],
+      "limitation": null
+    },
+    {
+      "id": "DH3",
+      "result": "pass",
+      "evidence": [
+        {
+          "path": "derived/huff_analysis_comparison.json",
+          "sha256": "13e37e94a424b3b90ffb349b754edb8366332ab342b4e87abc9899dff77ebe8d",
+          "description": "huff_analysis_comparison.json"
+        },
+        {
+          "path": "derived/stride_page_diagnostic.json",
+          "sha256": "d55649d69e75ebeac453539941a6a47fd46e8a9ff52795ae41abc487644fd3b2",
+          "description": "stride_page_diagnostic.json"
+        }
+      ],
+      "limitation": null
+    },
+    {
+      "id": "DH4",
+      "result": "pass",
+      "evidence": [
+        {
+          "path": "raw/P4/atomic_stats.txt.gz",
+          "sha256": "dc9b4ed258dc6b158399121c20ab08f7bf8c5f656ede70991ab9e676fe0b8d34",
+          "description": "atomic_stats.txt.gz"
+        },
+        {
+          "path": "derived/huff_analysis_comparison.json",
+          "sha256": "13e37e94a424b3b90ffb349b754edb8366332ab342b4e87abc9899dff77ebe8d",
+          "description": "huff_analysis_comparison.json"
+        }
+      ],
+      "limitation": "The TAGE rate covers simulator conditional microbranches. One count remains after the source-based REP explanation."
+    },
+    {
+      "id": "DH5",
+      "result": "fail",
+      "evidence": [
+        {
+          "path": "derived/huff_analysis_comparison.json",
+          "sha256": "13e37e94a424b3b90ffb349b754edb8366332ab342b4e87abc9899dff77ebe8d",
+          "description": "huff_analysis_comparison.json"
+        }
+      ],
+      "limitation": "Huffbench model L1D cache insertions differ from gem5 O3 prefetch issue, both O3 timings are equal."
+    },
+    {
+      "id": "DH6",
+      "result": "blocked",
+      "evidence": [],
+      "limitation": "Author Concorde source and original reference environment are unavailable in the authorized workspace."
+    }
+  ],
+  "science_claims": [
+    {
+      "claim": "The official DynamoRIO converter reproduces the restored Dhrystone trace byte-for-byte after decompression.",
+      "status": "supported",
+      "evidence_ids": [
+        "DH1"
+      ]
+    },
+    {
+      "claim": "Huffbench instructions, access directions, sizes and addresses, branch directions and REP element counts agree after stack relocation.",
+      "status": "supported",
+      "evidence_ids": [
+        "DH2"
+      ]
+    },
+    {
+      "claim": "Huffbench feature and resource vectors agree across capture tools at both degrees. Stack page filtering explains candidate differences.",
+      "status": "supported",
+      "evidence_ids": [
+        "DH3"
+      ]
+    },
+    {
+      "claim": "The three order-only prefetch cache insertions correspond to gem5 O3 prefetches issued.",
+      "status": "contradicted",
+      "evidence_ids": [
+        "DH5"
+      ]
+    }
+  ],
+  "blockers": [
+    "The original author Concorde implementation, reference labels and private timing simulator remain unavailable."
+  ],
+  "next_steps": [
+    "Use the already qualified prefetch-active public fp_stream as a matched DR/Atomic/O3 control, then assess the Huffbench prefetch discrepancy.",
+    "Obtain authorized original Concorde artifacts to independently verify same-version absolute results."
+  ],
+  "costs": {
+    "native_control_attempts": 1,
+    "huff_capture_attempts": 1,
+    "official_decode_attempts": 3,
+    "atomic_tage_replays": 1,
+    "analytic_feature_passes": 4,
+    "archived_O3_labels_reused": 2,
+    "o3_replays": 0,
+    "retraining_runs": 0,
+    "gpu_jobs": 0,
+    "binary_download_bytes": 0,
+    "new_builds": 0,
+    "stride_diagnostic_paired_replays": 1,
+    "wall_time_limit_s": null,
+    "architectural_runs": 1,
+    "rtl_runs": 0,
+    "synthesis_runs": 0,
+    "wall_time_s": 80.31462699999999,
+    "recorded_host_cpu_seconds": 80.06,
+    "max_observed_scratch_allocated_bytes": 10514432,
+    "scratch_limit_bytes": 67108864,
+    "retention_limit_bytes": 12582912,
+    "retained_before_seal_allocated_bytes": 2547712,
+    "failed_commands": {
+      "stage_archives": 1
+    }
+  }
+}

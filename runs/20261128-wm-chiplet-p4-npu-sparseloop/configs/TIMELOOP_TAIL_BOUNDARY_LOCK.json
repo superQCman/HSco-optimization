@@ -1,0 +1,12 @@
+{
+  "model_calls_max": 1,
+  "wall_limit": null,
+  "uses_historical_pinned_fp32_pure_gemm_mapping": true,
+  "pins": {
+    "runs/20261127-wm-chiplet-p4-baselines/configs/NPU_FRAGMENT_TIMELOOP.yaml": "4b230f8ab48d8f779046fa80d33dc92326b1621e472c78250ce1db858b6eb83d",
+    "runs/20261127-wm-chiplet-p4-baselines/sources/timeloop-1eb0fd0a62fea1f3df4580a1b6c7ae6238772fbb/build/timeloop-model": "c3a5207754cd80ce19483624092770a88a74bed1c2eafbb44212143dfcb281e3",
+    "runs/20261127-wm-chiplet-p4-baselines/sources/timeloop-1eb0fd0a62fea1f3df4580a1b6c7ae6238772fbb/build/libtimeloop-model.so": "61b1b354d4034fbc9a16f545f791b924ce266796163bb3d3589f1143d140f122",
+    "runs/20261127-wm-chiplet-p4-baselines/derived/npu_fragment_comparison.json": "369ab8d4207456e78e6a9647ced5336712dbd01434bc3e413eb2c63377812202",
+    "runs/20261128-wm-chiplet-p4-npu-sparseloop/configs/RTL_TRIALS.json": "45174209313433f186865b1cb0336377ac7b3dec0f2a2c6a8ef1806ef8eb1539"
+  }
+}

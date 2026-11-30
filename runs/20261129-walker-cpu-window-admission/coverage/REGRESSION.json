@@ -1,0 +1,90 @@
+{
+  "scope": "old published blind scores independently reclassified from archived cycles; not fresh generalized evidence",
+  "by_seed": {
+    "137": {
+      "points": 220,
+      "pair_counts": {
+        "ok": 402,
+        "wrong": 38
+      },
+      "family_pairs": {
+        "ln_small": 20,
+        "ln_full": 340,
+        "mul_full": 60,
+        "mul_small": 20
+      },
+      "complete": true,
+      "shared_entry": {
+        "gem5": 0,
+        "fused": 0,
+        "cycles": [
+          14660,
+          14660
+        ]
+      },
+      "split_entry": {
+        "gem5": 1,
+        "fused": 1,
+        "cycles": [
+          14867,
+          14699
+        ]
+      }
+    },
+    "139": {
+      "points": 220,
+      "pair_counts": {
+        "ok": 436,
+        "wrong": 4
+      },
+      "family_pairs": {
+        "ln_small": 20,
+        "ln_full": 340,
+        "mul_full": 60,
+        "mul_small": 20
+      },
+      "complete": true,
+      "shared_entry": {
+        "gem5": 0,
+        "fused": 0,
+        "cycles": [
+          14660,
+          14660
+        ]
+      },
+      "split_entry": {
+        "gem5": 1,
+        "fused": 1,
+        "cycles": [
+          14867,
+          14699
+        ]
+      }
+    },
+    "151": {
+      "points": 258,
+      "pair_counts": {
+        "ok": 359,
+        "wrong": 22
+      },
+      "family_pairs": {
+        "ln_small": 12,
+        "ln_mid": 132,
+        "ln_full": 194,
+        "mul_full": 36,
+        "mul_small": 7
+      },
+      "complete": false
+    }
+  },
+  "input_sha256": {
+    "runs/20261129-wm-chiplet-cpu-fusion-efficiency/derived/POINTS.csv": "1670ec0d71aec13054b5aaf54ac228209585e2e47500fb836be708f9dd62f9b3",
+    "runs/20261129-wm-chiplet-cpu-fusion-efficiency/derived/PAIRS.csv": "171e1d23bd5c67a2a0558d8447b9a329449bd73d510ee9b5398b0808ee9ce8c5",
+    "runs/20261129-wm-chiplet-cpu-fusion-efficiency/derived/ENTRY_REFERENCE.json": "441877b056e9c9621b0fa6f8b79170a8aafb3d1a1a0fbd1cdb12d8afa2d929c8",
+    "runs/20261129-wm-chiplet-cpu-fusion-queue-boundary/derived/POINTS.csv": "a579b46c532106ca60fe0be876ca1a5666df6cd3b960e81183a2fda82dc27bdb",
+    "runs/20261129-wm-chiplet-cpu-fusion-queue-boundary/derived/PAIRS.csv": "1ddff0ea970a426fbf0115abdbc0b559197250a4ebc85914d91a57e73d49fd1d",
+    "runs/20261129-wm-chiplet-cpu-fusion-queue-boundary/derived/ENTRY_REFERENCE.json": "441877b056e9c9621b0fa6f8b79170a8aafb3d1a1a0fbd1cdb12d8afa2d929c8",
+    "runs/20261129-wm-chiplet-cpu-fusion-row-state/closeout/POINTS.csv": "c327f8ce1fd27082a40a0e1160361613818fbbcaaba96f3ca2b17b4e78804ce8",
+    "runs/20261129-wm-chiplet-cpu-fusion-row-state/closeout/PAIRS.csv": "10e93962ca8a4701deaa0ac32e80551ff657733bd7fdbd176774c450a44fb1e0"
+  }
+}

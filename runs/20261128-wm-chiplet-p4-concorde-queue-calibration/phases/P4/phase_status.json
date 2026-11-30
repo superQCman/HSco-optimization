@@ -1,0 +1,166 @@
+{
+  "schema_version": "1.0",
+  "phase": "P4",
+  "run_id": "20261128-wm-chiplet-p4-concorde-queue-calibration",
+  "status": "partial",
+  "scope": "Four equal-count CoreMark calibration groups with identical program intervals and a sealed outside-program Dhrystone queue pair.",
+  "gates": [
+    {
+      "id": "BALANCED_REGION_AND_HARDWARE_LABEL_MEMBERSHIP",
+      "result": "pass",
+      "evidence": [
+        {
+          "path": "configs/FROZEN_GRID.json",
+          "sha256": "60fd9d76876f68c2f3a5f3b4c7d75c2cd3277e8b1ed234a1264427065bc15543",
+          "description": "FROZEN_GRID.json"
+        },
+        {
+          "path": "derived/calibration_labels.json",
+          "sha256": "46c566802edc27c2aa8957cfa26be6262b0cb6f3402af122588fb6b50bf0664a",
+          "description": "calibration_labels.json"
+        }
+      ]
+    },
+    {
+      "id": "PAIRED_QUEUE_FEATURE_AND_EFFECTIVE_CONFIGURATION",
+      "result": "pass",
+      "evidence": [
+        {
+          "path": "derived/calibration_labels.json",
+          "sha256": "46c566802edc27c2aa8957cfa26be6262b0cb6f3402af122588fb6b50bf0664a",
+          "description": "calibration_labels.json"
+        },
+        {
+          "path": "derived/analytical_matrix.json.gz",
+          "sha256": "34f3158587cdbdfde077e8674aa8e69e47ead4c2537d2d8238ac39c4c1b8812b",
+          "description": "analytical_matrix.json.gz"
+        }
+      ]
+    },
+    {
+      "id": "COMPLETE_DHRYSTONE_BLIND_REPLAY",
+      "result": "pass",
+      "evidence": [
+        {
+          "path": "derived/prediction_seal.json",
+          "sha256": "52b569f0b81139a5935322486be2ff82cca6a84ad9748e977958d1024c9310c1",
+          "description": "prediction_seal.json"
+        },
+        {
+          "path": "derived/verification.json",
+          "sha256": "1b5fb3fee955e6882ef7b3e021e7a10be8c91cba257e461d06770dcea7083232",
+          "description": "verification.json"
+        }
+      ]
+    },
+    {
+      "id": "MEASURED_QUEUE_DELTA_UNDER_EQUAL_LABEL_COUNTS",
+      "result": "pass",
+      "evidence": [
+        {
+          "path": "derived/equal_queue_summary.json",
+          "sha256": "97d6963d85728d2834382f0a7bece7257e2db68edf46a2609d0afb4bb82704ee",
+          "description": "equal_queue_summary.json"
+        },
+        {
+          "path": "derived/dhrystone_queue_mechanism.json",
+          "sha256": "0fed875a7dd264d9828badc654058f01bdde04cfa23192ed8ebe0459099f3ec2",
+          "description": "dhrystone_queue_mechanism.json"
+        }
+      ]
+    },
+    {
+      "id": "DHRYSTONE_JOINT_ABSOLUTE_AND_PAIR_IMPROVEMENT",
+      "result": "pass",
+      "evidence": [
+        {
+          "path": "derived/equal_queue_summary.json",
+          "sha256": "97d6963d85728d2834382f0a7bece7257e2db68edf46a2609d0afb4bb82704ee",
+          "description": "equal_queue_summary.json"
+        }
+      ],
+      "limitation": "The queue delta margin was frozen at 1% for material hardware comparisons."
+    },
+    {
+      "id": "AUTHOR_ORIGINAL_EXECUTABLE_AND_REPORTED_RESULTS",
+      "result": "blocked",
+      "evidence": [
+        {
+          "path": "REPRODUCTION_AUDIT.md",
+          "sha256": "b2c4f8e5bf41f6d1d4a9096a20651183f0463ee9eefea0d73b4ef32929981ae0",
+          "description": "REPRODUCTION_AUDIT.md"
+        }
+      ],
+      "limitation": "Author implementation, code license, timing oracle, private labels and ARM N1/TAO results remain unverified."
+    }
+  ],
+  "science_claims": [
+    {
+      "claim": "Every fitted model used four calibration labels and the complete Dhrystone labels were obtained after sealing.",
+      "status": "supported",
+      "evidence_ids": [
+        "BALANCED_REGION_AND_HARDWARE_LABEL_MEMBERSHIP",
+        "COMPLETE_DHRYSTONE_BLIND_REPLAY"
+      ]
+    },
+    {
+      "claim": "Paired calibration improves both error metrics on the prespecified outside-program material comparison.",
+      "status": "supported",
+      "evidence_ids": [
+        "DHRYSTONE_JOINT_ABSOLUTE_AND_PAIR_IMPROVEMENT"
+      ]
+    }
+  ],
+  "blockers": [
+    "Author implementation, code license, timing oracle, private labels and ARM N1/TAO results remain unverified.",
+    "The public small-sample equal-queue study covers one training program and one new cross-program test."
+  ],
+  "costs": {
+    "architectural_runs": 3,
+    "wall_time_s": 386.6626739999999,
+    "rtl_runs": 0,
+    "synthesis_runs": 0,
+    "compiled_new_dependencies": 0,
+    "native_captures": 0,
+    "new_o3_replays": 3,
+    "archived_coremark_replays": 3,
+    "new_atomic_replays": 0,
+    "offline_fits": 12,
+    "containers": 1,
+    "saved_weights": 0,
+    "new_download_bytes": 0,
+    "table_builds": 5,
+    "new_projected_feature_vectors": 10,
+    "commands_logged": 14,
+    "setup_or_postprocessing_failures": [
+      "collect_equal_queue_calibration",
+      "freeze_equal_queue_design"
+    ],
+    "retained_storage_before_seal": 1691648,
+    "max_sampled_scratch_bytes": 978944,
+    "retained_storage_limit": 8388608,
+    "wall_time_limit_seconds": null,
+    "non_nested_command_seconds": {
+      "collect_equal_queue_calibration": 25.72287,
+      "explain_dhrystone_queue_evidence": 2.293058,
+      "fit_equal_queue_cohorts": 305.082027,
+      "freeze_equal_queue_design": 0.339011,
+      "freeze_equal_queue_provenance": 0.358419,
+      "prepare_equal_queue_features_and_inputs": 39.078769,
+      "recheck_equal_queue_independently": 3.328983,
+      "replay_blind_dhrystone_pair": 5.336221,
+      "score_equal_queue_against_holdouts": 0.349045,
+      "seal_equal_queue_predictions": 0.23371,
+      "verify_equal_queue_cache_config_aliases": 4.540561
+    },
+    "individual_o3_subcommand_seconds": {
+      "o3_equal_queue_dhr_q30": 1.484947,
+      "o3_equal_queue_dhr_q5": 1.508318,
+      "o3_equal_queue_small_q18": 18.212868
+    }
+  },
+  "next_steps": [
+    "Keep the published analytical formulas and compare the paper's feature ablations on genuinely distinct, material hardware pairs.",
+    "Verify the official original artifact's availability before any same-platform or original numerical claim."
+  ]
+}

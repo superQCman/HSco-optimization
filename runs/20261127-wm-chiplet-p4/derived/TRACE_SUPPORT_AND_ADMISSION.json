@@ -1,0 +1,63 @@
+{
+  "workload_trace_sha256": "a05da43f2c4de2fbb0835f1f50840fb367c3bb842827775e86c94b1206c5c8a6",
+  "counted_annotations": {
+    "cpu_ops": 37303,
+    "cpu_ops_outside_host_model_scope": 31805,
+    "npu_ops": 3760
+  },
+  "analytical_cpu_model_reconstructed_p3_cycles": 12556781616,
+  "by_host_model_group": {
+    "mish": {
+      "trace_calls_in_domain": 2496,
+      "on_fitted_shape_anchor": 2364,
+      "validated_calls_eligible_for_trial": 0,
+      "original_p3_cpu_busy_cycle_share": 0.5308741309561372
+    },
+    "layernorm_affine_512": {
+      "trace_calls_in_domain": 2738,
+      "on_fitted_shape_anchor": 2738,
+      "validated_calls_eligible_for_trial": 0,
+      "original_p3_cpu_busy_cycle_share": 0.18846528484532657
+    },
+    "layernorm_no_affine_512": {
+      "trace_calls_in_domain": 264,
+      "on_fitted_shape_anchor": 264,
+      "validated_calls_eligible_for_trial": 0,
+      "original_p3_cpu_busy_cycle_share": 0.11022941214780142
+    }
+  },
+  "trace_cpu_work_share_in_host_fit_scope": 0.8295688279492652,
+  "host_proxy_groups_passing_development": [],
+  "p4_target_timing_overrides": [],
+  "new_ab_event_replay_count": 0,
+  "development_replay_disposition": "No CPU group passed the frozen development thresholds, and the NPU result validates model geometry under shared assumptions. Prior uncalibrated results remain the referenced estimates.",
+  "whole_trace_development_reference": null,
+  "whole_trace_development_mape": null,
+  "sealed_final_test_count": 0,
+  "A19_before_label_manifest": true,
+  "A20_outside_domain_tests": {
+    "mish": {
+      "below_and_above_return_null": true,
+      "domain_elements": [
+        256,
+        1310720
+      ]
+    },
+    "layernorm_affine_512": {
+      "below_and_above_return_null": true,
+      "domain_elements": [
+        512,
+        262144
+      ]
+    },
+    "layernorm_no_affine_512": {
+      "below_and_above_return_null": true,
+      "domain_elements": [
+        512,
+        1310720
+      ]
+    }
+  },
+  "A21_implementation_and_evidence_scope_checked": true,
+  "cpu_local_promotion_goals_met": false
+}

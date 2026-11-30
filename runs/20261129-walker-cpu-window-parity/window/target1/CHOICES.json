@@ -1,0 +1,349 @@
+[
+  {
+    "step": 0,
+    "final_slots": [
+      62,
+      62
+    ],
+    "iterations": [
+      {
+        "event": 425,
+        "different_members": [],
+        "ordering_changes": [
+          {
+            "position": 37,
+            "reference_id": 362,
+            "target_id": 61,
+            "source_scores": [
+              181.1815643310547,
+              181.18154907226562
+            ],
+            "live_scores": [
+              181.1815185546875,
+              181.18154907226562
+            ]
+          },
+          {
+            "position": 38,
+            "reference_id": 61,
+            "target_id": 362,
+            "source_scores": [
+              181.18154907226562,
+              181.1815643310547
+            ],
+            "live_scores": [
+              181.18154907226562,
+              181.1815185546875
+            ]
+          }
+        ],
+        "max_input_score_diff": 0.0005035400390625,
+        "chosen_if_final": null
+      },
+      {
+        "event": 690,
+        "different_members": [],
+        "ordering_changes": [],
+        "max_input_score_diff": 0.0003509521484375,
+        "chosen_if_final": null
+      },
+      {
+        "event": 955,
+        "different_members": [],
+        "ordering_changes": [],
+        "max_input_score_diff": 0.000335693359375,
+        "chosen_if_final": null
+      },
+      {
+        "event": 1220,
+        "different_members": [],
+        "ordering_changes": [],
+        "max_input_score_diff": 0.000213623046875,
+        "chosen_if_final": null
+      },
+      {
+        "event": 1485,
+        "different_members": [],
+        "ordering_changes": [],
+        "max_input_score_diff": 0.000244140625,
+        "chosen_if_final": null
+      },
+      {
+        "event": 1750,
+        "different_members": [],
+        "ordering_changes": [
+          {
+            "position": 9,
+            "reference_id": 448,
+            "target_id": 224,
+            "source_scores": [
+              182.18666076660156,
+              182.1866455078125
+            ],
+            "live_scores": [
+              182.18661499023438,
+              182.18663024902344
+            ]
+          },
+          {
+            "position": 10,
+            "reference_id": 224,
+            "target_id": 448,
+            "source_scores": [
+              182.1866455078125,
+              182.18666076660156
+            ],
+            "live_scores": [
+              182.18663024902344,
+              182.18661499023438
+            ]
+          },
+          {
+            "position": 37,
+            "reference_id": 69,
+            "target_id": 346,
+            "source_scores": [
+              182.06619262695312,
+              182.06617736816406
+            ],
+            "live_scores": [
+              182.0662078857422,
+              182.06625366210938
+            ]
+          },
+          {
+            "position": 38,
+            "reference_id": 346,
+            "target_id": 69,
+            "source_scores": [
+              182.06617736816406,
+              182.06619262695312
+            ],
+            "live_scores": [
+              182.06625366210938,
+              182.0662078857422
+            ]
+          }
+        ],
+        "max_input_score_diff": 0.000335693359375,
+        "chosen_if_final": [
+          292,
+          292
+        ]
+      }
+    ]
+  },
+  {
+    "step": 1,
+    "final_slots": [
+      25,
+      25
+    ],
+    "iterations": [
+      {
+        "event": 2296,
+        "different_members": [],
+        "ordering_changes": [],
+        "max_input_score_diff": 0.0002593994140625,
+        "chosen_if_final": null
+      },
+      {
+        "event": 2561,
+        "different_members": [],
+        "ordering_changes": [
+          {
+            "position": 50,
+            "reference_id": 236,
+            "target_id": 112,
+            "source_scores": [
+              182.270751953125,
+              182.2707061767578
+            ],
+            "live_scores": [
+              182.2706298828125,
+              182.27076721191406
+            ]
+          },
+          {
+            "position": 51,
+            "reference_id": 112,
+            "target_id": 236,
+            "source_scores": [
+              182.2707061767578,
+              182.270751953125
+            ],
+            "live_scores": [
+              182.27076721191406,
+              182.2706298828125
+            ]
+          }
+        ],
+        "max_input_score_diff": 0.0001678466796875,
+        "chosen_if_final": null
+      },
+      {
+        "event": 2826,
+        "different_members": [],
+        "ordering_changes": [],
+        "max_input_score_diff": 0.0001373291015625,
+        "chosen_if_final": null
+      },
+      {
+        "event": 3091,
+        "different_members": [],
+        "ordering_changes": [
+          {
+            "position": 13,
+            "reference_id": 392,
+            "target_id": 451,
+            "source_scores": [
+              182.9213104248047,
+              182.92127990722656
+            ],
+            "live_scores": [
+              182.92129516601562,
+              182.9213104248047
+            ]
+          },
+          {
+            "position": 14,
+            "reference_id": 451,
+            "target_id": 392,
+            "source_scores": [
+              182.92127990722656,
+              182.9213104248047
+            ],
+            "live_scores": [
+              182.9213104248047,
+              182.92129516601562
+            ]
+          },
+          {
+            "position": 44,
+            "reference_id": 65,
+            "target_id": 125,
+            "source_scores": [
+              182.80531311035156,
+              182.80523681640625
+            ],
+            "live_scores": [
+              182.8052215576172,
+              182.8052520751953
+            ]
+          },
+          {
+            "position": 45,
+            "reference_id": 125,
+            "target_id": 65,
+            "source_scores": [
+              182.80523681640625,
+              182.80531311035156
+            ],
+            "live_scores": [
+              182.8052520751953,
+              182.8052215576172
+            ]
+          }
+        ],
+        "max_input_score_diff": 0.000213623046875,
+        "chosen_if_final": null
+      },
+      {
+        "event": 3356,
+        "different_members": [],
+        "ordering_changes": [],
+        "max_input_score_diff": 0.00018310546875,
+        "chosen_if_final": null
+      },
+      {
+        "event": 3621,
+        "different_members": [],
+        "ordering_changes": [
+          {
+            "position": 13,
+            "reference_id": 415,
+            "target_id": 109,
+            "source_scores": [
+              183.14059448242188,
+              183.14053344726562
+            ],
+            "live_scores": [
+              183.14053344726562,
+              183.14053344726562
+            ]
+          },
+          {
+            "position": 14,
+            "reference_id": 109,
+            "target_id": 415,
+            "source_scores": [
+              183.14053344726562,
+              183.14059448242188
+            ],
+            "live_scores": [
+              183.14053344726562,
+              183.14053344726562
+            ]
+          },
+          {
+            "position": 25,
+            "reference_id": 417,
+            "target_id": 232,
+            "source_scores": [
+              183.1268310546875,
+              183.1267547607422
+            ],
+            "live_scores": [
+              183.126708984375,
+              183.12680053710938
+            ]
+          },
+          {
+            "position": 26,
+            "reference_id": 232,
+            "target_id": 417,
+            "source_scores": [
+              183.1267547607422,
+              183.1268310546875
+            ],
+            "live_scores": [
+              183.12680053710938,
+              183.126708984375
+            ]
+          },
+          {
+            "position": 50,
+            "reference_id": 125,
+            "target_id": 253,
+            "source_scores": [
+              183.08302307128906,
+              183.08290100097656
+            ],
+            "live_scores": [
+              183.0829315185547,
+              183.08297729492188
+            ]
+          },
+          {
+            "position": 51,
+            "reference_id": 253,
+            "target_id": 125,
+            "source_scores": [
+              183.08290100097656,
+              183.08302307128906
+            ],
+            "live_scores": [
+              183.08297729492188,
+              183.0829315185547
+            ]
+          }
+        ],
+        "max_input_score_diff": 0.0001373291015625,
+        "chosen_if_final": [
+          417,
+          232
+        ]
+      }
+    ]
+  }
+]

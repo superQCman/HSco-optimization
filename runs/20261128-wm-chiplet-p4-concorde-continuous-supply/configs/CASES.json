@@ -1,0 +1,605 @@
+[
+  {
+    "key": "wiki_insertion/larger_q11",
+    "program": "wiki_insertion",
+    "profile": "larger_q11",
+    "code": false,
+    "table": false,
+    "div": 20,
+    "role": "development"
+  },
+  {
+    "key": "wiki_insertion/larger_q29",
+    "program": "wiki_insertion",
+    "profile": "larger_q29",
+    "code": false,
+    "table": false,
+    "div": 20,
+    "role": "development"
+  },
+  {
+    "key": "wiki_insertion/smaller_q11",
+    "program": "wiki_insertion",
+    "profile": "smaller_q11",
+    "code": false,
+    "table": false,
+    "div": 20,
+    "role": "development"
+  },
+  {
+    "key": "wiki_insertion/smaller_q29",
+    "program": "wiki_insertion",
+    "profile": "smaller_q29",
+    "code": false,
+    "table": false,
+    "div": 20,
+    "role": "development"
+  },
+  {
+    "key": "nettle_sha256_compress/larger_q11",
+    "program": "nettle_sha256_compress",
+    "profile": "larger_q11",
+    "code": false,
+    "table": false,
+    "div": 20,
+    "role": "development"
+  },
+  {
+    "key": "nettle_sha256_compress/larger_q29",
+    "program": "nettle_sha256_compress",
+    "profile": "larger_q29",
+    "code": false,
+    "table": false,
+    "div": 20,
+    "role": "development"
+  },
+  {
+    "key": "nettle_sha256_compress/smaller_q11",
+    "program": "nettle_sha256_compress",
+    "profile": "smaller_q11",
+    "code": false,
+    "table": false,
+    "div": 20,
+    "role": "development"
+  },
+  {
+    "key": "nettle_sha256_compress/smaller_q29",
+    "program": "nettle_sha256_compress",
+    "profile": "smaller_q29",
+    "code": false,
+    "table": false,
+    "div": 20,
+    "role": "development"
+  },
+  {
+    "key": "embench_matmult_int/larger_q9",
+    "program": "embench_matmult_int",
+    "profile": "larger_q9",
+    "code": false,
+    "table": false,
+    "div": 20,
+    "role": "development"
+  },
+  {
+    "key": "embench_matmult_int/larger_q33",
+    "program": "embench_matmult_int",
+    "profile": "larger_q33",
+    "code": false,
+    "table": false,
+    "div": 20,
+    "role": "development"
+  },
+  {
+    "key": "embench_matmult_int/smaller_q9",
+    "program": "embench_matmult_int",
+    "profile": "smaller_q9",
+    "code": false,
+    "table": false,
+    "div": 20,
+    "role": "development"
+  },
+  {
+    "key": "embench_matmult_int/smaller_q33",
+    "program": "embench_matmult_int",
+    "profile": "smaller_q33",
+    "code": false,
+    "table": false,
+    "div": 20,
+    "role": "development"
+  },
+  {
+    "key": "embench_aha_mont64/larger_q9",
+    "program": "embench_aha_mont64",
+    "profile": "larger_q9",
+    "code": false,
+    "table": false,
+    "div": 20,
+    "role": "development"
+  },
+  {
+    "key": "embench_aha_mont64/larger_q33",
+    "program": "embench_aha_mont64",
+    "profile": "larger_q33",
+    "code": false,
+    "table": false,
+    "div": 20,
+    "role": "development"
+  },
+  {
+    "key": "embench_aha_mont64/smaller_q9",
+    "program": "embench_aha_mont64",
+    "profile": "smaller_q9",
+    "code": false,
+    "table": false,
+    "div": 20,
+    "role": "development"
+  },
+  {
+    "key": "embench_aha_mont64/smaller_q33",
+    "program": "embench_aha_mont64",
+    "profile": "smaller_q33",
+    "code": false,
+    "table": false,
+    "div": 20,
+    "role": "development"
+  },
+  {
+    "key": "hpcg_v4_local/larger_q11",
+    "program": "hpcg_v4_local",
+    "profile": "larger_q11",
+    "code": false,
+    "table": false,
+    "div": 20,
+    "role": "development"
+  },
+  {
+    "key": "hpcg_v4_local/larger_q29",
+    "program": "hpcg_v4_local",
+    "profile": "larger_q29",
+    "code": false,
+    "table": false,
+    "div": 20,
+    "role": "development"
+  },
+  {
+    "key": "hpcg_v4_local/smaller_q11",
+    "program": "hpcg_v4_local",
+    "profile": "smaller_q11",
+    "code": false,
+    "table": false,
+    "div": 20,
+    "role": "development"
+  },
+  {
+    "key": "hpcg_v4_local/smaller_q29",
+    "program": "hpcg_v4_local",
+    "profile": "smaller_q29",
+    "code": false,
+    "table": false,
+    "div": 20,
+    "role": "development"
+  },
+  {
+    "key": "hpcg_v4_permuted/larger_q11",
+    "program": "hpcg_v4_permuted",
+    "profile": "larger_q11",
+    "code": false,
+    "table": false,
+    "div": 20,
+    "role": "development"
+  },
+  {
+    "key": "hpcg_v4_permuted/larger_q29",
+    "program": "hpcg_v4_permuted",
+    "profile": "larger_q29",
+    "code": false,
+    "table": false,
+    "div": 20,
+    "role": "development"
+  },
+  {
+    "key": "hpcg_v4_permuted/smaller_q11",
+    "program": "hpcg_v4_permuted",
+    "profile": "smaller_q11",
+    "code": false,
+    "table": false,
+    "div": 20,
+    "role": "development"
+  },
+  {
+    "key": "hpcg_v4_permuted/smaller_q29",
+    "program": "hpcg_v4_permuted",
+    "profile": "smaller_q29",
+    "code": false,
+    "table": false,
+    "div": 20,
+    "role": "development"
+  },
+  {
+    "key": "embench_ud_lu/larger_q13",
+    "program": "embench_ud_lu",
+    "profile": "larger_q13",
+    "code": false,
+    "table": false,
+    "div": 20,
+    "role": "development"
+  },
+  {
+    "key": "embench_ud_lu/larger_q31",
+    "program": "embench_ud_lu",
+    "profile": "larger_q31",
+    "code": false,
+    "table": false,
+    "div": 20,
+    "role": "development"
+  },
+  {
+    "key": "embench_ud_lu/smaller_q13",
+    "program": "embench_ud_lu",
+    "profile": "smaller_q13",
+    "code": false,
+    "table": false,
+    "div": 20,
+    "role": "development"
+  },
+  {
+    "key": "embench_ud_lu/smaller_q31",
+    "program": "embench_ud_lu",
+    "profile": "smaller_q31",
+    "code": false,
+    "table": false,
+    "div": 20,
+    "role": "development"
+  },
+  {
+    "key": "embench_aes128/larger_q13",
+    "program": "embench_aes128",
+    "profile": "larger_q13",
+    "code": false,
+    "table": false,
+    "div": 20,
+    "role": "development"
+  },
+  {
+    "key": "embench_aes128/larger_q31",
+    "program": "embench_aes128",
+    "profile": "larger_q31",
+    "code": false,
+    "table": false,
+    "div": 20,
+    "role": "development"
+  },
+  {
+    "key": "embench_aes128/smaller_q13",
+    "program": "embench_aes128",
+    "profile": "smaller_q13",
+    "code": false,
+    "table": false,
+    "div": 20,
+    "role": "development"
+  },
+  {
+    "key": "embench_aes128/smaller_q31",
+    "program": "embench_aes128",
+    "profile": "smaller_q31",
+    "code": false,
+    "table": false,
+    "div": 20,
+    "role": "development"
+  },
+  {
+    "key": "hpcg_v5_local/larger_q13",
+    "program": "hpcg_v5_local",
+    "profile": "larger_q13",
+    "code": false,
+    "table": false,
+    "div": 20,
+    "role": "development"
+  },
+  {
+    "key": "hpcg_v5_local/larger_q31",
+    "program": "hpcg_v5_local",
+    "profile": "larger_q31",
+    "code": false,
+    "table": false,
+    "div": 20,
+    "role": "development"
+  },
+  {
+    "key": "hpcg_v5_local/smaller_q13",
+    "program": "hpcg_v5_local",
+    "profile": "smaller_q13",
+    "code": false,
+    "table": false,
+    "div": 20,
+    "role": "development"
+  },
+  {
+    "key": "hpcg_v5_local/smaller_q31",
+    "program": "hpcg_v5_local",
+    "profile": "smaller_q31",
+    "code": false,
+    "table": false,
+    "div": 20,
+    "role": "development"
+  },
+  {
+    "key": "hpcg_v5_permuted/larger_q13",
+    "program": "hpcg_v5_permuted",
+    "profile": "larger_q13",
+    "code": false,
+    "table": false,
+    "div": 20,
+    "role": "development"
+  },
+  {
+    "key": "hpcg_v5_permuted/larger_q31",
+    "program": "hpcg_v5_permuted",
+    "profile": "larger_q31",
+    "code": false,
+    "table": false,
+    "div": 20,
+    "role": "development"
+  },
+  {
+    "key": "hpcg_v5_permuted/smaller_q13",
+    "program": "hpcg_v5_permuted",
+    "profile": "smaller_q13",
+    "code": false,
+    "table": false,
+    "div": 20,
+    "role": "development"
+  },
+  {
+    "key": "hpcg_v5_permuted/smaller_q31",
+    "program": "hpcg_v5_permuted",
+    "profile": "smaller_q31",
+    "code": false,
+    "table": false,
+    "div": 20,
+    "role": "development"
+  },
+  {
+    "key": "embench_ud_lu/larger_q13/code1_table0_div20",
+    "program": "embench_ud_lu",
+    "profile": "larger_q13",
+    "code": true,
+    "table": false,
+    "div": 20,
+    "role": "development"
+  },
+  {
+    "key": "embench_ud_lu/larger_q13/code0_table0_div10",
+    "program": "embench_ud_lu",
+    "profile": "larger_q13",
+    "code": false,
+    "table": false,
+    "div": 10,
+    "role": "development"
+  },
+  {
+    "key": "embench_ud_lu/larger_q13/code1_table0_div10",
+    "program": "embench_ud_lu",
+    "profile": "larger_q13",
+    "code": true,
+    "table": false,
+    "div": 10,
+    "role": "development"
+  },
+  {
+    "key": "embench_aes128/larger_q13/code0_table1_div20",
+    "program": "embench_aes128",
+    "profile": "larger_q13",
+    "code": false,
+    "table": true,
+    "div": 20,
+    "role": "development"
+  },
+  {
+    "key": "embench_aes128/larger_q13/code1_table0_div20",
+    "program": "embench_aes128",
+    "profile": "larger_q13",
+    "code": true,
+    "table": false,
+    "div": 20,
+    "role": "development"
+  },
+  {
+    "key": "embench_aes128/larger_q13/code1_table1_div20",
+    "program": "embench_aes128",
+    "profile": "larger_q13",
+    "code": true,
+    "table": true,
+    "div": 20,
+    "role": "development"
+  },
+  {
+    "key": "embench_aes128/larger_q31/code0_table1_div20",
+    "program": "embench_aes128",
+    "profile": "larger_q31",
+    "code": false,
+    "table": true,
+    "div": 20,
+    "role": "development"
+  },
+  {
+    "key": "embench_aes128/larger_q31/code1_table0_div20",
+    "program": "embench_aes128",
+    "profile": "larger_q31",
+    "code": true,
+    "table": false,
+    "div": 20,
+    "role": "development"
+  },
+  {
+    "key": "embench_aes128/larger_q31/code1_table1_div20",
+    "program": "embench_aes128",
+    "profile": "larger_q31",
+    "code": true,
+    "table": true,
+    "div": 20,
+    "role": "development"
+  },
+  {
+    "key": "wiki_insertion/larger_q11/code1_table0_div20",
+    "program": "wiki_insertion",
+    "profile": "larger_q11",
+    "code": true,
+    "table": false,
+    "div": 20,
+    "role": "development"
+  },
+  {
+    "key": "nettle_sha256_compress/larger_q11/code1_table0_div20",
+    "program": "nettle_sha256_compress",
+    "profile": "larger_q11",
+    "code": true,
+    "table": false,
+    "div": 20,
+    "role": "development"
+  },
+  {
+    "key": "embench_nsichneu/larger_q15",
+    "program": "embench_nsichneu",
+    "profile": "larger_q15",
+    "code": false,
+    "table": false,
+    "div": 20,
+    "role": "holdout"
+  },
+  {
+    "key": "embench_nsichneu/larger_q35",
+    "program": "embench_nsichneu",
+    "profile": "larger_q35",
+    "code": false,
+    "table": false,
+    "div": 20,
+    "role": "holdout"
+  },
+  {
+    "key": "embench_nsichneu/smaller_q15",
+    "program": "embench_nsichneu",
+    "profile": "smaller_q15",
+    "code": false,
+    "table": false,
+    "div": 20,
+    "role": "holdout"
+  },
+  {
+    "key": "embench_nsichneu/smaller_q35",
+    "program": "embench_nsichneu",
+    "profile": "smaller_q35",
+    "code": false,
+    "table": false,
+    "div": 20,
+    "role": "holdout"
+  },
+  {
+    "key": "embench_st/larger_q15",
+    "program": "embench_st",
+    "profile": "larger_q15",
+    "code": false,
+    "table": false,
+    "div": 20,
+    "role": "holdout"
+  },
+  {
+    "key": "embench_st/larger_q35",
+    "program": "embench_st",
+    "profile": "larger_q35",
+    "code": false,
+    "table": false,
+    "div": 20,
+    "role": "holdout"
+  },
+  {
+    "key": "embench_st/smaller_q15",
+    "program": "embench_st",
+    "profile": "smaller_q15",
+    "code": false,
+    "table": false,
+    "div": 20,
+    "role": "holdout"
+  },
+  {
+    "key": "embench_st/smaller_q35",
+    "program": "embench_st",
+    "profile": "smaller_q35",
+    "code": false,
+    "table": false,
+    "div": 20,
+    "role": "holdout"
+  },
+  {
+    "key": "hpcg_v6_local/larger_q15",
+    "program": "hpcg_v6_local",
+    "profile": "larger_q15",
+    "code": false,
+    "table": false,
+    "div": 20,
+    "role": "holdout"
+  },
+  {
+    "key": "hpcg_v6_local/larger_q35",
+    "program": "hpcg_v6_local",
+    "profile": "larger_q35",
+    "code": false,
+    "table": false,
+    "div": 20,
+    "role": "holdout"
+  },
+  {
+    "key": "hpcg_v6_local/smaller_q15",
+    "program": "hpcg_v6_local",
+    "profile": "smaller_q15",
+    "code": false,
+    "table": false,
+    "div": 20,
+    "role": "holdout"
+  },
+  {
+    "key": "hpcg_v6_local/smaller_q35",
+    "program": "hpcg_v6_local",
+    "profile": "smaller_q35",
+    "code": false,
+    "table": false,
+    "div": 20,
+    "role": "holdout"
+  },
+  {
+    "key": "hpcg_v6_permuted/larger_q15",
+    "program": "hpcg_v6_permuted",
+    "profile": "larger_q15",
+    "code": false,
+    "table": false,
+    "div": 20,
+    "role": "holdout"
+  },
+  {
+    "key": "hpcg_v6_permuted/larger_q35",
+    "program": "hpcg_v6_permuted",
+    "profile": "larger_q35",
+    "code": false,
+    "table": false,
+    "div": 20,
+    "role": "holdout"
+  },
+  {
+    "key": "hpcg_v6_permuted/smaller_q15",
+    "program": "hpcg_v6_permuted",
+    "profile": "smaller_q15",
+    "code": false,
+    "table": false,
+    "div": 20,
+    "role": "holdout"
+  },
+  {
+    "key": "hpcg_v6_permuted/smaller_q35",
+    "program": "hpcg_v6_permuted",
+    "profile": "smaller_q35",
+    "code": false,
+    "table": false,
+    "div": 20,
+    "role": "holdout"
+  }
+]

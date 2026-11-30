@@ -1,0 +1,155 @@
+{
+  "schema_version": "1.0",
+  "phase": "P4",
+  "run_id": "20261128-wm-chiplet-p4-concorde-hpcg-onboarding",
+  "status": "partial",
+  "scope": "Figure 14-style adaptation across HPCG SpMV layouts with native trace parity, 17 qualified historical O3 points, and disjoint labels.",
+  "gates": [
+    {
+      "id": "HPCG_NATIVE_PARITY",
+      "result": "pass",
+      "limitation": null,
+      "evidence": [
+        {
+          "path": "derived/native_trace_parity.json",
+          "sha256": "7493ed9399587d22ff4a7dff11131b0bb58e56804a6d7e9fcc4f03450a8cf144",
+          "description": "native_trace_parity.json"
+        },
+        {
+          "path": "derived/native_capture_identity.json",
+          "sha256": "a468afc336ede2018e59b72c2f418e7e7a3564b0aa2451afe4cc0bc0b69e7fef",
+          "description": "native_capture_identity.json"
+        }
+      ]
+    },
+    {
+      "id": "HPCG_RESOURCE_PATH",
+      "result": "pass",
+      "limitation": null,
+      "evidence": [
+        {
+          "path": "configs/GRID.json",
+          "sha256": "f9d8e4d04448a2c39f3cbab75a7fbd38712dfd78dcb3e85c7cbd0bfd1e5f366d",
+          "description": "GRID.json"
+        },
+        {
+          "path": "derived/features_identity.json",
+          "sha256": "f113fef21f46ff87e73c2f324b53f65c78eb165124971134a79e98bd53303738",
+          "description": "features_identity.json"
+        },
+        {
+          "path": "derived/load_queue_signal_path.json",
+          "sha256": "8c2d2c360a766631fdc6c4f7ff7792d141b39478757b7ac464c7f7903a4d1699",
+          "description": "load_queue_signal_path.json"
+        }
+      ]
+    },
+    {
+      "id": "HPCG_ADAPTATION_PROTOCOL",
+      "result": "pass",
+      "limitation": null,
+      "evidence": [
+        {
+          "path": "derived/prediction_seal.json",
+          "sha256": "d934563e8280ad890683bf19dd8ed14351b947367f5b8933aefe18dea7699e7f",
+          "description": "prediction_seal.json"
+        },
+        {
+          "path": "derived/reference_labels.json",
+          "sha256": "f904ac2a9f44aca26c7709879b9823353d5d7b197ef073f25ea0abaeb6bea02a",
+          "description": "reference_labels.json"
+        },
+        {
+          "path": "derived/verification.json",
+          "sha256": "ffb141a7e3c2f8d4255c4aa12623c2f77f942f52ab8a6793731436259429236a",
+          "description": "verification.json"
+        }
+      ]
+    },
+    {
+      "id": "HPCG_TRANSFER_ACCURACY",
+      "result": "fail",
+      "limitation": "Three labels help the contiguous layout, but worsen error on the held-out permuted layout and underestimate the Load Queue effect on both.",
+      "evidence": [
+        {
+          "path": "derived/hpcg_onboarding_summary.json",
+          "sha256": "566418a722d5f90094c2e1e1fa7bba15c632945beca0d54cc779464211e5a60d",
+          "description": "hpcg_onboarding_summary.json"
+        }
+      ]
+    },
+    {
+      "id": "AUTHOR_VERSION",
+      "result": "blocked",
+      "limitation": "The original source, trained weights, training/test labels and private timing oracle have not been obtained.",
+      "evidence": []
+    }
+  ],
+  "science_claims": [
+    {
+      "claim": "Same-binary independent traces match HPCG PCs, branch outcomes and memory accesses for both layouts.",
+      "status": "supported",
+      "evidence_ids": [
+        "HPCG_NATIVE_PARITY"
+      ]
+    },
+    {
+      "claim": "The model's relative CPI estimator recovers equally on both layouts with three additional labels.",
+      "status": "contradicted",
+      "evidence_ids": [
+        "HPCG_ADAPTATION_PROTOCOL",
+        "HPCG_TRANSFER_ACCURACY"
+      ]
+    },
+    {
+      "claim": "The Load Queue feature is present and active, but its effect is much smaller in the learned CPI output than in the O3 reference.",
+      "status": "supported",
+      "evidence_ids": [
+        "HPCG_RESOURCE_PATH",
+        "HPCG_TRANSFER_ACCURACY"
+      ]
+    },
+    {
+      "claim": "The authors' Figure 14 onboarding curve and reference error are reproduced.",
+      "status": "inconclusive",
+      "evidence_ids": [
+        "AUTHOR_VERSION"
+      ]
+    }
+  ],
+  "blockers": [
+    "Author-version executable sources, weights, workload timing labels and private timing backend are unavailable.",
+    "The held-out permuted HPCG result and both hardware delta magnitudes are too inaccurate for a qualified DSE use."
+  ],
+  "costs": {
+    "wall_time_s": 139.084254,
+    "architectural_runs": 0,
+    "rtl_runs": 0,
+    "synthesis_runs": 0,
+    "native_controls": 2,
+    "dynamorio_captures": 2,
+    "official_view_calls": 2,
+    "official_basic_count_calls": 2,
+    "gem5_o3_labels_reused": 17,
+    "gem5_atomic_tage_labels_reused": 2,
+    "new_analytical_points": 17,
+    "offline_fit_containers": 3,
+    "new_fits": 15,
+    "failed_setup_commands": [
+      "freeze_and_analyze_hpcg_grid",
+      "stage_isolated_hpcg_label_sets",
+      "verify_hpcg_experiment"
+    ],
+    "weight_checkpoint_writes": 0,
+    "new_software_builds": 0,
+    "new_download_bytes": 0,
+    "wall_time_limit_seconds": null,
+    "observed_capture_scratch_snapshot_high_bytes": 7368704,
+    "retained_before_manifest_allocated_bytes": 2576384,
+    "retention_cap_bytes": 6291456
+  },
+  "next_steps": [
+    "Use only archived non-HPCG queue-depth pairs at 4 and 56 entries to vary training coverage while holding all 16 HPCG labels out.",
+    "Score the same CPI, pair ordering and q4-to-q56 cycle changes against the fixed references."
+  ]
+}

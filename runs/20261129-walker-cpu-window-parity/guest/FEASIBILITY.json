@@ -1,0 +1,136 @@
+{
+  "full_two_step_scope": {
+    "rows": 3730,
+    "action_ready_events": [
+      1857,
+      3729
+    ]
+  },
+  "size": {
+    "method": "exact two-step recorded shapes and FP32 return sizes; native prefix ELF and substitute reply measured file bytes",
+    "two_step_npu_requests_by_operator_and_shape": [
+      {
+        "operator": "aten.addmm.default",
+        "shape": [
+          1,
+          256
+        ],
+        "count": 2,
+        "raw_bytes": 2048
+      },
+      {
+        "operator": "aten.addmm.default",
+        "shape": [
+          1,
+          512
+        ],
+        "count": 20,
+        "raw_bytes": 40960
+      },
+      {
+        "operator": "aten.addmm.default",
+        "shape": [
+          24,
+          12
+        ],
+        "count": 6,
+        "raw_bytes": 6912
+      },
+      {
+        "operator": "aten.addmm.default",
+        "shape": [
+          24,
+          512
+        ],
+        "count": 24,
+        "raw_bytes": 1179648
+      },
+      {
+        "operator": "aten.addmm.default",
+        "shape": [
+          512,
+          12
+        ],
+        "count": 12,
+        "raw_bytes": 294912
+      },
+      {
+        "operator": "aten.addmm.default",
+        "shape": [
+          512,
+          101
+        ],
+        "count": 36,
+        "raw_bytes": 7446528
+      },
+      {
+        "operator": "aten.addmm.default",
+        "shape": [
+          512,
+          512
+        ],
+        "count": 204,
+        "raw_bytes": 213909504
+      },
+      {
+        "operator": "aten.bmm.default",
+        "shape": [
+          5,
+          512,
+          101
+        ],
+        "count": 12,
+        "raw_bytes": 12410880
+      },
+      {
+        "operator": "aten.bmm.default",
+        "shape": [
+          5,
+          512,
+          512
+        ],
+        "count": 24,
+        "raw_bytes": 125829120
+      }
+    ],
+    "two_step_uncompressed_FP32_returns_bytes": 361120512,
+    "combined_frozen_ELF_and_mailbox_cap_bytes": 50331648,
+    "return_only_bytes_over_combined_caps": 7.1748199462890625,
+    "actual_prefix_ELF_bytes": 8425208,
+    "actual_prefix_mailbox_bytes": 3846528,
+    "two_step_raw_returns_if_streamed_still_bytes": 361120512,
+    "conclusion": "Straight uncompressed replay cannot fit the combined file caps even before code/weights. Not a bound on compressed data or an external service generating responses."
+  },
+  "wall": {
+    "host_budget_s": 296,
+    "measured": "SQ32 corrected checkpoint smoke e66\u201369 dispatch; LayerNorm + Mish one 24x512 pair, t view, dispatch descriptor; no host GEMM wait in group",
+    "workbegin_tick_ps": 627066500,
+    "workend_tick_ps": 1074498000,
+    "gem5_cycles": 894863,
+    "gem5_simulator_host_s": 4.130634163,
+    "equivalent_24x512_pair_elements_per_simulator_host_s": 2974.8458747737327,
+    "same_shape_full_pair_calls": 20,
+    "same_shape_calls_only_scaled_host_s": 82.61268326,
+    "512x512_pair_calls": 168,
+    "512x512_pair_elements": 44040192,
+    "512x512_pairs_only_required_elements_per_s_under_full_budget": 148784.43243243243,
+    "512x512_pairs_only_required_vs_measured_rate": 50.014165000648646,
+    "512x512_pairs_only_shape_scaled_host_s_at_measured_rate": 14804.192840192,
+    "all_paired_LN_Mish_elements": 44292608,
+    "all_mish_elements": 75749888,
+    "all_paired_LN_Mish_shape_scaled_host_s_at_measured_rate": 14889.04295029029,
+    "same_geometry_previous_pilot_group_s": 16.804007159,
+    "limits": "The comparable 24x512 measured pair includes metadata/dispatch; element scaling assumes same backend throughput and ignores size-dependent vectorization/cache/frequency, non-pair work, memory-service setup, and export. No SQ32 512-row pair or whole-window run completed. Large sensitivity gap is a feasibility warning, not a measured whole-window runtime, hard bound, or speedup."
+  },
+  "observed_development_outcome": {
+    "continuous_outer_marker_observed": false,
+    "cause": "CVTSI2SS(Vd,Ed) in gem5 x86 decoder ignores REX.W operand width; unrepaired use on Philox u32 aborts exponential log guard",
+    "separate_mechanism_smoke_pass": true,
+    "smoke_requests": [
+      65,
+      69
+    ],
+    "new_GPU_capture_exit": 1,
+    "new_GPU_capture_reason": "unsupported scalar dtype (int64); no second capture attempted or extra CUDA NPU return used"
+  }
+}

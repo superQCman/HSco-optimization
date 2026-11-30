@@ -1,0 +1,83 @@
+{
+  "wave_units": {
+    "550": [
+      1,
+      16,
+      256
+    ],
+    "551": [
+      1,
+      16,
+      512
+    ],
+    "552": [
+      1,
+      16,
+      518
+    ],
+    "553": [
+      8,
+      12,
+      512
+    ],
+    "554": [
+      8,
+      16,
+      512
+    ],
+    "555": [
+      8,
+      16,
+      518
+    ],
+    "556": [
+      16,
+      5,
+      512
+    ],
+    "557": [
+      16,
+      12,
+      512
+    ],
+    "558": [
+      16,
+      16,
+      512
+    ],
+    "559": [
+      16,
+      16,
+      518
+    ]
+  },
+  "whole_block_controls": {
+    "301": [
+      1,
+      128,
+      256,
+      1
+    ],
+    "304": [
+      24,
+      12,
+      512,
+      1
+    ]
+  },
+  "tail_bias_control": {
+    "id": 592,
+    "mnkb": [
+      7,
+      13,
+      16,
+      1
+    ]
+  },
+  "rtl_invocations_max": 2,
+  "wall_limit": null,
+  "scope": "Wave clear resets state, separate no-stall wave issue and output completion, then a single 16-wide in-order bias pass. Use measured independent wave edges and exact counts of valid outputs to compose shape service. Full-block batch runs independently.",
+  "frozen_parent": "45174209313433f186865b1cb0336377ac7b3dec0f2a2c6a8ef1806ef8eb1539",
+  "frozen_dma": "252e0c1ee460742fc69ac4af492f5bc5f6e26e8f1343a4eedd8ad492d8fa90d6",
+  "rtl_script_sha256": "aa8bd34e39d784f0631064d09baab8c632c99f5c168f6b826a2b5e2721a73555"
+}

@@ -1,0 +1,45 @@
+{
+  "scope": "Walker119 functional selection compatibility on actual source operands from logical steps 0 and 1; not a complete CPU rollout or CPU timing reference",
+  "api": "from walker_topk import topk; values, indices = topk(args, kwargs)",
+  "supported": {
+    "schema": "aten.topk.default",
+    "device": "cpu",
+    "dtype": "float32",
+    "shape": [512],
+    "k": 64,
+    "dim": [0, -1],
+    "options": "largest and sorted booleans; the Walker trace uses both defaults True",
+    "outputs": "new contiguous CPU values float32 and indices int64, shape [64]"
+  },
+  "capture": {
+    "image_id": "sha256:aae95547d2441094f229c6c981cbcd506d1695b7c53dc7d394bbb0e5d4961879",
+    "torch": "2.7.1+cu128",
+    "torch_git_version": "e2d141dbde55c2a4370fac5165b0561b6af4798b",
+    "gpu": "local H100 PCIe device 1, one idle slot",
+    "cpu": 27,
+    "wall_s": 11.09,
+    "method": "One bounded offline source launch, same model/checkpoint/config and capture machinery as the admission coverage diagnostic. Clones source inputs before the target call, runs CUDA unchanged, records reference and ordinary native CPU outputs without feeding either CPU path to the source. Verifies the original differential record for each of the 12 topk events and the exact two-step source rollout/controller/operator fingerprints.",
+    "paths": ["raw/source_parity.json", "raw/topk_raw.npz", "raw/cases.json", "raw/kernels.json", "raw/input_hashes.txt"]
+  },
+  "upstream_policy": {
+    "commit": "e2d141dbde55c2a4370fac5165b0561b6af4798b",
+    "dispatch": "source/TensorTopK.cpp/TensorTopK.cpp:36-81 (no full sort of 512 scores; gather plus in-place output sort when requested)",
+    "selection": "source/TensorTopK.cu/TensorTopK.cu:78-176,761-812 and source/SortingRadixSelect.cuh/SortingRadixSelect.cuh:12-37 (single-block radix selection and ordered gather; by ascending input index take all strict winners, then the first needed cutoff ties)",
+    "sorted_result": "Actual pinned CUDA kernel activity on event 425 input is sbtopk::gatherTopK<float,...> then radixSortKVInPlace<-2,-1,32,4,float,...>. source/Sort.cu/Sort.cu:181-276,364-382 and source/SortUtils.cuh/SortUtils.cuh:279-339 show the CUB BlockRadixSort route. Bitonic is for <=32 selected outputs, not this case; an optional warp-merge branch in upstream source is not the profiled wheel route.",
+    "stable_sort_contract": "The local CUDA 12.8 CUB block_radix_sort.cuh:82-131 documents stability, signed-zero equivalence, and NaN payload sort by transformed bit representation. CUDA selection's separate float-key transform treats signed zeros distinctly and coalesces NaN keys. The implementation separates the two stages accordingly and was tested against pinned device outputs.",
+    "cub_local_header_sha256": "61280c72c9e68303c110907e8a85dec81f4b40eb77ea0c9fa70d7ed8e0c7cce1"
+  },
+  "verification": {
+    "path": "checks/checks.json",
+    "wall_s": 4.44,
+    "comparison": "CPU-only on archived input bytes; compare each values/indices result byte for byte, verify value/index relation, metadata, input unchanged and original admission hashes.",
+    "walker119": "Adapter 12/12 exact, six checks each on steps 0 and 1; native CPU 11/12 exact. Event 425 was an internal selected tie, not a cutoff tie: source and adapter return [143,279] at positions [50,51], ordinary CPU returns [279,143], scores are bit-identical 0x43351841.",
+    "independent": "28/28 exact. Seven independent fixed-seed patterns x four largest/sorted flag pairs, including all equal, competing cutoff ties, internal ties, exact one-ULP separations, adjacent ULPs mixed with cutoff ties, signed zeros/infinities, and NaN payloads. Each GPU probe was independently executed twice and checked bitwise.",
+    "integration_abi": "A TorchDispatchMode CPU test routes an actual Walker input through the adapter, using a strided nonzero-offset view and keyword arguments; exact outputs. Also exact with all arguments passed as kwargs. No reference files, event IDs, or device runtime needed by walker_topk.py."
+  },
+  "limitations": [
+    "Parity with this specific wheel/kernel path and shape, not a claim of portable torch.topk tie semantics. k other than 64, dtype other than FP32, multiple slices, other axes, and aten.topk.values/out are outside this API.",
+    "The adapter uses CPU partition and stable sorting rather than mirroring the GPU schedule; do not use these wall timings as target cycles or claim full-window parity from isolated operands.",
+    "No new target capture, no gem5, and no changes to earlier runs or Walker151. Live CPU window integration belongs to the coordinator."
+  ]
+}

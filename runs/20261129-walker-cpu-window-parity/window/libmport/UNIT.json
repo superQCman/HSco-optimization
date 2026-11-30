@@ -1,0 +1,46 @@
+{
+  "independent_rng_seed": 381217,
+  "n_old_bitmatch_new_bitmatch": [
+    143336,
+    29836,
+    33201
+  ],
+  "max_abs_old_new": [
+    2.2649765014648438e-06,
+    1.2218952178955078e-06
+  ],
+  "synthetic_math": [
+    {
+      "mode": 0,
+      "n": 131072,
+      "native_exact": 91436,
+      "port_exact": 94822,
+      "native_mae": 2.1457900655141512e-06,
+      "port_mae": 1.9297613214090334e-06
+    },
+    {
+      "mode": 1,
+      "n": 131072,
+      "native_exact": 120281,
+      "port_exact": 131072,
+      "native_mae": 6.330880708560471e-09,
+      "port_mae": 0.0
+    },
+    {
+      "mode": 2,
+      "n": 131072,
+      "native_exact": 110944,
+      "port_exact": 126311,
+      "native_mae": 6.456055245962489e-09,
+      "port_mae": 2.2091626306064427e-09
+    },
+    {
+      "mode": 3,
+      "n": 131072,
+      "native_exact": 93795,
+      "port_exact": 112554,
+      "native_mae": 8.75173703299148e-09,
+      "port_mae": 3.6683095692990886e-09
+    }
+  ]
+}

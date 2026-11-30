@@ -1,0 +1,187 @@
+{
+  "schema_version": "1.0",
+  "phase": "P4",
+  "run_id": "20261127-wm-chiplet-p4-baselines",
+  "status": "partial",
+  "scope": "Open baselines and one real TD-MPC2+AdaReP count-only NPU fragment",
+  "gates": [
+    {
+      "id": "A19",
+      "result": "pass",
+      "limitation": "Fragment selection and mappings frozen before model runs; no holdout timing used.",
+      "evidence": [
+        {
+          "path": "configs/BASELINE_CASES.json",
+          "sha256": "e9b9899b1b90a71199538e98a473886c711218b1f835a0b0b71ff13f07eb8717",
+          "description": "Frozen inputs and expected quantities"
+        },
+        {
+          "path": "configs/REAL_FRAGMENTS.json",
+          "sha256": "f8012e0837c0496bc7985d96c1798aae28b6c1e2131ece9ddfecf24472d13d5d",
+          "description": "Selected Walker steps, candidate A and archived physical requests"
+        }
+      ]
+    },
+    {
+      "id": "A20",
+      "result": "pass",
+      "limitation": "Support ends at this analytical count example. Physical timings and PPA stay null.",
+      "evidence": [
+        {
+          "path": "derived/npu_fragment_comparison.json",
+          "sha256": "369ab8d4207456e78e6a9647ced5336712dbd01434bc3e413eb2c63377812202",
+          "description": "Same-trace operation and byte count comparison"
+        }
+      ]
+    },
+    {
+      "id": "A21",
+      "result": "blocked",
+      "limitation": "Reproduction and count alignment supply no independent target physical time.",
+      "evidence": [
+        {
+          "path": "derived/sparseloop_comparison.json",
+          "sha256": "c7e834fb2f36587d5c9ed4f8ed170b01110ee491272878c15667af27a5aba810",
+          "description": "MICRO22 reference and native run counts"
+        },
+        {
+          "path": "derived/npu_fragment_comparison.json",
+          "sha256": "369ab8d4207456e78e6a9647ced5336712dbd01434bc3e413eb2c63377812202",
+          "description": "Same-trace operation and byte count comparison"
+        },
+        {
+          "path": "raw/P4/gem5_build_isolated.log",
+          "sha256": "a85771e04d449da5bd4c2a41a377d885d00163e82e396083e98a5c2647ce644e",
+          "description": "Native gem5 build stopped inside scope"
+        }
+      ]
+    },
+    {
+      "id": "P4_SPARSELOOP_AUTHOR",
+      "result": "pass",
+      "limitation": "One fixed Table 7 author case and archived ERT/ART.",
+      "evidence": [
+        {
+          "path": "configs/BASELINE_CASES.json",
+          "sha256": "e9b9899b1b90a71199538e98a473886c711218b1f835a0b0b71ff13f07eb8717",
+          "description": "Frozen inputs and expected quantities"
+        },
+        {
+          "path": "derived/sparseloop_comparison.json",
+          "sha256": "c7e834fb2f36587d5c9ed4f8ed170b01110ee491272878c15667af27a5aba810",
+          "description": "MICRO22 reference and native run counts"
+        }
+      ]
+    },
+    {
+      "id": "P4_NPU_REAL_COUNTS",
+      "result": "pass",
+      "limitation": "FP32 word counts for the pure GEMM tail. Bias bytes are a separate archived transfer.",
+      "evidence": [
+        {
+          "path": "configs/REAL_FRAGMENTS.json",
+          "sha256": "f8012e0837c0496bc7985d96c1798aae28b6c1e2131ece9ddfecf24472d13d5d",
+          "description": "Selected Walker steps, candidate A and archived physical requests"
+        },
+        {
+          "path": "derived/npu_fragment_comparison.json",
+          "sha256": "369ab8d4207456e78e6a9647ced5336712dbd01434bc3e413eb2c63377812202",
+          "description": "Same-trace operation and byte count comparison"
+        }
+      ]
+    },
+    {
+      "id": "P4_GEM5_X86_O3_SMOKE",
+      "result": "not_run",
+      "limitation": "No generated executable within the bounded build queue.",
+      "evidence": [
+        {
+          "path": "raw/P4/gem5_build_isolated.log",
+          "sha256": "a85771e04d449da5bd4c2a41a377d885d00163e82e396083e98a5c2647ce644e",
+          "description": "Native gem5 build stopped inside scope"
+        },
+        {
+          "path": "derived/BUDGET_USED.json",
+          "sha256": "2dbb6056c771a209f391db5acc5a3f01cceca903bfee12805090be5467ff6f16",
+          "description": "Measured budget and known upper bounds"
+        }
+      ]
+    },
+    {
+      "id": "P4_CPU_REAL_LAYER_NORM",
+      "result": "blocked",
+      "limitation": "Reference library identified, actual target execution unavailable.",
+      "evidence": [
+        {
+          "path": "configs/REAL_FRAGMENTS.json",
+          "sha256": "f8012e0837c0496bc7985d96c1798aae28b6c1e2131ece9ddfecf24472d13d5d",
+          "description": "Selected Walker steps, candidate A and archived physical requests"
+        },
+        {
+          "path": "raw/P4/cpu_layernorm_library.log",
+          "sha256": "deb52178afd1d92f121c300428f6ec2fd40aa8d4c2755bacb6bdf367436541e8",
+          "description": "Prior image's local CPU library identity"
+        }
+      ]
+    },
+    {
+      "id": "P4_WHOLE_TRACE",
+      "result": "not_run",
+      "limitation": "P3 observations remain uncalibrated.",
+      "evidence": [
+        {
+          "path": "derived/npu_fragment_comparison.json",
+          "sha256": "369ab8d4207456e78e6a9647ced5336712dbd01434bc3e413eb2c63377812202",
+          "description": "Same-trace operation and byte count comparison"
+        },
+        {
+          "path": "derived/BUDGET_USED.json",
+          "sha256": "2dbb6056c771a209f391db5acc5a3f01cceca903bfee12805090be5467ff6f16",
+          "description": "Measured budget and known upper bounds"
+        }
+      ]
+    }
+  ],
+  "science_claims": [
+    {
+      "claim": "Same author Table 7 case matches archived cycles and counts.",
+      "status": "supported",
+      "evidence_ids": [
+        "P4_SPARSELOOP_AUTHOR"
+      ]
+    },
+    {
+      "claim": "One real Walker GEMM tail maps to the expected MAC count and scalar data traffic.",
+      "status": "supported",
+      "evidence_ids": [
+        "P4_NPU_REAL_COUNTS"
+      ]
+    },
+    {
+      "claim": "Target cycles and A/B selection are independently validated.",
+      "status": "inconclusive",
+      "evidence_ids": [
+        "A21",
+        "P4_WHOLE_TRACE"
+      ]
+    }
+  ],
+  "blockers": [
+    "CPU simulation queue stopped on its frozen build budget with no usable gem5.fast. Keep build products for an incremental run in a later frozen queue.",
+    "Exact target LayerNorm instruction path remains unverified. PyTorch library fingerprint and host AVX512 capability alone do not establish that path.",
+    "The Concorde author implementation and its matching training reference are still unverified.",
+    "No matched FP32 output-stationary cycle reference for array fills/drains, SRAM port stalls or DMA/D2D/DRAM service.",
+    "No PPA or end-to-end target reference. No cost or candidate-score promotion."
+  ],
+  "costs": {
+    "wall_time_s": 1717.0,
+    "architectural_runs": 0,
+    "rtl_runs": 0,
+    "synthesis_runs": 0,
+    "compute": "derived/BUDGET_USED.json"
+  },
+  "next_steps": [
+    "In a new frozen CPU queue resume the existing pinned build, run the cached single-core smoke, then check the matched FP32 LayerNorm instructions.",
+    "Choose a matching independent FP32 output-stationary NPU+DMA timing reference and pair event 85 with its accept/complete and stall signals."
+  ]
+}

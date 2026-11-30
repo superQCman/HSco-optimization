@@ -1,0 +1,30 @@
+{
+  "cases": [
+    "A",
+    "B"
+  ],
+  "maximum_replay_jobs": 2,
+  "wall_limit": null,
+  "retained_bytes": 268435456,
+  "scratch_bytes": 1073741824,
+  "pin_sha256": {
+    "runs/20261128-wm-chiplet-p4-npu-sparseloop/derived/SERVICE_ADMISSION.json": "aa44315b06c6d04422dad2ae8bf6772d570662ebd482bb112d5a3378fbf216b7",
+    "runs/20261128-wm-chiplet-p4-npu-sparseloop/derived/FROZEN_DMA_FORECAST.json": "252e0c1ee460742fc69ac4af492f5bc5f6e26e8f1343a4eedd8ad492d8fa90d6",
+    "runs/20261128-wm-chiplet-p4-npu-sparseloop/derived/RTL_SERVICE_ERRORS.csv": "de9ee7ca3811358cb20ef843129c935d63d019fc34574d7243b45a1fb153b5da",
+    "runs/20261128-wm-chiplet-p4-npu-sparseloop/tools/score_rtl.py": "7a0d8a6cdb63fc644fa5fda21db81e26a953ffe62b332c243f20291bb2254b7a",
+    "runs/20261128-wm-chiplet-p4-npu-sparseloop/tools/freeze_rtl_trials.py": "a98366d953ec6aa4e3fa8ddb4a0dc04b30aa9d4f05a61d1b125224a207cff98b",
+    "runs/20261128-wm-chiplet-p4-npu-sparseloop/tools/replay_local_services.py": "e7ed0d8258938cb4aa6f88b04377c7fd7cb1bf87a0a665ae2d4d230cdfcf244c",
+    "runs/20261128-wm-chiplet-p4-npu-sparseloop/model_snapshot/cpu_cost.py": "ded860e32b168d0749d14d52f4ba7c3e1a4be754f34508f0a2bc7f0603579638",
+    "runs/20261128-wm-chiplet-p4-npu-sparseloop/model_snapshot/evaluate.py": "8cc82bcb5d21cac60cbba79e4269218f9f384d0d5ab618b9050e7c3f623c71c8",
+    "runs/20261128-wm-chiplet-p4-npu-sparseloop/model_snapshot/event_queue.py": "f5dd2f24fcdfc7cd4cd05cf46b8c8babdd80e5a72aff9d851283131e7819885b",
+    "runs/20261128-wm-chiplet-p4-npu-sparseloop/model_snapshot/mapping.py": "0effe8bef8a76b3402c3617a4956d70c055456dcc31b22d7cd2c5f2fb7d79a44",
+    "runs/20261127-wm-chiplet-p3-replay/configs/request_A.json": "ba8e90768c3d7199b3cde7ca2343fd801ac9069ea4cc43dc9a9efd7db455af03",
+    "runs/20261127-wm-chiplet-p3-replay/configs/effective_A.json": "a570acd3859a7f78b07f8b0f6e1f97575e1c647b5e00c7583766731c4a529a95",
+    "runs/20261127-wm-chiplet-p3-replay/workloads/tdmpc2_adarep/logical_ir.json": "1fab0d1180d154d364b3db59b7cad015b62e040ec01bf3e4c6018ba9b4eeb938",
+    "runs/20261127-wm-chiplet-p3-replay/raw/P2/td_capture/equivalence.json": "00d05c0be57b7d62257a98f0dd900a7174a5a099770dd3467313eb00f0c38a2e",
+    "runs/20261127-wm-chiplet-p3-replay/configs/request_B.json": "698edc3126cde1ab0617f6396b0a38e151453425231d75ba0f1c259df974cea9",
+    "runs/20261127-wm-chiplet-p3-replay/configs/effective_B.json": "75eed9ad047b85b6c984def03e417f0b5ae21c49f7652926f57bdd4d68c9f919"
+  },
+  "replace_only": "Compute and local DMA service durations for keys admitted by fixed local RTL check. Same qualified IR, legal mapping and op ordering. Use original scheduler to recompute release, overlap and contention.",
+  "pair_claim": "Conditional ordering at frozen P3 target frequencies, CPU and remote memory parameters. Complete target accuracy awaits independent full-window reference."
+}

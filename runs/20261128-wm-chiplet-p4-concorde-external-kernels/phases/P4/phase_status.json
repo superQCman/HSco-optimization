@@ -1,0 +1,73 @@
+{
+  "schema_version": "1.0",
+  "phase": "P4",
+  "run_id": "20261128-wm-chiplet-p4-concorde-external-kernels",
+  "status": "partial",
+  "scope": "Two previously uncalibrated Embench kernels",
+  "gates": [
+    {
+      "id": "INDEPENDENT_SCORE_FROM_RAW_CYCLES",
+      "result": "pass",
+      "evidence": [
+        {
+          "path": "derived/scores.json",
+          "description": "scores.json",
+          "sha256": "f7dec74374ee926e3fff48e52e48acad6a3c7be92263ad0b625e74f5f3914d8e"
+        },
+        {
+          "path": "derived/structural_limit.json",
+          "description": "structural_limit.json",
+          "sha256": "7780ddf02a764a452cbe39a8ae9db5e8913d4c244e4bff8e71f571b25f95e0e3"
+        },
+        {
+          "path": "derived/functional_microop_verification.json",
+          "description": "functional_microop_verification.json",
+          "sha256": "66b989f7b54a43e84c3525d4560b84f03f45bcdf88d4b14d44094b29abbb9c37"
+        }
+      ]
+    },
+    {
+      "id": "FIVE_PERCENT_ON_THIS_HOLDOUT",
+      "result": "fail",
+      "evidence": [
+        {
+          "path": "derived/scores.json",
+          "description": "scores.json",
+          "sha256": "f7dec74374ee926e3fff48e52e48acad6a3c7be92263ad0b625e74f5f3914d8e"
+        }
+      ]
+    }
+  ],
+  "science_claims": [
+    {
+      "claim": "The prespecified primary result is reproducible from stored predictions and reference cycles.",
+      "status": "supported",
+      "evidence_ids": [
+        "INDEPENDENT_SCORE_FROM_RAW_CYCLES"
+      ]
+    }
+  ],
+  "blockers": [
+    "Cross-workload CPI MAPE exceeds five percent. The original author artifacts and private reference platform are unavailable."
+  ],
+  "costs": {
+    "recorded_finished_jobs": 19,
+    "failed_jobs": [
+      "attribute_external_residual"
+    ],
+    "top_level_job_wall_s": 108.197128,
+    "simulation_command_wall_s": 24.321177999999996,
+    "scratch_remaining": 4096,
+    "allocated_at_audit": 2084864,
+    "manifest_excludes_itself": true,
+    "wall_time_s": 108.197128,
+    "architectural_runs": 10,
+    "rtl_runs": 0,
+    "synthesis_runs": 0,
+    "wall_clock_limit": null,
+    "retained_cap_bytes": 12582912
+  },
+  "next_steps": [
+    "Check uop-level dependencies, execution-port demand and ROB pressure in the public CPU before a new independent evaluation."
+  ]
+}

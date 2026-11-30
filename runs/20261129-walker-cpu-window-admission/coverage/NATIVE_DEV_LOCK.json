@@ -1,0 +1,10 @@
+{
+  "stage":"development capability gate only; not the held-out experiment",
+  "seed":119, "steps_from_reset":2, "profile":"A common tiled FP32, single native CPU thread",
+  "comparison":"Teacher-forced differential per CPU ATen invocation. Clone exact input storage on CPU before any in-place change, preserving offsets, strides, and intra-op aliasing. Never return CPU probe values to the GPU reference. Exclude NPU GEMM. Explicitly report allocation-only undefined data. No CPU simulation or cycle claims from native checks.",
+  "output_criteria":{"int_bool":"exact", "float":"rtol=1e-4 atol=1e-4; equal NaNs, infinities by sign; report bitwise separately", "structural":"same result arity, dtype, shape, stride, offset and input/output alias relations", "source":"exact archived reasons, rollout, controller states, operator sequence and fingerprints"},
+  "cpu_rng":"independent CPU engine initialized from same seed and advanced across random calls; save and restore global CPU source state. Not an emulation of CUDA RNG.",
+  "startup_limit":1, "timeout_s":600, "cpu":28, "threads":1, "gpu_slots":1, "mem_gib":8, "max_artifact_mib":100, "network":false,
+  "stop":"on reference mismatch, timeout or resource failure, keep partial diagnostics and do not admit the blind queue; no retries for better scores",
+  "targets_started":0
+}

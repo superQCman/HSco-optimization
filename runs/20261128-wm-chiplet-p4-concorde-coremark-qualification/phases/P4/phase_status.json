@@ -1,0 +1,178 @@
+{
+  "schema_version": "1.0",
+  "phase": "P4",
+  "run_id": "20261128-wm-chiplet-p4-concorde-coremark-qualification",
+  "status": "partial",
+  "scope": "One complete public CoreMark iteration, a full functional and native-memory check, and six predeclared timing configurations.",
+  "gates": [
+    {
+      "id": "COMPLETE_COREMARK_TRACE",
+      "result": "pass",
+      "evidence": [
+        {
+          "path": "derived/complete_trace_proof.json",
+          "sha256": "0497350734a5bf11f3111881c16c2752e8a170bb6a82aeb30b1b12d4e8ed903e",
+          "description": "complete_trace_proof.json"
+        },
+        {
+          "path": "derived/qemu_roi_proof.json",
+          "sha256": "db144c60d122978b64150e141fa69642ce436ab715998fe06885ec6387e1f8fc",
+          "description": "qemu_roi_proof.json"
+        }
+      ],
+      "limitation": "Qualified by a read of the already-converted native binary archive after the original rendered-view command failed."
+    },
+    {
+      "id": "UNCHANGED_CONCORDE_RESOURCE_FORMULAS",
+      "result": "pass",
+      "evidence": [
+        {
+          "path": "derived/analytical_resource_proof.json",
+          "sha256": "794f76bcccc23f52ffbdc1e3cff6f39742d6b1b6149d189afd4ddaab352420ca",
+          "description": "analytical_resource_proof.json"
+        }
+      ]
+    },
+    {
+      "id": "FROZEN_HEAD_PARITY_AND_NO_NEW_LABELS",
+      "result": "pass",
+      "evidence": [
+        {
+          "path": "derived/prediction_seal.json",
+          "sha256": "02a481d2f906badc65a57d0da860c4d8b9fc3ca280ef061349563d536e20c593",
+          "description": "prediction_seal.json"
+        }
+      ]
+    },
+    {
+      "id": "SIX_INDEPENDENT_O3_REFERENCES_AND_SCORING",
+      "result": "pass",
+      "evidence": [
+        {
+          "path": "derived/o3_replay_proof.json",
+          "sha256": "be96651a1cd7b505dbcaf378f2f699654987bce99fe9a680de56a03729baa313",
+          "description": "o3_replay_proof.json"
+        },
+        {
+          "path": "derived/verification.json",
+          "sha256": "4e79637b410fa064e566044afcfc2c18d34ece2b043a27f5500d59ec76f4be22",
+          "description": "verification.json"
+        }
+      ]
+    },
+    {
+      "id": "MATCHED_WINDOWS_ACCOUNT_FOR_PAIR_CYCLE_DELTAS",
+      "result": "pass",
+      "evidence": [
+        {
+          "path": "derived/coremark_window_pair_residuals.json.gz",
+          "sha256": "30e29e50339b517a3a4bcb16f7b432c0af5658b2b509187122e8167144a3d373",
+          "description": "coremark_window_pair_residuals.json.gz"
+        }
+      ]
+    },
+    {
+      "id": "PAPER_CPI_ERROR_MAGNITUDE_ON_FULL_COREMARK",
+      "result": "fail",
+      "evidence": [
+        {
+          "path": "derived/coremark_holdout_summary.json",
+          "sha256": "d22a12fe12fa7437ae77d4b484b0dd2edad06cd9a6579ba4b1ab41d02be1d145",
+          "description": "coremark_holdout_summary.json"
+        }
+      ],
+      "limitation": "A descriptive comparison with the paper's pooled 2.03% figure on a different test population."
+    },
+    {
+      "id": "ORIGINAL_AUTHOR_ARTIFACT_AND_ORACLE",
+      "result": "blocked",
+      "evidence": [
+        {
+          "path": "REPRODUCTION_AUDIT.md",
+          "sha256": "7b117e97e1437bdd19b225f896368de7de03193a9d276b2caa7bfd23d74130c2",
+          "description": "REPRODUCTION_AUDIT.md"
+        }
+      ],
+      "limitation": "Author implementation, model weights, trace labels, and private timing simulator are unavailable from verified artifacts."
+    }
+  ],
+  "science_claims": [
+    {
+      "claim": "Full-region native and O3 PC sequences match and all workload CRCs agree.",
+      "status": "supported",
+      "evidence_ids": [
+        "COMPLETE_COREMARK_TRACE",
+        "SIX_INDEPENDENT_O3_REFERENCES_AND_SCORING"
+      ]
+    },
+    {
+      "claim": "At least one variant has average CPI error no greater than the paper's pooled 2.03% on these six cases.",
+      "status": "contradicted",
+      "evidence_ids": [
+        "PAPER_CPI_ERROR_MAGNITUDE_ON_FULL_COREMARK"
+      ]
+    }
+  ],
+  "blockers": [
+    "Author implementation, model weights, trace labels, and private timing simulator are unavailable from verified artifacts.",
+    "Six full-CoreMark x86 points do not provide the original random-microarchitecture, N1/TAO, or large-scale speed comparisons."
+  ],
+  "costs": {
+    "commands_logged": 20,
+    "wall_time_s": 518.8359790000001,
+    "architectural_runs": 6,
+    "total_o3_subcommand_wall_seconds": 110.18141299999999,
+    "top_level_command_wall_seconds": {
+      "analyze_complete_coremark": 221.068896,
+      "audit_retained_canonical_member": 14.641788,
+      "capture_complete_native_binary": 0.819824,
+      "capture_complete_qemu_exec": 2.930397,
+      "localize_coremark_window_deltas": 1.83873,
+      "localize_coremark_window_deltas_checked_lengths": 7.200613,
+      "qualify_complete_coremark_trace": 0.440062,
+      "reconstruct_frozen_coremark_models": 147.579058,
+      "replay_six_coremark_o3": 118.591055,
+      "score_full_coremark_holdout": 0.468452,
+      "seal_predictions_before_coremark_o3": 0.24448,
+      "stage_existing_coremark_model_inputs": 0.186579,
+      "verify_coremark_outputs": 0.39845,
+      "verify_independent_qemu_coremark": 2.427595
+    },
+    "original_text_view_failed_attempts": 1,
+    "recorded_failures": {
+      "qualify_complete_coremark_trace": 1,
+      "localize_coremark_window_deltas": 1
+    },
+    "native_captures": 1,
+    "qemu_captures": 1,
+    "native_analysis_launcher_calls": 2,
+    "postprocessed_canonical_archive_audits": 1,
+    "native_fetched": 410438,
+    "native_read_and_write_references": 93989,
+    "native_archive_bytes": 275773,
+    "qemu_archive_bytes": 645112,
+    "qemu_precompression_bytes": 35441016,
+    "normalized_trace_bytes": 386414,
+    "new_o3_runs": 6,
+    "fixed_analytical_cases": 6,
+    "offline_head_reconstructions": 9,
+    "offline_container_invocations": 1,
+    "new_atomic_runs": 0,
+    "reused_atomic_tage_runs": 1,
+    "new_compiler_runs": 0,
+    "rtl_runs": 0,
+    "synthesis_runs": 0,
+    "new_checkpoint_files": 0,
+    "new_download_bytes": 0,
+    "storage_ceiling_bytes": 16777216,
+    "scratch_ceiling_bytes": 50331648,
+    "highest_observed_scratch_bytes": 8818688,
+    "max_actual_gem5_probe_records": 687251,
+    "retained_allocated_bytes_before_metadata": 6553600,
+    "wall_time_limit_seconds": null
+  },
+  "next_steps": [
+    "Use the localized commit windows to distinguish load-to-use timing, rename queue pressure, and missing interactions.",
+    "Preserve a separate untouched public validation group for transfer. Keep CPU DSE findings provisional until both CPI magnitude and configuration differences are verified."
+  ]
+}

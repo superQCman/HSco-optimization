@@ -1,0 +1,17 @@
+capability,status,actual_observation,raw_evidence,scope_or_gap
+workspace_git_commit_and_dirty_patch,blocked,Root .git is empty and rev-parse failed,raw/P0/git_baseline.log;raw/P0/target_archive_scope.log,Vendor source commits are manifest pins and exact bytes are pinned separately
+x86_host,verified,Intel Xeon Platinum 8160 on x86_64,raw/P0/host_audit.log,Host evidence only
+local_H100_reference,verified,Direct driver access and a pinned isolated one-GPU container completed a model action,raw/P0/direct_gpu_probe.log;raw/P0/td_gpu_one_action.log,Reference CUDA only
+TD-MPC2_checkpoint,verified,All three author weight SHA-256 values match and Walker strictly loads,raw/P0/td_source_historical_hash.log;raw/P0/td_gpu_one_action.log,Only Walker executed in this run
+TD-MPC2_plus_AdaReP_implementation,verified,Actual Walker reset action and MuJoCo step with local paper reproduction,raw/P0/td_gpu_one_action.log,Larger coverage is P2
+Cosmos_Predict2.5_offline_baseline,verified,"Historical official standalone produced two validated 93-frame videos, local diffusion/VAE paths resolve",raw/P0/cross_model_asset_checks.log;raw/P0/local_asset_targets.log,Historical evidence only and requested 77 frames were not returned
+Cosmos_plus_WorldCache,present_unverified,WorldCache tree and advertised Cosmos implementation exist but standalone smoke had cache_seen=false,raw/P0/adapter_source_details.log;raw/P0/cosmos_particle_provenance.log,Pinned pair and real reuse need a matched run
+WorldParticle,present_unverified,Author source and fancy_fluid checkpoint and NPZ paths present with archived H100 native rollout,raw/P0/cross_model_asset_checks.log;raw/P0/particle_artifacts.log,Historical evidence only in this phase
+target_CPU_ISA_timed_backend,missing,No Sniper or gem5 entrypoint in inspected tools/code/archive,raw/P0/host_audit.log;raw/P0/backend_inventory.log,Host CPU timings are unavailable as target timing evidence
+NPU_detailed_backend,missing,No existing target NPU cycle simulator or Tile kernel backend found,raw/P0/backend_inventory.log;raw/P0/target_archive_scope.log,H100 proxy source is GPU-specific
+chiplet_NoC_D2D_DRAM_cosimulation,missing,No existing coupled network/DRAM simulator or callback integration found,raw/P0/backend_inventory.log;raw/P0/target_archive_scope.log,No existing check that tiling/links feed target execution
+target_RTL_and_testbench,missing,No relevant Verilog/SystemVerilog/VHDL and no simulators discovered in local executable probes,raw/P0/backend_inventory.log;raw/P0/host_audit.log,RTL not run
+synthesis_library_and_PPA,missing,No project Liberty/SDC or authorized matching synthesis runtime discovered,raw/P0/backend_inventory.log;raw/P0/host_audit.log,Area energy power timing feasibility unknown
+P3_conditional_event_replay,verified,"Two same-input candidates with independently checked storage MACs resources and exact clock conversions",raw/P3/verify_event_streams.log;derived/PAIR_COMPARISON.json,Uncalibrated conditional schedule only
+P3_tiled_FP32_functional_GEMM,verified,"Per-GEMM comparison passes for both tilings on GPU functional reference",raw/P3/tiled_reference/equivalence.json,Physical NPU and CPU fallback not run
+P3_full_trace_reuse,blocked,"Paired closed-loop reference violates the frozen output tolerance; branch/plan differ at steps 14-15",raw/P3/tiled_reference/equivalence.json,Target score null for both candidates

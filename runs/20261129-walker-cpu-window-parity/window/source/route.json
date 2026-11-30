@@ -1,0 +1,90 @@
+{
+  "kind": "source",
+  "by_step_route": [
+    [
+      0,
+      "cpu",
+      1675
+    ],
+    [
+      0,
+      "npu",
+      170
+    ],
+    [
+      1,
+      "cpu",
+      1687
+    ],
+    [
+      1,
+      "npu",
+      170
+    ]
+  ],
+  "npu": {
+    "gemm_comparisons": 340,
+    "macro_block_count": 11370,
+    "arithmetic_subtile_count": 11370,
+    "gemms_out_of_tolerance": {},
+    "max_gemm_abs_diff": 0.0001220703125,
+    "reference_fallback_calls": {
+      "aten._to_copy.default": 5,
+      "aten.unsqueeze.default": 70,
+      "aten.t.default": 304,
+      "aten.native_layer_norm.default": 274,
+      "aten.mish.default": 226,
+      "aten.view.default": 252,
+      "aten._softmax.default": 98,
+      "aten.empty.memory_format": 4,
+      "aten.repeat.default": 4,
+      "aten.split.Tensor": 18,
+      "aten.mul.Tensor": 374,
+      "aten.tanh.default": 54,
+      "aten.add.Tensor": 239,
+      "aten.randn_like.default": 18,
+      "aten.pow.Tensor_Scalar": 48,
+      "aten.sub.Tensor": 128,
+      "aten.sum.dim_IntList": 156,
+      "aten.exp.default": 78,
+      "aten.rsub.Scalar": 66,
+      "aten.relu.default": 18,
+      "aten.log.default": 22,
+      "aten.div.Tensor": 69,
+      "aten.neg.default": 38,
+      "aten.lift_fresh.default": 18,
+      "aten.select.int": 88,
+      "aten.copy_.default": 23,
+      "aten.cat.default": 96,
+      "aten.zeros.default": 14,
+      "aten.full.default": 2,
+      "aten.slice.Tensor": 56,
+      "aten.randn.default": 14,
+      "aten.clamp.default": 26,
+      "aten.linspace.default": 48,
+      "aten.sign.default": 48,
+      "aten.abs.default": 48,
+      "aten.transpose.int": 48,
+      "aten.expand.default": 72,
+      "aten._unsafe_view.default": 36,
+      "aten.mul.Scalar": 36,
+      "aten.randperm.default": 12,
+      "aten.index.Tensor": 36,
+      "aten.nan_to_num.default": 12,
+      "aten.squeeze.dim": 16,
+      "aten.topk.default": 12,
+      "aten.max.dim": 12,
+      "aten.sqrt.default": 12,
+      "aten.empty_like.default": 2,
+      "aten.exponential_.default": 2,
+      "aten.argmax.default": 2,
+      "aten.index_select.default": 2,
+      "aten.unbind.int": 2,
+      "aten.linalg_vector_norm.default": 3,
+      "aten.stack.default": 1
+    }
+  },
+  "final_cpu_sampler_offset": null,
+  "no_oracle_cpu_outputs": true,
+  "timing_scope": "native functional bridge only, cannot serve as gem5 timing or speedup"
+}

@@ -1,0 +1,36 @@
+{
+  "queue": "local backend audit and bounded acquisition only",
+  "goal": "Reuse an independent cycle reference for an output-stationary FP32 NPU fragment with two DMA operations",
+  "wall_limit": null,
+  "retained_bytes": 268435456,
+  "scratch_bytes": 1073741824,
+  "gpu_jobs_in_acquisition": 0,
+  "global_install": false,
+  "caps": {
+    "maximum_downloads": 4,
+    "per_archive_bytes": 8388608,
+    "extracted_sources_bytes": 67108864
+  },
+  "artifacts": [
+    {
+      "name": "iverilog",
+      "license": "GPL-2.0",
+      "version": "10.3-1build1",
+      "url": "https://mirrors.tuna.tsinghua.edu.cn/ubuntu/pool/universe/i/iverilog/iverilog_10.3-1build1_amd64.deb",
+      "sha256": "b609858c6338f6ef459d5599f0ded8088b517901c093204d32105814661767af"
+    },
+    {
+      "name": "HardFloat",
+      "license": "BSD-3-Clause",
+      "version": "Release 1",
+      "url": "https://www.jhauser.us/arithmetic/HardFloat-1.zip"
+    },
+    {
+      "name": "verilog-axi",
+      "license": "MIT",
+      "version": "unpinned before acquisition, retain immutable archive hash and resolved commit from the tar root",
+      "url": "https://codeload.github.com/alexforencich/verilog-axi/legacy.tar.gz/refs/heads/master"
+    }
+  ],
+  "rules": "Inspect and hash archives, extract only into this run. No model or RTL test execution until the separate validation budget is locked."
+}

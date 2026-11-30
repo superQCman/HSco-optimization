@@ -1,0 +1,183 @@
+{
+  "schema_version": "1.0",
+  "phase": "P4",
+  "run_id": "20261127-wm-chiplet-p4",
+  "status": "partial",
+  "scope": "Component timing pilot on the fixed P3 workload context. Single host CPU proxy and isolated NPU array geometry comparison.",
+  "gates": [
+    {
+      "id": "A19",
+      "result": "pass",
+      "evidence": [
+        {
+          "path": "calibration/CPU_FREEZE.sha256",
+          "sha256": "3278aad30e04ac4e11418291a17585a5a42298932f7de6c1580b95af05c5a16d",
+          "description": "CPU_FREEZE.sha256"
+        },
+        {
+          "path": "calibration/NPU_FREEZE.sha256",
+          "sha256": "a12aff276a17be315e45534d05193b855443c0b35279ac9f5734e2e64ebde8e4",
+          "description": "NPU_FREEZE.sha256"
+        },
+        {
+          "path": "derived/TRACE_SUPPORT_AND_ADMISSION.json",
+          "sha256": "34ed8baaba36d32e79e9f5c2e6891e7ca29c535461ea82ccc7b76c5f87d4ce92",
+          "description": "TRACE_SUPPORT_AND_ADMISSION.json"
+        }
+      ],
+      "limitation": "Development predictions frozen before references. Live predictor reads shape and prior parameters."
+    },
+    {
+      "id": "A20",
+      "result": "pass",
+      "evidence": [
+        {
+          "path": "derived/TRACE_SUPPORT_AND_ADMISSION.json",
+          "sha256": "34ed8baaba36d32e79e9f5c2e6891e7ca29c535461ea82ccc7b76c5f87d4ce92",
+          "description": "TRACE_SUPPORT_AND_ADMISSION.json"
+        },
+        {
+          "path": "PARAMETER_SUPPORT.md",
+          "sha256": "cf3cfda7bd037aed11e90a1658c69881e4b6c83b90a888e9dd578986a7451745",
+          "description": "PARAMETER_SUPPORT.md"
+        }
+      ],
+      "limitation": "Unsupported contexts and out-of-range shapes give null."
+    },
+    {
+      "id": "A21",
+      "result": "pass",
+      "evidence": [
+        {
+          "path": "derived/CPU_VALIDATION_DEV.json",
+          "sha256": "58d25271524efabc69330701c6a878378a008f2e53f47291db2fc39d59afc731",
+          "description": "CPU_VALIDATION_DEV.json"
+        },
+        {
+          "path": "derived/NPU_ALIGNMENT_DEV.json",
+          "sha256": "095e5a6472d40bc4c509040d545f21e03824d326c38fa176b471a7f6aa6c013e",
+          "description": "NPU_ALIGNMENT_DEV.json"
+        },
+        {
+          "path": "SIMULATOR_ALIGNMENT.md",
+          "sha256": "a30503351eed3d1b3509f8415fff8d3c057adcd29c97bd33ea7352a10de74c21",
+          "description": "SIMULATOR_ALIGNMENT.md"
+        }
+      ],
+      "limitation": "Host kernel measurements are independent of the timing formula. Shared NPU mechanisms are restricted to alignment."
+    },
+    {
+      "id": "P4_CPU_DEVELOPMENT",
+      "result": "fail",
+      "evidence": [
+        {
+          "path": "derived/CPU_VALIDATION_DEV.json",
+          "sha256": "58d25271524efabc69330701c6a878378a008f2e53f47291db2fc39d59afc731",
+          "description": "CPU_VALIDATION_DEV.json"
+        },
+        {
+          "path": "VALIDATION_DEV.md",
+          "sha256": "823c3e92254db6234ab652d3b3704766c764f47a475ecd47223705b1af745dca",
+          "description": "VALIDATION_DEV.md"
+        }
+      ],
+      "limitation": "No CPU proxy class passed both frozen development thresholds."
+    },
+    {
+      "id": "P4_PHYSICAL_NPU_AND_LINKS",
+      "result": "blocked",
+      "evidence": [
+        {
+          "path": "derived/NPU_ALIGNMENT_DEV.json",
+          "sha256": "095e5a6472d40bc4c509040d545f21e03824d326c38fa176b471a7f6aa6c013e",
+          "description": "NPU_ALIGNMENT_DEV.json"
+        },
+        {
+          "path": "SIMULATOR_ALIGNMENT.md",
+          "sha256": "a30503351eed3d1b3509f8415fff8d3c057adcd29c97bd33ea7352a10de74c21",
+          "description": "SIMULATOR_ALIGNMENT.md"
+        }
+      ],
+      "limitation": "No independent target NPU cycle, SRAM port or DMA/D2D/DRAM service evidence."
+    },
+    {
+      "id": "P4_JOINT_TIMING",
+      "result": "blocked",
+      "evidence": [
+        {
+          "path": "derived/TRACE_SUPPORT_AND_ADMISSION.json",
+          "sha256": "34ed8baaba36d32e79e9f5c2e6891e7ca29c535461ea82ccc7b76c5f87d4ce92",
+          "description": "TRACE_SUPPORT_AND_ADMISSION.json"
+        },
+        {
+          "path": "VALIDATION_DEV.md",
+          "sha256": "823c3e92254db6234ab652d3b3704766c764f47a475ecd47223705b1af745dca",
+          "description": "VALIDATION_DEV.md"
+        }
+      ],
+      "limitation": "No qualified parameter replacement and no independent complete target trace timing."
+    },
+    {
+      "id": "A32",
+      "result": "pass",
+      "evidence": [
+        {
+          "path": "configs/BUDGET_LOCK.json",
+          "sha256": "14f9845503ed900e9e19b969d4523e29f2b89c77cddd5088133846809bb34374",
+          "description": "BUDGET_LOCK.json"
+        },
+        {
+          "path": "derived/BUDGET_USED.json",
+          "sha256": "f523d39ffb1bb1f0d72ae25ae8dc3ddef92ccd7f979def5dc1c03c937574b206",
+          "description": "BUDGET_USED.json"
+        }
+      ],
+      "limitation": "24 of 24 frozen microbenchmark configuration pairs completed."
+    }
+  ],
+  "science_claims": [
+    {
+      "claim": "CPU 代理在六个留出点上改善误差",
+      "status": "supported",
+      "evidence_ids": [
+        "P4_CPU_DEVELOPMENT"
+      ]
+    },
+    {
+      "claim": "CPU 代理满足预先冻结的局部开发集门槛",
+      "status": "contradicted",
+      "evidence_ids": [
+        "P4_CPU_DEVELOPMENT"
+      ]
+    },
+    {
+      "claim": "两种实现的 NPU 阵列填充规则一致",
+      "status": "supported",
+      "evidence_ids": [
+        "A21"
+      ]
+    },
+    {
+      "claim": "目标芯片的端到端时延已通过独立验证",
+      "status": "inconclusive",
+      "evidence_ids": [
+        "P4_JOINT_TIMING"
+      ]
+    }
+  ],
+  "blockers": [
+    "CPU 短 shape 留出误差超出门槛，perf 硬件计数器不可用。",
+    "独立目标 NPU、SRAM 供数、DMA/D2D/DRAM 服务和联合轨迹时序未取得。"
+  ],
+  "costs": {
+    "wall_time_s": 36.390010000000004,
+    "architectural_runs": 1,
+    "rtl_runs": 0,
+    "synthesis_runs": 0,
+    "measured_total_cpu_core_h": 0.006163520555555556,
+    "gpu_device_s": 0
+  },
+  "next_steps": [
+    "冻结新预算后交错复测短 shape，把固定调用成本与数据量项分开，再在全新形状上验证。"
+  ]
+}

@@ -1,0 +1,300 @@
+{
+  "candidates": {
+    "A": {
+      "sram_KiB": 480,
+      "old_ms": 11417.97562488889,
+      "new_ms": 11430.383998222222,
+      "conditional_status": "uncalibrated",
+      "services": {
+        "dma_updated": 250260,
+        "compute_updated": 125130
+      },
+      "unsupported_local_service_keys": {},
+      "timing_hash": "494af2deb7b94b987541e956cf472fbce0b322a8a5403529b23ef8411771d698",
+      "mapping_hash": "ee336e7633f114333c3dc67945151d04ccdfaec3dc91be437619f242525cb10d",
+      "peak_SRAM_B": {
+        "sram.0": 431104,
+        "sram.1": 431104
+      },
+      "macs": 510740666368,
+      "D2D_payload_B": 52639210656,
+      "D2D_wire_B": 52647268608,
+      "dma_read_B": 48666854304,
+      "dma_write_B": 3972356352,
+      "GEMM_blocks": 125130
+    },
+    "B": {
+      "sram_KiB": 640,
+      "old_ms": 10200.800442222222,
+      "new_ms": 10229.985355555556,
+      "conditional_status": "uncalibrated",
+      "services": {
+        "dma_updated": 127764,
+        "compute_updated": 63882
+      },
+      "unsupported_local_service_keys": {},
+      "timing_hash": "355f80a0e53a9902a723885b2f9e130b52d6ba28afdbe1ff34ac1b7959e5b89d",
+      "mapping_hash": "8134deb7288dc105398f6ec1488bfa3b3812b9c1f3a30ac1a92a933ed055504d",
+      "peak_SRAM_B": {
+        "sram.0": 596480,
+        "sram.1": 596480
+      },
+      "macs": 510740666368,
+      "D2D_payload_B": 36726593760,
+      "D2D_wire_B": 36730712832,
+      "dma_read_B": 32754237408,
+      "dma_write_B": 3972356352,
+      "GEMM_blocks": 63882
+    }
+  },
+  "ranking": {
+    "old_ms": [
+      "B",
+      "A"
+    ],
+    "new_ms": [
+      "B",
+      "A"
+    ]
+  },
+  "percent_B_faster_old": 10.66016623834326,
+  "percent_B_faster_new": 10.50182253591274,
+  "absolute_new_margin_ms": 1200.3986426666652,
+  "real_event_A": {
+    "original": {
+      "84": {
+        "id": 84,
+        "op": 5,
+        "kind": "dma_read",
+        "resource": "dma",
+        "slot": 0,
+        "resource_previous": null,
+        "deps": [
+          83
+        ],
+        "ready": 35260,
+        "enqueued": 35260,
+        "start": 35260,
+        "finish": 59800,
+        "cycles": 409,
+        "clock_hz": 600000000,
+        "payload_bytes": 12896,
+        "wire_bytes": 12896,
+        "tile": 0,
+        "block": [
+          0,
+          0,
+          1,
+          0,
+          128,
+          24
+        ]
+      },
+      "94": {
+        "id": 94,
+        "op": 5,
+        "kind": "dma_read",
+        "resource": "dma",
+        "slot": 0,
+        "resource_previous": 84,
+        "deps": [
+          93
+        ],
+        "ready": 53800,
+        "enqueued": 53800,
+        "start": 59800,
+        "finish": 84340,
+        "cycles": 409,
+        "clock_hz": 600000000,
+        "payload_bytes": 12896,
+        "wire_bytes": 12896,
+        "tile": 1,
+        "block": [
+          0,
+          0,
+          1,
+          128,
+          256,
+          24
+        ]
+      },
+      "85": {
+        "id": 85,
+        "op": 5,
+        "kind": "npu_compute",
+        "resource": "npu.0",
+        "slot": 0,
+        "resource_previous": 81,
+        "deps": [
+          84
+        ],
+        "ready": 59800,
+        "enqueued": 59800,
+        "start": 59800,
+        "finish": 77120,
+        "cycles": 433,
+        "clock_hz": 900000000,
+        "macs": 3072,
+        "tile": 0,
+        "block": [
+          0,
+          0,
+          1,
+          0,
+          128,
+          24
+        ]
+      },
+      "86": {
+        "id": 86,
+        "op": 5,
+        "kind": "dma_write",
+        "resource": "dma",
+        "slot": 0,
+        "resource_previous": 94,
+        "deps": [
+          85
+        ],
+        "ready": 77120,
+        "enqueued": 77120,
+        "start": 84340,
+        "finish": 85660,
+        "cycles": 22,
+        "clock_hz": 600000000,
+        "payload_bytes": 512,
+        "wire_bytes": 512,
+        "tile": 0,
+        "block": [
+          0,
+          0,
+          1,
+          0,
+          128,
+          24
+        ]
+      }
+    },
+    "rerun": {
+      "84": {
+        "id": 84,
+        "op": 5,
+        "kind": "dma_read",
+        "resource": "dma",
+        "slot": 0,
+        "resource_previous": null,
+        "deps": [
+          83
+        ],
+        "ready": 35260,
+        "enqueued": 35260,
+        "start": 35260,
+        "finish": 59920,
+        "cycles": 411,
+        "clock_hz": 600000000,
+        "payload_bytes": 12896,
+        "wire_bytes": 12896,
+        "tile": 0,
+        "block": [
+          0,
+          0,
+          1,
+          0,
+          128,
+          24
+        ]
+      },
+      "94": {
+        "id": 94,
+        "op": 5,
+        "kind": "dma_read",
+        "resource": "dma",
+        "slot": 0,
+        "resource_previous": 84,
+        "deps": [
+          93
+        ],
+        "ready": 53800,
+        "enqueued": 53800,
+        "start": 59920,
+        "finish": 84580,
+        "cycles": 411,
+        "clock_hz": 600000000,
+        "payload_bytes": 12896,
+        "wire_bytes": 12896,
+        "tile": 1,
+        "block": [
+          0,
+          0,
+          1,
+          128,
+          256,
+          24
+        ]
+      },
+      "85": {
+        "id": 85,
+        "op": 5,
+        "kind": "npu_compute",
+        "resource": "npu.0",
+        "slot": 0,
+        "resource_previous": 81,
+        "deps": [
+          84
+        ],
+        "ready": 59920,
+        "enqueued": 59920,
+        "start": 59920,
+        "finish": 73040,
+        "cycles": 328,
+        "clock_hz": 900000000,
+        "macs": 3072,
+        "tile": 0,
+        "block": [
+          0,
+          0,
+          1,
+          0,
+          128,
+          24
+        ]
+      },
+      "86": {
+        "id": 86,
+        "op": 5,
+        "kind": "dma_write",
+        "resource": "dma",
+        "slot": 0,
+        "resource_previous": 94,
+        "deps": [
+          85
+        ],
+        "ready": 73040,
+        "enqueued": 73040,
+        "start": 84580,
+        "finish": 85840,
+        "cycles": 21,
+        "clock_hz": 600000000,
+        "payload_bytes": 512,
+        "wire_bytes": 512,
+        "tile": 0,
+        "block": [
+          0,
+          0,
+          1,
+          0,
+          128,
+          24
+        ]
+      }
+    },
+    "tick_hz": 36000000000,
+    "old_DMA86_queue_ns": 200.55555555555554,
+    "new_DMA86_queue_ns": 320.55555555555554
+  },
+  "claims": {
+    "domain": "same 32-step qualified Walker prefix, ideal local RTL service contracts and P3's remaining assumed queues/frequencies",
+    "target_timing": "uncalibrated",
+    "full_paired_order_error": null,
+    "ppa": null
+  }
+}

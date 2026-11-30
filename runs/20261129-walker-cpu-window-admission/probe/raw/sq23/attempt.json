@@ -1,0 +1,35 @@
+{
+  "q": 23,
+  "started_utc": "2026-11-29T14:50:47.313227+00:00",
+  "start_monotonic_ns": 10639794252692717,
+  "argv": [
+    "/usr/bin/taskset",
+    "-c",
+    "27",
+    "/path/to/HSco-optimization-2/runs/20261127-wm-chiplet-p4-baselines/sources/gem5-24.1.0.2/build/X86/gem5.fast",
+    "-d",
+    "/path/to/HSco-optimization-2/runs/20261129-walker-cpu-window-admission/probe/raw/sq23",
+    "/path/to/HSco-optimization-2/runs/20261129-walker-cpu-window-admission/probe/tools/roi.py",
+    "23"
+  ],
+  "cwd": "/path/to/HSco-optimization-2/runs/20261129-walker-cpu-window-admission/probe",
+  "env_overrides": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "LC_ALL": "C",
+    "TZ": "UTC",
+    "OMP_NUM_THREADS": "1"
+  },
+  "lock_sha256": "9f97c500c71b5a7933bb038ec0590c165d2b7d9444867e89fd8787517ef91aa7",
+  "parked_151": [
+    {
+      "pid": 2059453,
+      "state": "T (stopped)",
+      "cpus": "28"
+    },
+    {
+      "pid": 2063863,
+      "state": "T (stopped)",
+      "cpus": "27"
+    }
+  ]
+}

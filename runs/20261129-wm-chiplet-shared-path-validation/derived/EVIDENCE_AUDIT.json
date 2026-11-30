@@ -1,0 +1,45 @@
+{
+  "result": "pass",
+  "checked_heldout_action_records": 192,
+  "CPU_negative_gate_preserved": true,
+  "NPU_exact_descriptor_count": 100,
+  "fresh_stock_DDR_64B_requests": 1295991,
+  "budget_checks": [
+    {
+      "prefix": "gpu_",
+      "starts": 2,
+      "limit": 2
+    },
+    {
+      "prefix": "o3_final_",
+      "starts": 4,
+      "limit": 6
+    },
+    {
+      "prefix": "cpu_native_timing",
+      "starts": 1,
+      "limit": 1
+    },
+    {
+      "prefix": "rtl_shared_",
+      "starts": 3,
+      "limit": 6
+    },
+    {
+      "prefix": "build_shared_rtl",
+      "starts": 3,
+      "limit": 4
+    },
+    {
+      "prefix": "build_cpu_guest",
+      "starts": 1,
+      "limit": 4
+    },
+    {
+      "prefix": "build_cpu_model",
+      "starts": 2,
+      "limit": 3
+    }
+  ],
+  "scope": "Archived complete service/window checks. Target clock and PPA uncalibrated."
+}

@@ -1,0 +1,18 @@
+# ISCA 2025 Concorde 小规模论文复现
+
+项目目标是复用 Concorde 的分项解析与融合方法，为 CPU 候选配置提供可核查的绝对周期、配置收益和瓶颈归因。下表以公开 x86 负载和 gem5 O3 为本地对照，单列论文原平台的结论。本轮固定 83 个基础标签、每次 4 个附加标签和三个种子，对 CoreMark、Dhrystone 与 HPCG 的 11 个点复做图 12。 [论文](https://arxiv.org/html/2503.23076v1) · [ISCA 2025 议程](https://www.iscaconf.org/isca2025/program/) · [本轮实测](phases/P4/PHASE_REPORT.md)
+
+| 论文内容 | 公开小规模复现已取得的证据 | 原结果或适用范围 |
+| --- | --- | --- |
+| §3 轨迹、TAGE、步幅预取、分项解析 | 原生 DynamoRIO 与 QEMU 对齐。修正了公开 gem5 顺序 TAGE 的提交更新路径。预取正对照观察到实际发出和有用命中。复算论文式 1–6，归档 14 项资源的逐窗口周期及 3,873 列融合输入。 [分支核查](../20261128-wm-chiplet-p4-concorde-branch-fix/phases/P4/PHASE_REPORT.md) · [步幅预取](../20261128-wm-chiplet-p4-concorde-dynamorio-stride/phases/P4/PHASE_REPORT.md) · [资源复算](../20261128-wm-chiplet-p4-concorde-resource-audit/phases/P4/PHASE_REPORT.md) | 作者同版特征、模拟器和微架构语义待核。 |
+| 图 5–6 随机微架构 CPI | 已知程序换硬件的 24 点曾得到 6.38% 的平均误差。已另做完整程序、换程序及成对硬件误差实验。 [精度复验](../20261128-wm-chiplet-p4-concorde-corrected-ablations/phases/P4/PHASE_REPORT.md) · [完整 CoreMark](../20261128-wm-chiplet-p4-concorde-coremark-onboarding/REPRODUCTION_AUDIT.md) | 论文平均 2.03% 与误差超过 10% 的比例 2.51% 仍待复现。 [论文 §5.1](https://arxiv.org/html/2503.23076v1#S5.SS1) |
+| 图 7 长区段精度和图 9 抽样 | 长区段 CPI 方差下降，三种子平均误差从 20.79% 到 24.18%。使用区段 O3 真值时增加抽样数可降低误差。使用模型预测时，两条公开轨迹上的抽样组合均未达到 5% 误差门槛。 [指令长度实验](../20261128-wm-chiplet-p4-concorde-length-accuracy/phases/P4/PHASE_REPORT.md) · [抽样实验](../20261128-wm-chiplet-p4-concorde-sampling/phases/P4/PHASE_REPORT.md) | 图 7 更长区段的精度收益和图 9 的十亿指令结论待复现。 |
+| 图 8 ARM N1 与 TAO | 本地 CPI 评分使用 x86 负载与公开 gem5。 [现有配置及评分](configs/FROZEN_EXPERIMENT.json) | 作者 ARM N1 配置的 3.25% 误差、同数据 TAO 对照和逐程序胜出结论待复现。 [论文 §5.1](https://arxiv.org/html/2503.23076v1#S5.SS1) |
+| 图 10 查询速度和首次成本 | 在 Xeon 上，准备好固定输入后，百万指令段的单次查询实测 312–325 微秒，对应同核 gem5 ROI 壁钟约 1.93–1.95 万倍。两档首次评估约 115 秒，gem5 两次完整命令约 14 秒。 [计时拆解](../20261128-wm-chiplet-p4-concorde-speed-scale/phases/P4/PHASE_REPORT.md) | 原平台的查询时间和倍率待复现。首次评估与重复查询分别计账。 |
+| 图 11 指令时间差与误差长尾 | 用已有 O3 探针区分整条 x86 指令和微操作的口径，核对了长尾对计时定义的敏感性。 [原始探针对照](../20261128-wm-chiplet-p4-concorde-corrected-ablations/derived/figure11_corrected.json) | 论文相同单位、平台与样本下的分布待复现。 |
+| 图 12 消融 | 已在已见程序换硬件的组里观测到逐步加特征降低误差，也已用相同标签和种子复做本轮独立跨程序测试。另对照了窗口和模型容量。 [24 点早期消融](../20261128-wm-chiplet-p4-concorde-corrected-ablations/phases/P4/PHASE_REPORT.md) · [本轮逐点](derived/figure12_points.csv) · [误差分布](derived/figure12_public_cdf.pdf) | 论文原样本的 65% → 3.32% → 2.40% → 2.03% 待复现。 [论文 §5.2.2](https://arxiv.org/html/2503.23076v1#S5.SS2.SSS2) |
+| 图 13–14 训练规模和跨程序 | 完成 72／96／120 点对照。Huffbench 新输入获得少标签适配收益，HPCG 的两种布局收益方向不同。Dhrystone 完整程序上，四个配对标签比四个单档标签更接近周期差，绝对 CPI 仍有大误差。 [训练规模](../20261128-wm-chiplet-p4-concorde-training-scale/phases/P4/PHASE_REPORT.md) · [Huffbench](../20261128-wm-chiplet-p4-concorde-huffbench-onboarding/phases/P4/PHASE_REPORT.md) · [HPCG](../20261128-wm-chiplet-p4-concorde-hpcg-onboarding/phases/P4/PHASE_REPORT.md) · [Dhrystone](../20261128-wm-chiplet-p4-concorde-queue-calibration/phases/P4/PHASE_REPORT.md) | 原论文数据量、程序覆盖和适配误差下限待复现。 |
+| §5.2.6 占用及 §6 归因 | 实际采样公开 gem5 ROB 和重命名链路的每周期占用。局部 Shapley 与组合加权独立复算相同，已发现融合头低估若干资源贡献。 [占用](../20261128-wm-chiplet-p4-concorde-occupancy/phases/P4/PHASE_REPORT.md) · [归因](../20261128-wm-chiplet-p4-concorde-shapley/phases/P4/PHASE_REPORT.md) | 论文的 Rename Queue 定义、Search3 与原分布待核。当前融合输入不支持 MSHR 归因。 |
+| 原作者可运行制品 | 会议及机构档案入口已定位。历史机构自动存档获取返回 HTTP 429，工作区仍无已核实的原版程序。 [机构档案](https://dspace.mit.edu/entities/publication/57d54507-bbb8-4968-9e38-d6422ca39dac) · [原件获取记录](../20261128-wm-chiplet-p4-concorde-mit-deposit/derived/mit_deposit_inventory.json) | 原作者代码和许可、权重、原训练／留出标签及参考计时环境。 |
+
+下一小轮按论文 §5.2.1，用同一冻结硬件配对上的 O3 提交探针核对解析指令时延，追踪差异能否解释绝对 CPI 偏差和配置收益被压低。原平台数值仍等待可合法获得的作者制品。 [论文误差分析](https://arxiv.org/html/2503.23076v1#S5.SS2.SSS1)

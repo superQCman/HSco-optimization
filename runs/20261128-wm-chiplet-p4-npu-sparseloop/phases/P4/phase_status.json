@@ -1,0 +1,134 @@
+{
+  "schema_version": "1.0",
+  "phase": "P4",
+  "run_id": "20261128-wm-chiplet-p4-npu-sparseloop",
+  "status": "partial",
+  "scope": "Official analytical reproduction, actual FP32 local RTL evidence, qualified two-candidate event replay, and three-level DSE analysis. Whole-target evaluation remains open.",
+  "gates": [
+    {
+      "id": "SPARSELOOP_PUBLIC_CORE",
+      "result": "pass",
+      "limitation": "Five groups of author artifact and provided references, bounded to public cases.",
+      "evidence": [
+        {
+          "path": "derived/PAPER_SCORES.json",
+          "sha256": "eea4c59b89819d88ead94b4cc204a234778eae8d844ae52e72120f4d1516a426",
+          "description": "Five groups of author artifact and provided references, bounded to public cases."
+        },
+        {
+          "path": "derived/PAPER_RESULTS.csv",
+          "sha256": "840cc4d47d565046a6ce78cbee93022ed6ae86419babfc069986d70d3cba71d1",
+          "description": "Five groups of author artifact and provided references, bounded to public cases."
+        }
+      ]
+    },
+    {
+      "id": "SPARSELOOP_FULL_SCNN_REFERENCE",
+      "result": "blocked",
+      "limitation": "SCNN Fig.11 custom independent reference missing from the public artifact.",
+      "evidence": []
+    },
+    {
+      "id": "REAL_GEMM_DMA_IDENTITY",
+      "result": "pass",
+      "limitation": "Same real P3 tile, original numerical tolerance, no GPU timing imported.",
+      "evidence": [
+        {
+          "path": "derived/REAL_TENSOR_IDENTITY.json",
+          "sha256": "8fc8a81ddfc98d39a4b098c867bf5ae46e6051a2da5775b337630e7af20364db",
+          "description": "Same real P3 tile, original numerical tolerance, no GPU timing imported."
+        },
+        {
+          "path": "derived/REAL_NUMERICAL_MATCH.json",
+          "sha256": "05aff117b5203dd5e70918c5e889a6068846799972aa27a45a2d5123302218ba",
+          "description": "Same real P3 tile, original numerical tolerance, no GPU timing imported."
+        }
+      ]
+    },
+    {
+      "id": "LOCAL_ARRAY_DMA_HELDOUT",
+      "result": "pass",
+      "limitation": "Matched local reference under declared clocks and supply. No target frequency or whole chip validation.",
+      "evidence": [
+        {
+          "path": "derived/TIMING_PAIR_84_85_86.json",
+          "sha256": "6a2e45aa81b48b8b97a101af4833fdfee5309bcb2878ed9fbb92e494e96d000f",
+          "description": "Matched local reference under declared clocks and supply. No target frequency or whole chip validation."
+        },
+        {
+          "path": "derived/SERVICE_ADMISSION.json",
+          "sha256": "aa44315b06c6d04422dad2ae8bf6772d570662ebd482bb112d5a3378fbf216b7",
+          "description": "Matched local reference under declared clocks and supply. No target frequency or whole chip validation."
+        }
+      ]
+    },
+    {
+      "id": "REPLAY_CONDITIONAL_AB",
+      "result": "pass",
+      "limitation": "Independent service checks then original event scheduling. Overall ranking remains conditional.",
+      "evidence": [
+        {
+          "path": "derived/AB_RERANK.json",
+          "sha256": "dc56d5ddff2955f7b14a9bcc879371f23a1c764944da8643ecb1ef76f72c1add",
+          "description": "Independent service checks then original event scheduling. Overall ranking remains conditional."
+        }
+      ]
+    },
+    {
+      "id": "INDEPENDENT_WHOLE_TARGET_TIMING_PPA",
+      "result": "not_run",
+      "limitation": "New hardware implementation, independent end-to-end timing, target clock and PPA absent.",
+      "evidence": []
+    },
+    {
+      "id": "FIG12_REMAINING_MASK_RUNS",
+      "result": "blocked",
+      "limitation": "L07 exact mask left no statistics after the session exited. The frozen mask launch limit was reached.",
+      "evidence": [
+        {
+          "path": "derived/PAPER_SCORES.json",
+          "sha256": "eea4c59b89819d88ead94b4cc204a234778eae8d844ae52e72120f4d1516a426",
+          "description": "L07 exact mask left no statistics after the session exited. The frozen mask launch limit was reached."
+        },
+        {
+          "path": "derived/L07_INTERRUPTION.json",
+          "sha256": "a0d7fa8a52e12fec4d85925d3d200ee65e36f4397e2c9da881ade89cafbb143a",
+          "description": "L07 exact mask left no statistics after the session exited. The frozen mask launch limit was reached."
+        }
+      ]
+    }
+  ],
+  "science_claims": [
+    {
+      "claim": "Local mechanism-derived array and DMA durations meet 5% on prospective supported keys.",
+      "status": "supported",
+      "evidence_ids": [
+        "REAL_GEMM_DMA_IDENTITY",
+        "LOCAL_ARRAY_DMA_HELDOUT"
+      ]
+    },
+    {
+      "claim": "The preferred SRAM size is determined for the physical target.",
+      "status": "inconclusive",
+      "evidence_ids": [
+        "REPLAY_CONDITIONAL_AB",
+        "INDEPENDENT_WHOLE_TARGET_TIMING_PPA"
+      ]
+    }
+  ],
+  "blockers": [
+    "SCNN exact paper baseline not in author artefact.",
+    "Full target support and independent timing including CPU, SRAM service, D2D, DRAM and PPA pending."
+  ],
+  "costs": {
+    "wall_time_s": 4109.76916384697,
+    "architectural_runs": 145,
+    "rtl_runs": 11,
+    "synthesis_runs": 0
+  },
+  "next_steps": [
+    "Measure realistic shared-port and DDR/D2D count and response time on a true window.",
+    "Reconcile exposed CPU SQ/writes and verify native timer, then validate a new natural reuse interval.",
+    "Freeze full-workload quality and independently check candidate rankings before P6/P8 claims."
+  ]
+}

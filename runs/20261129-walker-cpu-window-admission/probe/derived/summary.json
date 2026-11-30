@@ -1,0 +1,203 @@
+{
+  "case": "s0_e66",
+  "seed": 149,
+  "source": "newly captured and distinct Walker 149 real input",
+  "lock_sha256": "9f97c500c71b5a7933bb038ec0590c165d2b7d9444867e89fd8787517ef91aa7",
+  "native_output_sha256": "026a60919db27da0da6222671cda501cd7bb42b7800beaa1676d7236b57fee1d",
+  "native_to_gpu_max_abs_error": 2.86102294921875e-06,
+  "q_results": [
+    {
+      "q": 23,
+      "status": "partial (ROI timing valid; trace capped; gem5 output parity missing)",
+      "begin_tick": 297997500,
+      "end_tick": 424544500,
+      "roi_cycles": 253094,
+      "measured_host_wall_s": 8.291485674,
+      "process_returncode": 1,
+      "timing_source": "marker-reset relative simTicks and absolute finalTick at workend atexit; numCycles cross-check",
+      "verified_gem5_output": false,
+      "full_roi_stats": {
+        "simTicks": 126547000,
+        "finalTick": 424544500,
+        "simInsts": 249756,
+        "simOps": 502297,
+        "system.cpu.numCycles": 253094,
+        "system.cpu.commit.commitSquashedInsts": 2305,
+        "system.cpu.commit.commitNonSpecStalls": 1,
+        "system.cpu.commit.numCommittedDist::0": 75425,
+        "system.cpu.commit.numCommittedDist::1": 52444,
+        "system.cpu.commit.numCommittedDist::2": 40126,
+        "system.cpu.commit.numCommittedDist::3": 20392,
+        "system.cpu.commit.numCommittedDist::4": 13105,
+        "system.cpu.commit.numCommittedDist::5": 51201,
+        "system.cpu.commit.numCommittedDist::total": 252693,
+        "system.cpu.commit.commitEligibleSamples": 51201,
+        "system.cpu.iew.blockCycles": 205,
+        "system.cpu.iew.unblockCycles": 14017,
+        "system.cpu.iew.iqFullEvents": 0,
+        "system.cpu.iew.lsqFullEvents": 12485,
+        "system.cpu.lsq0.squashedStores": 18,
+        "system.cpu.lsq0.blockedByCache": 0,
+        "system.cpu.rename.blockCycles": 14222,
+        "system.cpu.rename.serializeStallCycles": 0,
+        "system.cpu.rename.unblockCycles": 118964,
+        "system.cpu.rename.SQFullEvents": 105862
+      },
+      "trace": {
+        "records_on_disk": 600000,
+        "raw_bytes": 24000000,
+        "compressed_bytes": 4238559,
+        "last_record_tick": 361975000,
+        "cap_hit": true,
+        "last_complete_prefix_sample_tick": 361974500,
+        "complete_prefix_cycles": 127954,
+        "complete_prefix_fraction": 0.5055591993488585,
+        "event_count_by_kind": {
+          "A": 54340,
+          "B": 1,
+          "C": 54355,
+          "H": 53574,
+          "I": 54366,
+          "M": 767,
+          "N": 54508,
+          "Q": 127954,
+          "R": 200131
+        },
+        "accepts_to_l1d_hit": 53574,
+        "accepts_to_l1d_miss": 767,
+        "cpu_data_access_complete": 54340,
+        "matched_accept_receipt": 54340,
+        "receipt_without_observed_accept": 0,
+        "accepts_without_receipt_at_prefix_cut": 1,
+        "accepts_pending_at_cut": [
+          {
+            "request_id": 54341,
+            "accept_tick": 361974000,
+            "seq": 770382,
+            "physical_address": "0x255ad0",
+            "bytes": 8,
+            "class_": "H"
+          }
+        ],
+        "matched_latency_by_cache_class_cycles": {
+          "H": {
+            "n": 53573,
+            "min": 2.0,
+            "median": 2.0,
+            "max": 2.004
+          },
+          "M": {
+            "n": 767,
+            "min": 12.0,
+            "median": 12.0,
+            "max": 234.0
+          }
+        },
+        "matched_total_receipt_latency_median_cycles": 2.0,
+        "matched_retire_to_accept_delay_cycles": {
+          "n": 54340,
+          "min": 2.0,
+          "median": 41.0,
+          "max": 273.0
+        },
+        "number_of_row_call_markers": 25,
+        "number_of_pass_call_markers": 2,
+        "post_tick_sq_occupancy_hist": {
+          "0": 1080,
+          "1": 48,
+          "2": 120,
+          "3": 264,
+          "4": 48,
+          "5": 144,
+          "6": 53,
+          "7": 74,
+          "8": 54,
+          "9": 232,
+          "10": 441,
+          "11": 596,
+          "12": 1075,
+          "13": 1269,
+          "14": 1295,
+          "15": 1271,
+          "16": 854,
+          "17": 810,
+          "18": 930,
+          "19": 4870,
+          "20": 8579,
+          "21": 38209,
+          "22": 54948,
+          "23": 10690
+        },
+        "post_tick_stores_to_wb_hist": {
+          "0": 1442,
+          "1": 99,
+          "2": 175,
+          "3": 175,
+          "4": 62,
+          "5": 164,
+          "6": 282,
+          "7": 876,
+          "8": 1295,
+          "9": 1183,
+          "10": 1086,
+          "11": 1888,
+          "12": 2474,
+          "13": 3031,
+          "14": 4959,
+          "15": 5413,
+          "16": 5098,
+          "17": 9475,
+          "18": 11794,
+          "19": 30479,
+          "20": 33293,
+          "21": 5344,
+          "22": 3068,
+          "23": 4799
+        },
+        "post_tick_sq_full_samples": 10690,
+        "post_tick_lsq_cache_blocked_flag_samples": 0,
+        "post_tick_rob_nonempty_head_unready_samples": 37673,
+        "post_tick_rob_nonempty_load_head_unready_samples": 9308,
+        "zero_retire_trace_samples": 38372,
+        "zero_retire_and_post_tick_sq_full_samples": 7817,
+        "zero_retire_and_post_tick_rob_head_unready_samples": 15885
+      }
+    },
+    {
+      "q": 24,
+      "status": "not started (frozen stop-on-failure)",
+      "roi_cycles": null
+    },
+    {
+      "q": 25,
+      "status": "not started (frozen stop-on-failure)",
+      "roi_cycles": null
+    }
+  ],
+  "historical_q23_config_check": {
+    "historical_case": "s0_e21",
+    "historical_begin_tick": 297997500,
+    "historical_end_tick": 424544500,
+    "historical_cycles": 253094,
+    "new_minus_historical_cycles": 0,
+    "config_fields_changed": [
+      [
+        "system.cpu.workload",
+        "cwd"
+      ],
+      [
+        "system.cpu.workload",
+        "executable"
+      ],
+      [
+        "system.cpu.workload",
+        "output"
+      ]
+    ],
+    "historical_config_sha256": "366951c74f3f5e3fe61fdef760a8b7a280070417f539ef715a95bee505bc7348",
+    "new_config_sha256": "b493c7cff8f4fff827de47fd5138cca7f16738ef7eefd9d6da37b52c38900c55",
+    "historical_reference_sha256": "eed15b3cd23f3f9e12cfa88d1b2757580eb2321d6626de508cf25e8dddcb7bd6"
+  },
+  "interpolation": null,
+  "capacity_ranking_available": false
+}

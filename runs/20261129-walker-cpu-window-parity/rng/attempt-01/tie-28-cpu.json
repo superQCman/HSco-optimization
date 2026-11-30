@@ -1,0 +1,40 @@
+{
+  "result": {
+    "label": "tie-28",
+    "kind": "tie",
+    "source_ok": true,
+    "steps_ok": true,
+    "end_ok": true,
+    "final_offset": 12,
+    "counts": {
+      "aten.randperm.default": 1
+    },
+    "by_step": {},
+    "state_failures": 0,
+    "geometry_failures": 0,
+    "values": 5,
+    "values_outside": 0,
+    "calls": 1,
+    "bitwise_calls": 1,
+    "max_abs": 0.0,
+    "tie_islands": 1,
+    "pass": true
+  },
+  "details": [
+    {
+      "key": "v000",
+      "op": "aten.randperm.default",
+      "event": 0,
+      "step": 0,
+      "state_ok": true,
+      "layout_and_alias_ok": true,
+      "values": 5,
+      "values_outside": 0,
+      "bitwise": true,
+      "max_abs": 0.0,
+      "sampler_before": "1c000000000000000000000000000000",
+      "sampler_after": "1c000000000000000c00000000000000",
+      "tie_islands": 1
+    }
+  ]
+}

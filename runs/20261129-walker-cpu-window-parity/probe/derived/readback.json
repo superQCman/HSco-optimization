@@ -1,0 +1,106 @@
+{
+  "lock_sha256": "47e2d163dd95d69975d399b8fec8d32cfa0839d7b76816f3fc73d3993372193f",
+  "frozen_file_count": 52,
+  "admission_manifest_files_verified": 48,
+  "heldout_manifest_files_verified": 36,
+  "parked_151": 5,
+  "cpu27": {
+    "started_utc": "2026-11-29T15:15:49.522524+00:00",
+    "done_utc": "2026-11-29T15:15:49.891845+00:00",
+    "q": 23,
+    "pid": 2391361,
+    "wall_s": 0.369298893,
+    "returncode": 1,
+    "reached_roi": false,
+    "actual_guest_output": false
+  },
+  "new_gem5_starts": 1,
+  "new_gem5_successes": 0,
+  "q_not_started": [
+    24,
+    25
+  ],
+  "q_roi_cycles": {
+    "23": null,
+    "24": null,
+    "25": null
+  },
+  "ranking": null,
+  "inverse_q_same_input_residual_cycles": null,
+  "archive_only_s0_e66": {
+    "archive_output_parity": false,
+    "archived_roi_begin": 297997500,
+    "archived_roi_end": 424544500,
+    "archived_roi_cycles": 253094,
+    "records_on_disk": 600000,
+    "raw_last_tick": 361975000,
+    "conservative_prefix_end": 361974500,
+    "prefix_cycles": 127954,
+    "prefix_fraction": 0.5055591993488585,
+    "marker_count": 27,
+    "paired_receipts": 54340,
+    "pending_at_cut": 1,
+    "replay_counts_match_archive": true,
+    "gzip_modes_match": true,
+    "archive_trace_sha256": "36c76ab662ca20d94f16fee4ff22c92a000724a1c734039859178fc880c0eebd"
+  },
+  "archive_only_receipt_latency": {
+    "H": {
+      "count": 53573,
+      "off_grid_ticks_count": 9889,
+      "min_ticks": 1000,
+      "max_ticks": 1002
+    },
+    "M": {
+      "count": 767,
+      "off_grid_ticks_count": 0,
+      "min_ticks": 6000,
+      "max_ticks": 117000
+    }
+  },
+  "historical_context": {
+    "historical_development_case": "s0_e21, not the probe input",
+    "historical_development_cycles": {
+      "23": 253094,
+      "25": 246961
+    },
+    "historical_observed_23_to_25_improvement_pct": 2.4232103487241896,
+    "inverse_q_weight_23": 0.4791666666666667,
+    "historical_q24_prediction_inverse_q_cycles": 249899.72916666666,
+    "historical_q24_prediction_linear_q_cycles": 250027.5,
+    "historical_inverse_minus_linear_cycles": -127.77083333333333,
+    "historical_q24_actual_on_s0_e21": null,
+    "historical_same_case_interpolation_residual": null,
+    "published_heldout_151_16_to_24_false_ties": 22,
+    "published_heldout_151_pairs": 381,
+    "heldout_actual_improvement_pct": [
+      1.5087792241020885,
+      1.6726886121280915
+    ],
+    "heldout_predicted_improvement_pct": [
+      0.5457338225793439,
+      0.5457338225793439
+    ],
+    "heldout_improvement_underprediction_percentage_points": [
+      0.9630454015227446,
+      1.1269547895487477
+    ],
+    "heldout_savings_underprediction_cycles": [
+      2402.729166666657,
+      2813.729166666657
+    ],
+    "heldout_q16_prediction_minus_reference_cycles": [
+      1035.0,
+      1594.0
+    ],
+    "heldout_q24_prediction_minus_reference_cycles": [
+      3491.729166666657,
+      4249.729166666657
+    ],
+    "minimum_q24_prediction_downshift_to_reach_1pct_tie_boundary_if_q16_prediction_fixed_cycles": [
+      1141.4391666666488,
+      1141.4391666666488
+    ],
+    "interpretation": "Historical endpoint sensitivity is not a measured interpolation residual. Heldout point errors combine all model effects, not the adjacent-SQ mechanism. The probe cannot establish sufficiency."
+  }
+}

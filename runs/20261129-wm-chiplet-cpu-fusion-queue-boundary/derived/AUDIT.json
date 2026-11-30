@@ -1,0 +1,98 @@
+{
+  "all_heldout_points_recomputed": 220,
+  "rows_source_bytes_checked": 240,
+  "all_heldout_pairs_per_method": 440,
+  "projected_pairs_per_method": 10,
+  "methods": [
+    "fused",
+    "no_entry",
+    "no_reuse",
+    "pure",
+    "sim_family",
+    "sim_inverse",
+    "sim_linear",
+    "sim_nearest",
+    "sim_upper",
+    "two_anchor_fused"
+  ],
+  "type_rule_rebuilt_without_the_solver": 220,
+  "type_rule_equivalence": {
+    "ln_small": {
+      "n": 10,
+      "exact_match_with_type_rule": 10,
+      "max_delta_cycles": 0.0,
+      "max_structural_target_minus_rowscaled_dev_cycles": 0.0
+    },
+    "ln_full": {
+      "n": 170,
+      "exact_match_with_type_rule": 170,
+      "max_delta_cycles": 0.0,
+      "max_structural_target_minus_rowscaled_dev_cycles": 0.0
+    },
+    "mul_full": {
+      "n": 30,
+      "exact_match_with_type_rule": 30,
+      "max_delta_cycles": 0.0,
+      "max_structural_target_minus_rowscaled_dev_cycles": 0.0
+    },
+    "mul_small": {
+      "n": 10,
+      "exact_match_with_type_rule": 8,
+      "max_delta_cycles": 17.5,
+      "max_structural_target_minus_rowscaled_dev_cycles": 0.0
+    }
+  },
+  "balanced_four_family_mape": {
+    "no_entry": 0.935515867763918,
+    "pure": 18.058119529332572,
+    "sim_upper": 0.8982855772796997,
+    "no_reuse": 0.935515867763918,
+    "sim_inverse": 1.5937707877296894,
+    "sim_linear": 3.439765310753095,
+    "sim_nearest": 3.2192528217810983,
+    "sim_family": 0.9301982756911165,
+    "two_anchor_fused": 1.1866193843002395,
+    "fused": 0.935515867763918
+  },
+  "unchanged_main_points_with_entry_off": 220,
+  "exactly_equal_unseen_simple_and_fused": 132,
+  "equal_decisions_simple_and_fused": 440,
+  "equal_total_decisions_simple_and_fused": 10,
+  "primary_target_data_sha_differs_from_old_seed137": 44,
+  "retrospective_cycles_across_real_seeds": {
+    "matched_points": 220,
+    "identical_target_cycles": 220,
+    "maximum_absolute_cycle_difference": 0,
+    "by_family": {
+      "ln_small": {
+        "matched": 10,
+        "identical_cycles": 10
+      },
+      "ln_full": {
+        "matched": 170,
+        "identical_cycles": 170
+      },
+      "mul_full": {
+        "matched": 30,
+        "identical_cycles": 30
+      },
+      "mul_small": {
+        "matched": 10,
+        "identical_cycles": 10
+      }
+    },
+    "source_seed": 137,
+    "purpose": "Retrospective measurement of whether a new natural scenario changes the selected target CPU behavior. Source labels were not read by the new forecasting routine."
+  },
+  "cold_wall_s_recomputed": 898.5379710000002,
+  "speed_ratio_recomputed": 11.785946912420464,
+  "effective_cpu_config_sha256": {
+    "4": "4edb6b95eaaa677d094aece851ad3ae93902540a910efd01254a9d05ea063933",
+    "8": "fee9ff446ac7b1a9f4f38f654ef374770d73cdadfa6b2ce769df8a12e0cd550d",
+    "16": "76ca3d21884f69535d599035bd32a732426b2d05b6a9913db02f5a027902e846",
+    "32": "3a596518e9915b3b60a44ec44dad600e2563ed128b7b0ee06ae44c4b6be426a7",
+    "48": "6a1b215fabdc6946e23a2a4f52fb978e7a428581c0216ea05caf76768b23ce11"
+  },
+  "six_page_pdf_checked": true,
+  "shared_domain_note": "Repeated events within one true scenario are not independent scenario replications."
+}

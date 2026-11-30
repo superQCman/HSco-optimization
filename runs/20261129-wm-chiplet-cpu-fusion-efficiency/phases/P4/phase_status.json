@@ -1,0 +1,161 @@
+{
+  "schema_version": "1.0",
+  "phase": "P4",
+  "run_id": "20261129-wm-chiplet-cpu-fusion-efficiency",
+  "status": "partial",
+  "scope": "Two real operator families in one independent Walker seed, 44 CPU regions x 5 SQ sizes. All software and other hardware fixed.",
+  "gates": [
+    {
+      "id": "CPU_REFERENCE",
+      "result": "pass",
+      "limitation": "Real capped FP32 CPU projections, output-verified stock gem5 cycles, and paired queue configuration.",
+      "evidence": [
+        {
+          "path": "derived/AUDIT.json",
+          "sha256": "11dc6257db060334403b4e2d88c421108e5a29761c3c2fc099a3b30d332c1391",
+          "description": "Real capped FP32 CPU projections, output-verified stock gem5 cycles, and paired queue configuration."
+        }
+      ]
+    },
+    {
+      "id": "CPU_MAPE",
+      "result": "pass",
+      "limitation": "Independent overall, per-family and unseen-capacity means, plus P95 and worst points.",
+      "evidence": [
+        {
+          "path": "derived/SCORES.json",
+          "sha256": "1b1c54eb04f5c82bfb7eff930daa61c828fc8c8bad5843089afb5fc91593431e",
+          "description": "Independent overall, per-family and unseen-capacity means, plus P95 and worst points."
+        }
+      ]
+    },
+    {
+      "id": "CPU_RANK",
+      "result": "fail",
+      "limitation": "All 440 region pairs, plus all 10 projected sums in PROJECTED_PAIRS.csv. Predeclared 1% band.",
+      "evidence": [
+        {
+          "path": "derived/PAIRS.csv",
+          "sha256": "171e1d23bd5c67a2a0558d8447b9a329449bd73d510ee9b5398b0808ee9ce8c5",
+          "description": "All 440 region pairs, plus all 10 projected sums in PROJECTED_PAIRS.csv. Predeclared 1% band."
+        }
+      ]
+    },
+    {
+      "id": "CPU_ENTRY",
+      "result": "pass",
+      "limitation": "Two controlled startup stack-line placements on the same new multiply.",
+      "evidence": [
+        {
+          "path": "derived/ENTRY_REFERENCE.json",
+          "sha256": "441877b056e9c9621b0fa6f8b79170a8aafb3d1a1a0fbd1cdb12d8afa2d929c8",
+          "description": "Two controlled startup stack-line placements on the same new multiply."
+        }
+      ]
+    },
+    {
+      "id": "CPU_SHORT_LN_LOCALIZATION",
+      "result": "pass",
+      "limitation": "Post-score diagnostic on same first short LayerNorm, original endpoints, raw queue occupancy and receipt evidence. No target recalibration.",
+      "evidence": [
+        {
+          "path": "derived/SHORT_LN_DIAGNOSIS.json",
+          "sha256": "2ec63cddc688fb158605734faf1ca228ed4c74c256d050383097957213548071",
+          "description": "Post-score diagnostic on same first short LayerNorm, original endpoints, raw queue occupancy and receipt evidence. No target recalibration."
+        }
+      ]
+    },
+    {
+      "id": "CPU_FULL_LN_LOCALIZATION",
+      "result": "pass",
+      "limitation": "Post-score whole-operator counters plus a bounded queue trace. Original warm history, ELF, outputs and timing markers match.",
+      "evidence": [
+        {
+          "path": "derived/FULL_LN_DIAGNOSIS.json",
+          "sha256": "6c3d3adb9f9dc02796711f91644781efa2a63c05b1f4d6e85b81728818207506",
+          "description": "Post-score whole-operator counters plus a bounded queue trace. Original warm history, ELF, outputs and timing markers match."
+        }
+      ]
+    },
+    {
+      "id": "CPU_ANALYTICAL_INCREMENT",
+      "result": "pass",
+      "limitation": "Same two calibration capacities. Stronger of two simulation-only forecasts chosen on blind MAPE.",
+      "evidence": [
+        {
+          "path": "derived/SCORES.json",
+          "sha256": "1b1c54eb04f5c82bfb7eff930daa61c828fc8c8bad5843089afb5fc91593431e",
+          "description": "Same two calibration capacities. Stronger of two simulation-only forecasts chosen on blind MAPE."
+        }
+      ]
+    },
+    {
+      "id": "CPU_CROSS_CONFIG_REUSE",
+      "result": "pass",
+      "limitation": "Remove reuse, actually rebuild invariant data five times and compare every predicted cycle.",
+      "evidence": [
+        {
+          "path": "derived/BENCH_noreuse.json",
+          "sha256": "7345512a22872f3028e461ba351d6c756c78bda26b2ed871affcde9cdee692f5",
+          "description": "Remove reuse, actually rebuild invariant data five times and compare every predicted cycle."
+        }
+      ]
+    },
+    {
+      "id": "CPU_RAW_10X",
+      "result": "pass",
+      "limitation": "Cold raw wall comparison including historical coefficient development.",
+      "evidence": [
+        {
+          "path": "derived/COSTS.json",
+          "sha256": "ea1b3825ce8274226ed1794e22a00a39f27f4d6c4ed50d51ebdb39bc6a36a003",
+          "description": "Cold raw wall comparison including historical coefficient development."
+        }
+      ]
+    },
+    {
+      "id": "CPU_EQUAL_QUALITY_10X",
+      "result": "fail",
+      "limitation": "Predeclared mean and direction gates with at least tenfold wall advantage.",
+      "evidence": [
+        {
+          "path": "derived/COSTS.json",
+          "sha256": "ea1b3825ce8274226ed1794e22a00a39f27f4d6c4ed50d51ebdb39bc6a36a003",
+          "description": "Predeclared mean and direction gates with at least tenfold wall advantage."
+        }
+      ]
+    }
+  ],
+  "science_claims": [
+    {
+      "claim": "Using the analytical layer adds the prespecified increment over simulation-only interpolation in this holdout.",
+      "status": "supported",
+      "evidence_ids": [
+        "CPU_ANALYTICAL_INCREMENT"
+      ]
+    },
+    {
+      "claim": "The CPU predictor delivers at least tenfold wall speed at the registered accuracy and direction.",
+      "status": "contradicted",
+      "evidence_ids": [
+        "CPU_MAPE",
+        "CPU_RANK",
+        "CPU_EQUAL_QUALITY_10X"
+      ]
+    }
+  ],
+  "blockers": [
+    "Full Walker control-loop CPU, target silicon, other two WMs, RTL and PPA remain outside this local experiment."
+  ],
+  "costs": {
+    "wall_time_s": 345.42056535275367,
+    "architectural_runs": 17,
+    "rtl_runs": 0,
+    "synthesis_runs": 0,
+    "wall_scope": "Conservative deployable route including measured historical parameter development. All experiment costs in cost_ledger.csv and derived/COSTS.json."
+  },
+  "next_steps": [
+    "Localize the worst real family/capacity with matched timing-only diagnostics. Hold the next independent scenario out before any model change.",
+    "Only admitted CPU terms enter multilevel DSE. Test equal quality and cost on independent three-workload candidate selection in P6/P8."
+  ]
+}

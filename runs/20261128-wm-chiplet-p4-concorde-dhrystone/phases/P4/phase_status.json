@@ -1,0 +1,85 @@
+{
+  "schema_version": "1.0",
+  "phase": "P4",
+  "run_id": "20261128-wm-chiplet-p4-concorde-dhrystone",
+  "status": "partial",
+  "scope": "Concorde O1 Dhrystone workload on independently frozen x86 architectures and original fixed analytic fusion checkpoints.",
+  "gates": [
+    {
+      "id": "P4_DHRYSTONE_PUBLIC_KERNEL",
+      "result": "pass",
+      "evidence": [
+        {
+          "path": "derived/source_provenance.json",
+          "sha256": "5b609400e17a28fc7c2a946f48a737561e0084a33b7f6a4a0d596f961c6c710d",
+          "description": "Author source and byte-identical measurement loop"
+        },
+        {
+          "path": "raw/P4/gem5_archive_index.json",
+          "sha256": "414d635915e6792ece9a2848752fb1af5c7378e71b17b1196e6863ea1e5431c8",
+          "description": "Compressed stats, configs, and guest outputs"
+        }
+      ]
+    },
+    {
+      "id": "P4_DHRYSTONE_NEW_DESIGNS",
+      "result": "pass",
+      "evidence": [
+        {
+          "path": "derived/configuration_independence.json",
+          "sha256": "0dd1a50ee30fef1b32f6b71103d53c98f955913c9f0fc6e5c9abbc133906a426",
+          "description": "Fresh effective design tuples"
+        },
+        {
+          "path": "derived/dhrystone_evaluation.json",
+          "sha256": "db26d47db4bebc8878d9014a43833dafb0160f664419ce95abb98b2e3bd1175f",
+          "description": "Blind CPI, order, length, and hardware event contrasts"
+        }
+      ]
+    },
+    {
+      "id": "P4_DHRYSTONE_FROZEN_HEAD_TRANSFER",
+      "result": "pass",
+      "evidence": [
+        {
+          "path": "derived/prediction_seal.json",
+          "sha256": "6a131954a275ca4e49c5f8fa8499859e5f0a552231df2b5514a1af1dd91b676b",
+          "description": "Frozen outcome before all current O3 simulations"
+        },
+        {
+          "path": "derived/dhrystone_evaluation.json",
+          "sha256": "db26d47db4bebc8878d9014a43833dafb0160f664419ce95abb98b2e3bd1175f",
+          "description": "Blind CPI, order, length, and hardware event contrasts"
+        }
+      ]
+    },
+    {
+      "id": "P4_AUTHOR_MATCHED_ENVIRONMENT",
+      "result": "blocked",
+      "evidence": [],
+      "limitation": "Matched authors' build, original Concorde weights, ARM N1/TAO platform and labels unavailable."
+    }
+  ],
+  "science_claims": [
+    {
+      "claim": "The previously frozen integer-issue training-envelope intervention improves the expanded model's mean error on the new Dhrystone cohort.",
+      "status": "not_observed",
+      "evidence_ids": [
+        "P4_DHRYSTONE_FROZEN_HEAD_TRANSFER"
+      ]
+    }
+  ],
+  "blockers": [
+    "Matched Dhrystone/Concorde author artifacts and primary evaluation platform unavailable"
+  ],
+  "costs": {
+    "wall_time_s": 19.492895,
+    "architectural_runs": 20,
+    "rtl_runs": 0,
+    "synthesis_runs": 0
+  },
+  "next_steps": [
+    "Validate the published preprocessing reuse approach with a separately frozen speed and output-parity experiment",
+    "Keep author-matched accuracy and speed results separate from public x86 evidence"
+  ]
+}

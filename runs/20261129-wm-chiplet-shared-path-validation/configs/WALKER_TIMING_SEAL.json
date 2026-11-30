@@ -1,0 +1,53 @@
+{
+  "input_pins": {
+    "runs/20261129-wm-chiplet-shared-path-validation/derived/WALKER119_RECIPES.json": "fad724432433247184eff94a4589616fad83875c10ed6749029e325113b4043e",
+    "runs/20261129-wm-chiplet-shared-path-validation/derived/NPU_SHARED_ADMISSION.json": "574d5822a07426747fe2c979ecb749b798d6eb71e0cead41595578d9e5fb7c94",
+    "runs/20261129-wm-chiplet-shared-path-validation/derived/CPU_HOLDOUT_ADMISSION.json": "cd4ab856c994a8f691a85944dfe04c831973c26a1fcbf351a5d6c34da6645fdf",
+    "runs/20261129-wm-chiplet-shared-path-validation/configs/effective_A.json": "dde5f3a30897fa48404100631d137a2580b01e3f288b52df1764e5b2b908cc95",
+    "runs/20261129-wm-chiplet-shared-path-validation/configs/effective_B.json": "41b27d424e45502d94334bf8e73635773bc4314bb05c5387857497a8f83e442c",
+    "runs/20261129-wm-chiplet-shared-path-validation/runtime/work/clocked_window_reference.py": "bda5b2c3966780b5f2d139408e8b260e8fd697170826453f266fda54f246a855",
+    "runs/20261129-wm-chiplet-shared-path-validation/tools/eval_new_window.py": "49078565613404405aa8f78a79f78984e76fca9c49a98c6f6a7c0dcfdaa66616",
+    "runs/20261129-wm-chiplet-joint-calibration/derived/DDR_SERVICE_ERRORS.csv": "c8045ed48b6af7e6f96959e81bcb01c543b796bafdc7786e2c12bb0afc1dddd1",
+    "runs/20261129-wm-chiplet-joint-calibration/derived/DDR_SERVICE_ADMISSION.json": "e3bcab9d0a44f9694016648eef3555c37b9502cdb458d3a79d6826c46d3f6869",
+    "runs/20261129-wm-chiplet-joint-calibration/configs/STORAGE_REFERENCE_LOCK.json": "9faa3183eff33f0d054f59242864954487e1f0e8cb4d5316ea7e1178f058d1c8",
+    "runs/20261129-wm-chiplet-joint-calibration/tools/clocked_reference.py": "7402e1e06902a38fa79894315e29243b12b3f95407e0cf6b3c2227366190d860",
+    "runs/20261129-wm-chiplet-joint-calibration/configs/DDR_MOP4CLXOR.yaml": "9e70df4a2145448e0f0b947abf52e915bb497f6222d999e4f34c73c4d8d52892",
+    "runs/20261129-wm-chiplet-joint-calibration/runtime/work/libddr_reference.so": "17bd60115288eca25eea5aea4f2533c522a2bf5f5051aafb5a66f458fa75f368",
+    "runs/20261129-wm-chiplet-joint-calibration/runtime/work/ramulator2-src/libramulator.so": "01035ccf16f6383c9dec43bec8307691345f85665aca6ed617ba8a5565d06636",
+    "runs/20261128-wm-chiplet-p4-npu-sparseloop/derived/RTL_SERVICE_ERRORS.csv": "de9ee7ca3811358cb20ef843129c935d63d019fc34574d7243b45a1fb153b5da"
+  },
+  "npu_admitted": true,
+  "updated_resource": "A station releases its data at the status cycle; the next DMA acceptance starts at least one DMA cycle later.",
+  "applies_to": "Same single-owner, one-descriptor DMA, nonoverlapped within Tile, matched SRAM packing and prior ideal local service keys.",
+  "CPU_p4_update_applied": false,
+  "CPU_small_slice_gate_passed": false,
+  "CPU_scope": "The new real section covers 16 out of 512 rows. The rest of the CPU is the existing common model. All complete conditional times retain uncertainty.",
+  "reference_scope": "Same actual geometry with independent per-cycle port completion and request/response ordering, matched prior local RTL cycles, and stock DDR. Fresh stateful DDR on the structurally selected recipes, isolated prior descriptor references for remaining exact keys. D2D/CDC/gigahertz are assumed.",
+  "absolute_chiplet_status": "uncalibrated",
+  "unsupported_reference_keys": {},
+  "mode_budget": [
+    "prior_nominal",
+    "admitted_shared",
+    "component_reference"
+  ],
+  "evaluation_count": 6,
+  "mapper": "MOP4CLXOR",
+  "stateful_recipe_signatures": [
+    "7093782f98584d4617624c4c689bc6823b725fa00c8db2918a00443a93529df5",
+    "cbf8a9030ea01b84cacd469e6f7a74eac54086de6ac69520b71ab85ba407d4a9",
+    "a8736285e22a09bea9cdc20210affe774c63ddc3885f12db0847991ad8cca939",
+    "c60dbb1844e673f2a251acb27077313538f4dcf623da6d3cab62f4e4037be7d3",
+    "ff47ef9be45a625b1797a69a3847379aa26d3514164731398501fa78a1fe2ba9",
+    "5fe63ec86c48f4a09a862027720da2c113d36242db0d5a20400ca2ef0149ebfa",
+    "0e3f057c113f29fea21734e45c8fac35cdde88a15fca25d6f7e8e515a25545b2",
+    "5cc3f4f1d23a6fd9ef7741ef5d44109e57cba8a847dc4da66cc5501447031b8c",
+    "15f7753fbe42f7d45e280b960f2beeb0968a1bf326a837e247958095463c04d0",
+    "7a17bc16f6bff614d41ba03e1449c4064d8708a12b479117bc4bc6cbba5eaa95",
+    "0ea33af06e014bdc9247079c549c222e3280c33829d5e423fc2e641c34af6051",
+    "62b1de094da135897ac7745e2c31edb8851cca66bdb16b82fbe830a4b04bd2f6",
+    "9893ca7a3a2e9a888b2b347751199a261625c9b502585fd927458d1a347fa98f",
+    "6dad90e0899670448b94f73d70525c4cf0aa63155363422ad95c981477272cde",
+    "081953d0e6c13c4f09b23988a2465499974511b105d7460f319731d50edd61f7",
+    "04a13813b31333c1e76ddcd31a93977ecbe2146c2dcd95b1f6c0ec22404edbf1"
+  ]
+}

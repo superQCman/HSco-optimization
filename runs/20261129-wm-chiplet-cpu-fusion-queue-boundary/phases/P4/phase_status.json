@@ -1,0 +1,121 @@
+{
+  "schema_version": "1.0",
+  "phase": "P4",
+  "run_id": "20261129-wm-chiplet-cpu-fusion-queue-boundary",
+  "status": "partial",
+  "scope": "Walker 139 FP32 x86 CPU segment evaluation; frozen workload and development-only timing. Organize each scientific claim independently.",
+  "gates": [
+    {
+      "id": "CPU_MAPE",
+      "result": "pass",
+      "evidence": [
+        {
+          "path": "derived/SCORES.json",
+          "sha256": "0821d2aa9f4233840ecdc75b895d2d9a4b796a5ff87f21fb4aa620576bf44eac",
+          "description": "总体、算子与未标定容量的绝对百分比误差。"
+        }
+      ]
+    },
+    {
+      "id": "CPU_ALL_RANKS",
+      "result": "fail",
+      "evidence": [
+        {
+          "path": "derived/SCORES.json",
+          "sha256": "0821d2aa9f4233840ecdc75b895d2d9a4b796a5ff87f21fb4aa620576bf44eac",
+          "description": "全部 440 个区段配对及 10 个投影配对。"
+        }
+      ]
+    },
+    {
+      "id": "SAME_QUALITY_SPEED",
+      "result": "fail",
+      "evidence": [
+        {
+          "path": "derived/COSTS.json",
+          "sha256": "44dcedb54c928a4626ac6ccf234838e08285da02833d8d226313edc602bd7790",
+          "description": "两条固定 CPU 通道，所有标定和轨迹准备的墙钟。"
+        }
+      ]
+    },
+    {
+      "id": "CROSS_CONFIG_REUSE",
+      "result": "pass",
+      "evidence": [
+        {
+          "path": "derived/BENCH_noreuse.json",
+          "sha256": "03abd2e7bee3ea55a466169f83731a1eeb9e57dbeccfaba44298f41e5de4a34f",
+          "description": "逐档重建与共享不可变分析的精确逐点比较。"
+        }
+      ]
+    },
+    {
+      "id": "ENTRY_LAYOUT",
+      "result": "pass",
+      "evidence": [
+        {
+          "path": "derived/ENTRY_REFERENCE.json",
+          "sha256": "441877b056e9c9621b0fa6f8b79170a8aafb3d1a1a0fbd1cdb12d8afa2d929c8",
+          "description": "两种启动布局、两档容量的配对。"
+        }
+      ]
+    },
+    {
+      "id": "ANALYTICAL_VS_GENERIC",
+      "result": "pass",
+      "evidence": [
+        {
+          "path": "derived/SCORES.json",
+          "sha256": "0821d2aa9f4233840ecdc75b895d2d9a4b796a5ff87f21fb4aa620576bf44eac",
+          "description": "需求锁定的四种同标定点通用比较。"
+        }
+      ]
+    },
+    {
+      "id": "ANALYTICAL_VS_TYPE_RULE",
+      "result": "fail",
+      "evidence": [
+        {
+          "path": "derived/AUDIT.json",
+          "sha256": "db07f3de817fb265bf4c0feb3c1ac4d50377898bc60fb79bfb157ea483d82a64",
+          "description": "预见参考前登记的额外强对照，逐点重算。"
+        }
+      ]
+    }
+  ],
+  "science_claims": [
+    {
+      "claim": "Registered CPU accuracy, pairwise direction and tenfold cold execution efficiency in this window.",
+      "status": "contradicted",
+      "evidence_ids": [
+        "CPU_MAPE",
+        "CPU_ALL_RANKS",
+        "SAME_QUALITY_SPEED"
+      ]
+    },
+    {
+      "claim": "A material extra benefit of the full analytical engine beyond the type-specific simple rule on this window.",
+      "status": "not_observed",
+      "evidence_ids": [
+        "ANALYTICAL_VS_TYPE_RULE"
+      ]
+    }
+  ],
+  "blockers": [
+    "全部 440 个区段配对及 10 个投影配对。",
+    "两条固定 CPU 通道，所有标定和轨迹准备的墙钟。",
+    "预见参考前登记的额外强对照，逐点重算。"
+  ],
+  "costs": {
+    "wall_time_s": 898.537971,
+    "architectural_runs": 16,
+    "rtl_runs": 0,
+    "synthesis_runs": 0,
+    "offline_zero_tick_decode_runs": 2,
+    "scope": "Production route cold wall. Validation-only jobs and retrospective research sensitivity separately itemized."
+  },
+  "next_steps": [
+    "Resolve each failed near-threshold relation using independent matched row counts; freeze the next independent input before testing.",
+    "Use a naturally changing address/queue regime to distinguish a fixed table from the physical model before entering whole-system DSE."
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "q": 23,
+  "status": "offline cross-check passed",
+  "trace_prefix_records": 599996,
+  "trace_prefix_cycles": 127954,
+  "marker_intervals": 28,
+  "max_pending_observed": 1,
+  "latency_distinct_bins": 5,
+  "thinned_record_kinds": [
+    "A",
+    "B",
+    "C",
+    "H",
+    "M",
+    "Q"
+  ],
+  "thinned_prefix_records": 290991,
+  "full_roi_cycles": 253094,
+  "full_roi_unthinned_linear_projection": 1186797,
+  "full_roi_thinned_linear_projection": 575582,
+  "projection_limit": "extrapolation from q23 prefix only; not a bound for q23 remainder or q24/25",
+  "bounded_online_revision": "Count Q occupancy/ROB state and C/R retirement in arrays each cycle and in per-marker windows; retain a separate bounded request/marker trace and aggregate accepts/receipts throughout ROI. Use explicit missing/truncated quality flags; save timing before trace/file validation and execute guest output outside ROI."
+}

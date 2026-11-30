@@ -1,0 +1,37 @@
+{
+  "reference": "same addresses, same input and native binary text, only row count and SQ differ",
+  "partitions": [
+    {
+      "n": 2,
+      "actual_gain": 120,
+      "legacy_gain": 209.0625,
+      "interpolation_error": 89.0625,
+      "length_error": 0.0,
+      "total_error": 89.0625
+    },
+    {
+      "n": 3,
+      "actual_gain": 108,
+      "legacy_gain": 313.59375,
+      "interpolation_error": 133.59375,
+      "length_error": 72.0,
+      "total_error": 205.59375
+    },
+    {
+      "n": 4,
+      "actual_gain": 55,
+      "legacy_gain": 418.125,
+      "interpolation_error": 178.125,
+      "length_error": 185.0,
+      "total_error": 363.125
+    },
+    {
+      "n": 24,
+      "actual_gain": 1629,
+      "legacy_gain": 2508.75,
+      "interpolation_error": 1068.75,
+      "length_error": -189.0,
+      "total_error": 879.75
+    }
+  ]
+}

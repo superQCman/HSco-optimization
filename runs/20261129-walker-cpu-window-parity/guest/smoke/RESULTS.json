@@ -1,0 +1,131 @@
+{
+  "scope": "isolated checkpoint-style smoke, not e0..221 or full-window timing",
+  "complete": true,
+  "high_u32_legacy_wrong_words": [
+    2147483648,
+    4045620583,
+    4294967295
+  ],
+  "legacy_native": [
+    0.0,
+    1.0,
+    2147483648.0,
+    2147483648.0,
+    4045620480.0,
+    4294967296.0
+  ],
+  "legacy_gem5": [
+    0.0,
+    1.0,
+    2147483648.0,
+    -2147483648.0,
+    -249346720.0,
+    -1.0
+  ],
+  "corrected_native_and_gem5_exact": [
+    0.0,
+    1.0,
+    2147483648.0,
+    2147483648.0,
+    4045620480.0,
+    4294967296.0
+  ],
+  "output_except_legacy_probe_exact_to_native": true,
+  "exact_request_events": [
+    65,
+    69
+  ],
+  "e65_checked_full_sha256": "31466c33d9dc82e314363ce1fba75e54a732d114aa905de00895f29842d01a89",
+  "e65_checked_full_numeric_error": {
+    "elements_compared": 12432,
+    "max_abs": 8.940696716308594e-08,
+    "max_tolerance_fraction": 0.0015130367711662157,
+    "pass": true,
+    "bitwise_equal": false
+  },
+  "e69_scope": "native/gem5 256 deterministic activation samples after consuming isolated request-driven substitute e65 return (not CUDA oracle)",
+  "e65_return_payload_scope": "native request-driven substitute, no NPU timing",
+  "normal_events": [
+    35,
+    187
+  ],
+  "normal_exponential_max_abs_vs_cuda_per_event": {
+    "35": 1.0728836059570312e-06,
+    "1780": 4.76837158203125e-07,
+    "3651": 2.384185791015625e-07,
+    "187": 1.0728836059570312e-06
+  },
+  "topk_exact_events": [
+    425,
+    690,
+    955,
+    1220,
+    1485,
+    1750,
+    2296,
+    2561,
+    2826,
+    3091,
+    3356,
+    3621
+  ],
+  "permutation_exact_events": [
+    407,
+    672,
+    937,
+    1202,
+    1467,
+    1732,
+    2278,
+    2543,
+    2808,
+    3073,
+    3338,
+    3603
+  ],
+  "exp_exact_to_native_and_tolerance_to_CUDA_events": [
+    1780,
+    3651
+  ],
+  "sim_host_s_up_to_last_exit": 26.159501485,
+  "transition_marker": {
+    "cycles": 2145068,
+    "simulator_host_s": 7.100417605,
+    "start_tick": 3969000,
+    "end_tick": 1076503000,
+    "CPU_groups_cycles": 1870239,
+    "substitute_mailbox_visibility_cycles": 1036,
+    "marker_export_and_anchor_edges_cycles": 273793
+  },
+  "simulated_module_cycles_by_marker": {
+    "5407": 4720,
+    "5425": 43225,
+    "5672": 2474,
+    "5690": 38785,
+    "5937": 582,
+    "5955": 37312,
+    "6202": 600,
+    "6220": 38541,
+    "6467": 590,
+    "6485": 36861,
+    "6732": 555,
+    "6750": 37685,
+    "6780": 19884,
+    "7278": 609,
+    "7296": 37977,
+    "7543": 582,
+    "7561": 38387,
+    "7808": 559,
+    "7826": 38640,
+    "8073": 546,
+    "8091": 38467,
+    "8338": 560,
+    "8356": 38841,
+    "8603": 558,
+    "8621": 37683,
+    "8651": 16751,
+    "9187": 2205257
+  },
+  "full_raw_sha256": "fa687195498e07369a2ba32891901c79e6fd26176e443f4c4f832b0d5fafd7da",
+  "functional_packet_count": 45
+}

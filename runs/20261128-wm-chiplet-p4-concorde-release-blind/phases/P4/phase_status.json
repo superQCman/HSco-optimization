@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.0",
+  "run_id": "20261128-wm-chiplet-p4-concorde-release-blind",
+  "phase": "P4",
+  "status": "partial",
+  "scope": "Prospective CPU-kernel evaluation against gem5 O3",
+  "gates": [
+    {
+      "id": "unseen_program",
+      "result": "fail",
+      "evidence": [
+        {
+          "path": "derived/point_errors.csv",
+          "description": "Eight independently predeclared points in this group",
+          "sha256": "61e52fe063ae99098a3bc64a700206240f65708f85351fc7c38b524964b59545"
+        }
+      ],
+      "limitation": "5% threshold on this group alone"
+    },
+    {
+      "id": "unseen_HPCG_input",
+      "result": "pass",
+      "evidence": [
+        {
+          "path": "derived/point_errors.csv",
+          "description": "Eight independently predeclared points in this group",
+          "sha256": "61e52fe063ae99098a3bc64a700206240f65708f85351fc7c38b524964b59545"
+        }
+      ],
+      "limitation": "5% threshold on this group alone"
+    },
+    {
+      "id": "archive_and_recalculation",
+      "result": "pass",
+      "evidence": [
+        {
+          "path": "derived/verified_from_raw.json",
+          "description": "Raw archived O3 statistics and decoded instruction and resource checks",
+          "sha256": "d8b614bf44d6f1db81a633c094860ad85ca641014cbc09a4dc9057cac7d944c6"
+        }
+      ],
+      "limitation": null
+    },
+    {
+      "id": "complete_target_silicon_validation",
+      "result": "not_run",
+      "evidence": [],
+      "limitation": "Open x86 gem5 comparison only."
+    }
+  ],
+  "science_claims": [
+    {
+      "claim": "Both independent 8-point groups meet <=5% CPI MAPE.",
+      "status": "contradicted",
+      "evidence_ids": [
+        "unseen_program",
+        "unseen_HPCG_input"
+      ]
+    },
+    {
+      "claim": "The model was fixed before O3 timing collection.",
+      "status": "supported",
+      "evidence_ids": [
+        "archive_and_recalculation"
+      ]
+    }
+  ],
+  "blockers": [
+    "Independent cross-workload accuracy criteria remain unmet. See separate group scores and per-program errors."
+  ],
+  "next_steps": [
+    "Isolate remaining configuration sensitivity with a controlled intervention, then freeze the model for independent verification.",
+    "Measure speed with front-end capture, preparation and query phases accounted for before chiplet integration."
+  ],
+  "costs": {
+    "wall_time_s": 46.393269000000004,
+    "architectural_runs": 20,
+    "rtl_runs": 0,
+    "synthesis_runs": 0
+  }
+}

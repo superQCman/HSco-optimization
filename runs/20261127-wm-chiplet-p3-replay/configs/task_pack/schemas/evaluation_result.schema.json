@@ -1,0 +1,396 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Unified DSE evaluation result",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "run_id",
+    "workload_id",
+    "scenario_id",
+    "hardware_id",
+    "policy_id",
+    "input_hash",
+    "effective_config_hash",
+    "fidelity",
+    "result_status",
+    "calibration_status",
+    "scope",
+    "metrics",
+    "constraints",
+    "quality",
+    "support",
+    "provenance",
+    "cost"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "run_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "workload_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "scenario_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "hardware_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "policy_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "input_hash": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "effective_config_hash": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "fidelity": {
+      "enum": [
+        "analytic_event",
+        "architectural_sim",
+        "rtl_sim",
+        "synthesis",
+        "functional_reference"
+      ]
+    },
+    "result_status": {
+      "enum": [
+        "valid",
+        "approximate",
+        "invalid",
+        "unsupported",
+        "blocked",
+        "failed"
+      ]
+    },
+    "calibration_status": {
+      "enum": [
+        "uncalibrated",
+        "calibrated",
+        "independently_validated",
+        "not_applicable"
+      ]
+    },
+    "scope": {
+      "type": "object",
+      "required": [
+        "timing_window",
+        "cold_warm",
+        "assumptions"
+      ],
+      "properties": {
+        "timing_window": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "cold_warm": {
+          "enum": [
+            "cold",
+            "warm",
+            "mixed_explicit",
+            "not_applicable",
+            "unknown"
+          ]
+        },
+        "assumptions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "metrics": {
+      "type": "object",
+      "required": [
+        "target_latency_s",
+        "energy_j",
+        "area_mm2",
+        "average_power_w",
+        "peak_memory_bytes"
+      ],
+      "properties": {
+        "target_latency_s": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "energy_j": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "area_mm2": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "average_power_w": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "peak_memory_bytes": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        }
+      }
+    },
+    "constraints": {
+      "type": "object",
+      "required": [
+        "functional",
+        "structural",
+        "ppa"
+      ],
+      "properties": {
+        "functional": {
+          "enum": [
+            "feasible",
+            "infeasible",
+            "unknown",
+            "not_applicable"
+          ]
+        },
+        "structural": {
+          "enum": [
+            "feasible",
+            "infeasible",
+            "unknown",
+            "not_applicable"
+          ]
+        },
+        "ppa": {
+          "enum": [
+            "feasible",
+            "infeasible",
+            "unknown",
+            "not_applicable"
+          ]
+        }
+      }
+    },
+    "quality": {
+      "type": "object",
+      "required": [
+        "status",
+        "metrics",
+        "contract_ref"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "passed",
+            "failed",
+            "not_measured",
+            "not_applicable"
+          ]
+        },
+        "metrics": {
+          "type": "object"
+        },
+        "contract_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "support": {
+      "type": "object",
+      "required": [
+        "in_support",
+        "missing_mechanisms",
+        "extrapolation"
+      ],
+      "properties": {
+        "in_support": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "missing_mechanisms": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "extrapolation": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "required": [
+        "model_version",
+        "parameter_version",
+        "raw_logs",
+        "reference_independence"
+      ],
+      "properties": {
+        "model_version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "parameter_version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "raw_logs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "reference_independence": {
+          "enum": [
+            "independent_for_declared_mechanisms",
+            "shared_mechanisms_disclosed",
+            "not_a_reference",
+            "unknown"
+          ]
+        }
+      }
+    },
+    "cost": {
+      "type": "object",
+      "required": [
+        "evaluator_wall_time_s",
+        "cpu_core_seconds",
+        "gpu_seconds",
+        "cache_hit"
+      ],
+      "properties": {
+        "evaluator_wall_time_s": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "cpu_core_seconds": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "gpu_seconds": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "cache_hit": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "result_status": {
+            "enum": [
+              "valid",
+              "approximate"
+            ]
+          },
+          "fidelity": {
+            "enum": [
+              "analytic_event",
+              "architectural_sim"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "metrics": {
+            "properties": {
+              "target_latency_s": {
+                "type": "number",
+                "minimum": 0
+              }
+            }
+          },
+          "input_hash": {
+            "type": "string"
+          },
+          "effective_config_hash": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "result_status": {
+            "enum": [
+              "invalid",
+              "unsupported",
+              "blocked",
+              "failed"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "metrics": {
+            "properties": {
+              "target_latency_s": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

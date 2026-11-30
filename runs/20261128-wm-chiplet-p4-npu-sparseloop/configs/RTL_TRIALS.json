@@ -1,0 +1,584 @@
+{
+  "array": {
+    "real": [
+      {
+        "id": 85,
+        "shape": [
+          1,
+          128,
+          24,
+          1
+        ],
+        "stall_period": 0,
+        "legacy_cycles": 433,
+        "structural_nominal_cycles": 328
+      }
+    ],
+    "control": [
+      {
+        "id": 185,
+        "shape": [
+          1,
+          128,
+          24,
+          1
+        ],
+        "stall_period": 8,
+        "legacy_cycles": 433,
+        "structural_nominal_cycles": 328
+      }
+    ],
+    "holdout": [
+      {
+        "id": 301,
+        "shape": [
+          1,
+          128,
+          256,
+          1
+        ],
+        "stall_period": 0,
+        "legacy_cycles": 2289,
+        "structural_nominal_cycles": 2184
+      },
+      {
+        "id": 302,
+        "shape": [
+          1,
+          128,
+          512,
+          1
+        ],
+        "stall_period": 0,
+        "legacy_cycles": 4337,
+        "structural_nominal_cycles": 4232
+      },
+      {
+        "id": 303,
+        "shape": [
+          1,
+          128,
+          518,
+          1
+        ],
+        "stall_period": 0,
+        "legacy_cycles": 4385,
+        "structural_nominal_cycles": 4280
+      },
+      {
+        "id": 304,
+        "shape": [
+          24,
+          12,
+          512,
+          1
+        ],
+        "stall_period": 0,
+        "legacy_cycles": 1086,
+        "structural_nominal_cycles": 1088
+      },
+      {
+        "id": 305,
+        "shape": [
+          24,
+          128,
+          512,
+          1
+        ],
+        "stall_period": 0,
+        "legacy_cycles": 8684,
+        "structural_nominal_cycles": 8816
+      },
+      {
+        "id": 306,
+        "shape": [
+          24,
+          128,
+          518,
+          1
+        ],
+        "stall_period": 0,
+        "legacy_cycles": 8780,
+        "structural_nominal_cycles": 8912
+      },
+      {
+        "id": 307,
+        "shape": [
+          64,
+          101,
+          512,
+          0
+        ],
+        "stall_period": 0,
+        "legacy_cycles": 15176,
+        "structural_nominal_cycles": 15160
+      },
+      {
+        "id": 308,
+        "shape": [
+          64,
+          101,
+          512,
+          1
+        ],
+        "stall_period": 0,
+        "legacy_cycles": 15202,
+        "structural_nominal_cycles": 15564
+      },
+      {
+        "id": 309,
+        "shape": [
+          64,
+          128,
+          512,
+          0
+        ],
+        "stall_period": 0,
+        "legacy_cycles": 17344,
+        "structural_nominal_cycles": 17376
+      },
+      {
+        "id": 310,
+        "shape": [
+          64,
+          128,
+          512,
+          1
+        ],
+        "stall_period": 0,
+        "legacy_cycles": 17376,
+        "structural_nominal_cycles": 17888
+      },
+      {
+        "id": 311,
+        "shape": [
+          64,
+          128,
+          518,
+          0
+        ],
+        "stall_period": 0,
+        "legacy_cycles": 17536,
+        "structural_nominal_cycles": 17568
+      },
+      {
+        "id": 312,
+        "shape": [
+          64,
+          128,
+          518,
+          1
+        ],
+        "stall_period": 0,
+        "legacy_cycles": 17568,
+        "structural_nominal_cycles": 18080
+      },
+      {
+        "id": 313,
+        "shape": [
+          128,
+          12,
+          512,
+          1
+        ],
+        "stall_period": 0,
+        "legacy_cycles": 4342,
+        "structural_nominal_cycles": 4408
+      },
+      {
+        "id": 314,
+        "shape": [
+          128,
+          101,
+          512,
+          0
+        ],
+        "stall_period": 0,
+        "legacy_cycles": 30352,
+        "structural_nominal_cycles": 30320
+      },
+      {
+        "id": 315,
+        "shape": [
+          128,
+          101,
+          512,
+          1
+        ],
+        "stall_period": 0,
+        "legacy_cycles": 30403,
+        "structural_nominal_cycles": 31128
+      },
+      {
+        "id": 316,
+        "shape": [
+          128,
+          128,
+          512,
+          0
+        ],
+        "stall_period": 0,
+        "legacy_cycles": 34688,
+        "structural_nominal_cycles": 34752
+      },
+      {
+        "id": 317,
+        "shape": [
+          128,
+          128,
+          512,
+          1
+        ],
+        "stall_period": 0,
+        "legacy_cycles": 34752,
+        "structural_nominal_cycles": 35776
+      },
+      {
+        "id": 318,
+        "shape": [
+          128,
+          128,
+          518,
+          0
+        ],
+        "stall_period": 0,
+        "legacy_cycles": 35072,
+        "structural_nominal_cycles": 35136
+      },
+      {
+        "id": 319,
+        "shape": [
+          128,
+          128,
+          518,
+          1
+        ],
+        "stall_period": 0,
+        "legacy_cycles": 35136,
+        "structural_nominal_cycles": 36160
+      }
+    ]
+  },
+  "dma": {
+    "real_read": [
+      {
+        "id": 84,
+        "kind": "dma_read",
+        "bytes": 12896,
+        "stall_period": 0,
+        "real_data": true,
+        "legacy_cycles": 409
+      }
+    ],
+    "real_write": [
+      {
+        "id": 86,
+        "kind": "dma_write",
+        "bytes": 512,
+        "stall_period": 0,
+        "real_data": true,
+        "legacy_cycles": 22
+      }
+    ],
+    "development": [
+      {
+        "id": 110,
+        "kind": "dma_read",
+        "bytes": 32,
+        "stall_period": 0,
+        "real_data": false,
+        "legacy_cycles": 7
+      },
+      {
+        "id": 111,
+        "kind": "dma_read",
+        "bytes": 4096,
+        "stall_period": 0,
+        "real_data": false,
+        "legacy_cycles": 134
+      },
+      {
+        "id": 112,
+        "kind": "dma_read",
+        "bytes": 4100,
+        "stall_period": 0,
+        "real_data": false,
+        "legacy_cycles": 135
+      },
+      {
+        "id": 113,
+        "kind": "dma_read",
+        "bytes": 8192,
+        "stall_period": 0,
+        "real_data": false,
+        "legacy_cycles": 262
+      },
+      {
+        "id": 114,
+        "kind": "dma_write",
+        "bytes": 32,
+        "stall_period": 0,
+        "real_data": false,
+        "legacy_cycles": 7
+      },
+      {
+        "id": 115,
+        "kind": "dma_write",
+        "bytes": 4096,
+        "stall_period": 0,
+        "real_data": false,
+        "legacy_cycles": 134
+      },
+      {
+        "id": 116,
+        "kind": "dma_write",
+        "bytes": 4100,
+        "stall_period": 0,
+        "real_data": false,
+        "legacy_cycles": 135
+      },
+      {
+        "id": 117,
+        "kind": "dma_write",
+        "bytes": 8192,
+        "stall_period": 0,
+        "real_data": false,
+        "legacy_cycles": 262
+      }
+    ],
+    "control": [
+      {
+        "id": 184,
+        "kind": "dma_read",
+        "bytes": 12896,
+        "stall_period": 8,
+        "real_data": false,
+        "legacy_cycles": 409
+      }
+    ],
+    "holdout": [
+      {
+        "id": 401,
+        "kind": "dma_read",
+        "bytes": 73776,
+        "stall_period": 0,
+        "real_data": false,
+        "legacy_cycles": 2312
+      },
+      {
+        "id": 402,
+        "kind": "dma_read",
+        "bytes": 132608,
+        "stall_period": 0,
+        "real_data": false,
+        "legacy_cycles": 4150
+      },
+      {
+        "id": 403,
+        "kind": "dma_read",
+        "bytes": 264704,
+        "stall_period": 0,
+        "real_data": false,
+        "legacy_cycles": 8278
+      },
+      {
+        "id": 404,
+        "kind": "dma_read",
+        "bytes": 267800,
+        "stall_period": 0,
+        "real_data": false,
+        "legacy_cycles": 8375
+      },
+      {
+        "id": 405,
+        "kind": "dma_read",
+        "bytes": 286768,
+        "stall_period": 0,
+        "real_data": false,
+        "legacy_cycles": 8968
+      },
+      {
+        "id": 406,
+        "kind": "dma_read",
+        "bytes": 311808,
+        "stall_period": 0,
+        "real_data": false,
+        "legacy_cycles": 9750
+      },
+      {
+        "id": 407,
+        "kind": "dma_read",
+        "bytes": 315456,
+        "stall_period": 0,
+        "real_data": false,
+        "legacy_cycles": 9864
+      },
+      {
+        "id": 408,
+        "kind": "dma_read",
+        "bytes": 337920,
+        "stall_period": 0,
+        "real_data": false,
+        "legacy_cycles": 10566
+      },
+      {
+        "id": 409,
+        "kind": "dma_read",
+        "bytes": 338324,
+        "stall_period": 0,
+        "real_data": false,
+        "legacy_cycles": 10579
+      },
+      {
+        "id": 410,
+        "kind": "dma_read",
+        "bytes": 393216,
+        "stall_period": 0,
+        "real_data": false,
+        "legacy_cycles": 12294
+      },
+      {
+        "id": 411,
+        "kind": "dma_read",
+        "bytes": 393728,
+        "stall_period": 0,
+        "real_data": false,
+        "legacy_cycles": 12310
+      },
+      {
+        "id": 412,
+        "kind": "dma_read",
+        "bytes": 397824,
+        "stall_period": 0,
+        "real_data": false,
+        "legacy_cycles": 12438
+      },
+      {
+        "id": 413,
+        "kind": "dma_read",
+        "bytes": 398336,
+        "stall_period": 0,
+        "real_data": false,
+        "legacy_cycles": 12454
+      },
+      {
+        "id": 414,
+        "kind": "dma_read",
+        "bytes": 468992,
+        "stall_period": 0,
+        "real_data": false,
+        "legacy_cycles": 14662
+      },
+      {
+        "id": 415,
+        "kind": "dma_read",
+        "bytes": 469396,
+        "stall_period": 0,
+        "real_data": false,
+        "legacy_cycles": 14675
+      },
+      {
+        "id": 416,
+        "kind": "dma_read",
+        "bytes": 524288,
+        "stall_period": 0,
+        "real_data": false,
+        "legacy_cycles": 16390
+      },
+      {
+        "id": 417,
+        "kind": "dma_read",
+        "bytes": 524800,
+        "stall_period": 0,
+        "real_data": false,
+        "legacy_cycles": 16406
+      },
+      {
+        "id": 418,
+        "kind": "dma_read",
+        "bytes": 530432,
+        "stall_period": 0,
+        "real_data": false,
+        "legacy_cycles": 16582
+      },
+      {
+        "id": 419,
+        "kind": "dma_read",
+        "bytes": 530944,
+        "stall_period": 0,
+        "real_data": false,
+        "legacy_cycles": 16598
+      },
+      {
+        "id": 421,
+        "kind": "dma_write",
+        "bytes": 1152,
+        "stall_period": 0,
+        "real_data": false,
+        "legacy_cycles": 42
+      },
+      {
+        "id": 422,
+        "kind": "dma_write",
+        "bytes": 6144,
+        "stall_period": 0,
+        "real_data": false,
+        "legacy_cycles": 198
+      },
+      {
+        "id": 423,
+        "kind": "dma_write",
+        "bytes": 12288,
+        "stall_period": 0,
+        "real_data": false,
+        "legacy_cycles": 390
+      },
+      {
+        "id": 424,
+        "kind": "dma_write",
+        "bytes": 25856,
+        "stall_period": 0,
+        "real_data": false,
+        "legacy_cycles": 814
+      },
+      {
+        "id": 425,
+        "kind": "dma_write",
+        "bytes": 32768,
+        "stall_period": 0,
+        "real_data": false,
+        "legacy_cycles": 1030
+      },
+      {
+        "id": 426,
+        "kind": "dma_write",
+        "bytes": 51712,
+        "stall_period": 0,
+        "real_data": false,
+        "legacy_cycles": 1622
+      },
+      {
+        "id": 427,
+        "kind": "dma_write",
+        "bytes": 65536,
+        "stall_period": 0,
+        "real_data": false,
+        "legacy_cycles": 2054
+      }
+    ]
+  },
+  "pins": {
+    "runs/20261128-wm-chiplet-p4-npu-sparseloop/configs/FRAGMENT_BUDGET_LOCK.json": "bcd3fd25f5f5cfcdac3a2cbea11f37d1481372a590996ac234dfc655df2a86f9",
+    "runs/20261128-wm-chiplet-p4-npu-sparseloop/derived/REAL_SERVICE_INVENTORY.json": "035a1e5b93fe4625b645d38f1b332e2c27cea323ac271e39577a013ff732ac4a",
+    "runs/20261128-wm-chiplet-p4-npu-sparseloop/sources/BACKENDS.json": "a59a3057a59e4e0a3fb6b79f7b41b74a4b3d0897bfce9ddda5f099e825b79f32",
+    "runs/20261128-wm-chiplet-p4-npu-sparseloop/tools/freeze_rtl_trials.py": "a98366d953ec6aa4e3fa8ddb4a0dc04b30aa9d4f05a61d1b125224a207cff98b",
+    "runs/20261127-wm-chiplet-p4-baselines/configs/REAL_FRAGMENTS.json": "f8012e0837c0496bc7985d96c1798aae28b6c1e2131ece9ddfecf24472d13d5d",
+    "runs/20261127-wm-chiplet-p3-replay/configs/effective_A.json": "a570acd3859a7f78b07f8b0f6e1f97575e1c647b5e00c7583766731c4a529a95",
+    "runs/20261127-wm-chiplet-p3-replay/configs/effective_B.json": "75eed9ad047b85b6c984def03e417f0b5ae21c49f7652926f57bdd4d68c9f919",
+    "runs/20261127-wm-chiplet-p3-replay/raw/P2/td_capture/qualification.json": "ada3c44777b35f5658bf4c1a9fe8d4f6f9fcceff289a09cbd0b4f8a3ce179495",
+    "runs/20261128-wm-chiplet-p4-npu-sparseloop/rtl/os_reference.sv": "086eee8da366d94fad488751614662d88674ca41cf8ff6768f091a0e70019d8e",
+    "runs/20261128-wm-chiplet-p4-npu-sparseloop/rtl/tb_local_dma.sv": "03ae72a69b9e003d5793969ee19bf1d10ea2a6e5bd7000689362672c876d29ca",
+    "runs/20261128-wm-chiplet-p4-npu-sparseloop/rtl/tb_os_reference.sv": "ea2e7f9a9d477648d891218dd5ede467bc30418aa6424043114c07ea19e3a256"
+  },
+  "policy": "Array nominal predictions fixed before RTL. Held-out DMA labels frozen now; DMA cost parameters and predictions freeze after development and before held-out RTL."
+}

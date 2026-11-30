@@ -1,0 +1,82 @@
+{
+  "schema_version": "1.0",
+  "phase": "P3",
+  "run_id": "20261129-wm-chiplet-shared-path-validation",
+  "status": "partial",
+  "scope": "2026-11-29 TD-MPC2+AdaReP CPU/sharing and independent Walker-119 validation round.",
+  "gates": [
+    {
+      "id": "MAPPED_WORK_CONSERVATION",
+      "result": "pass",
+      "limitation": "Same functional source and MAC with true SRAM tiling and per-step counting.",
+      "evidence": [
+        {
+          "path": "derived/WALKER119_RECIPES.json",
+          "sha256": "fad724432433247184eff94a4589616fad83875c10ed6749029e325113b4043e",
+          "description": "Same functional source and MAC with true SRAM tiling and per-step counting."
+        },
+        {
+          "path": "derived/WALKER119_PER_STEP.csv",
+          "sha256": "916e92852316727d02e6734e818648c1606272111ce0acb09c838563eb05cb45",
+          "description": "Same functional source and MAC with true SRAM tiling and per-step counting."
+        }
+      ]
+    },
+    {
+      "id": "SCOPED_RANK_ORDER",
+      "result": "pass",
+      "limitation": "Matched 640 KiB ahead under frozen common CPU, DDR and interconnect reference settings.",
+      "evidence": [
+        {
+          "path": "configs/WALKER_TIMING_SEAL.json",
+          "sha256": "51050fffd0c808a15d03f5604e55d0491df4750054eaf32261f4584c6e14a9b6",
+          "description": "Matched 640 KiB ahead under frozen common CPU, DDR and interconnect reference settings."
+        },
+        {
+          "path": "derived/WALKER119_COMPARISON.json",
+          "sha256": "24d12f2b546e65eb64a930ab1807b7251d5a1a114240698ef3525375381bb0ea",
+          "description": "Matched 640 KiB ahead under frozen common CPU, DDR and interconnect reference settings."
+        },
+        {
+          "path": "raw/P3/WALKER119_STATEFUL_DDR.csv",
+          "sha256": "b620a59f98cab1d3aad0cd6c8cfe921972392cd25b947ed7a05d0640aeecca17",
+          "description": "Matched 640 KiB ahead under frozen common CPU, DDR and interconnect reference settings."
+        }
+      ]
+    },
+    {
+      "id": "COMPLETE_TARGET_ABSOLUTE",
+      "result": "blocked",
+      "limitation": "CPU absolute full window, target D2D timing and frequency remain unresolved.",
+      "evidence": []
+    }
+  ],
+  "science_claims": [
+    {
+      "claim": "640 KiB is faster under this new held-out pathway's scoped assumptions.",
+      "status": "supported",
+      "evidence_ids": [
+        "SCOPED_RANK_ORDER"
+      ]
+    },
+    {
+      "claim": "Absolute target chip time is independently calibrated.",
+      "status": "inconclusive",
+      "evidence_ids": [
+        "COMPLETE_TARGET_ABSOLUTE"
+      ]
+    }
+  ],
+  "blockers": [
+    "No full target CPU, D2D and PHY matched timing, so the device times are proxies."
+  ],
+  "costs": {
+    "wall_time_s": 11.666371000000002,
+    "architectural_runs": 16,
+    "rtl_runs": 0,
+    "synthesis_runs": 0
+  },
+  "next_steps": [
+    "Replace the common CPU proxy only after matching qualified CPU regions and exact target service coverage."
+  ]
+}

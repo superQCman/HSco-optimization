@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "allowed_phases": [
+    "P0",
+    "P1",
+    "P2",
+    "P3"
+  ],
+  "scope": "paired functional reference and event replay follow-up",
+  "P0": {
+    "gpu_jobs": 0,
+    "source": "recheck frozen assets and local device at launch"
+  },
+  "P1": {
+    "score_runs": 0
+  },
+  "P2": {
+    "real_smoke_scenarios": 1,
+    "scene_id": "walker-walk-119",
+    "window_steps": {
+      "first": 0,
+      "past_last": 32
+    },
+    "max_launch_attempts": 2,
+    "max_total_gpu_allocation_budget_s": 320,
+    "passes_per_launch": 3,
+    "max_started_rollouts": 6,
+    "retry_condition": "At most one retry for a diagnosed technical launch, capture or write failure, using the same workload and tolerances. Stop after a completed comparison or any quality gate failure.",
+    "measured_jobs_parallelism": 1,
+    "gpu_memory_limit_source": "one full H100 selected by the existing idle-device preflight",
+    "container_memory_bytes": 8589934592,
+    "container_cpu_limit": 2,
+    "intraop_torch_threads": 1
+  },
+  "P3": {
+    "hardware_configs": [
+      "A",
+      "B"
+    ],
+    "max_real_analytic_evaluations": 2,
+    "evaluator_timeout_s": 180,
+    "evaluator_address_space_bytes": 3221225472,
+    "max_verifier_attempts": 2,
+    "verifier_timeout_s": 200,
+    "mechanism_suite_attempts": 2,
+    "event_jobs_require_full_paired_gate": true,
+    "architectural_sim_budget": 0,
+    "rtl_budget": 0,
+    "synthesis_budget": 0
+  },
+  "max_cpu_workers": 4,
+  "max_concurrent_gpu_jobs": 1,
+  "p4_or_later_authorized": false
+}

@@ -1,0 +1,27 @@
+{
+  "calibration_ini": "runs/20261128-wm-chiplet-p4-concorde-hpcg-independent-grid/raw/P4/o3_hpcg_local_larger_q6/config.ini.gz",
+  "config_sha256": "899f3a0c38940d70fca6828f685d02dd14b93fb17733f4d02d147751a8220b29",
+  "direct_dcache_port": "system.cpu.dcache.cpu_side",
+  "sequential_access": false,
+  "tag_cycles": 2,
+  "data_cycles": 2,
+  "issue_to_execute_cycles": 1,
+  "resident_ready_hit_cycles": 3,
+  "legacy_l1d_cycles": 4,
+  "remaining_service_cycles": {
+    "l1i": 4,
+    "l1d": 4,
+    "l2": 10,
+    "llc": 30,
+    "ram": 180,
+    "int": 1,
+    "imul": 3,
+    "idiv": 20,
+    "fp_add": 2,
+    "fp_mul": 4,
+    "store": 1,
+    "branch": 1,
+    "barrier": 1
+  },
+  "static_config_only": true
+}

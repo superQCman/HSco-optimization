@@ -1,0 +1,114 @@
+{
+  "schema_version": "1.0",
+  "phase": "P2",
+  "run_id": "20261127-wm-chiplet-p3-replay",
+  "status": "passed",
+  "scope": "同一环境的 A 轻采、A 详细采与 B 轻采通过逐步比较，输出同一真实连续轨迹及逻辑 IR。",
+  "gates": [
+    {
+      "id": "A05",
+      "result": "pass",
+      "evidence": [
+        {
+          "path": "raw/P2/td_capture/qualification.json",
+          "sha256": "ada3c44777b35f5658bf4c1a9fe8d4f6f9fcceff289a09cbd0b4f8a3ce179495",
+          "description": "qualification.json"
+        },
+        {
+          "path": "raw/P2/capture_paired_01.log",
+          "sha256": "ad460e4bdba1d4fc7d6c7ac0abd82cc13b7c9bf86950968b2af13996bbbd3f5e",
+          "description": "capture_paired_01.log"
+        }
+      ],
+      "limitation": null
+    },
+    {
+      "id": "A06",
+      "result": "pass",
+      "evidence": [
+        {
+          "path": "raw/P2/td_capture/qualification.json",
+          "sha256": "ada3c44777b35f5658bf4c1a9fe8d4f6f9fcceff289a09cbd0b4f8a3ce179495",
+          "description": "qualification.json"
+        },
+        {
+          "path": "workloads/tdmpc2_adarep/trace_audit.json",
+          "sha256": "a43abf0c44207953cd1fc6d5365951eab17f00939b6db7f85044b0375a07e834",
+          "description": "trace_audit.json"
+        }
+      ],
+      "limitation": null
+    },
+    {
+      "id": "A07",
+      "result": "pass",
+      "evidence": [
+        {
+          "path": "raw/P2/td_capture/equivalence.json",
+          "sha256": "00d05c0be57b7d62257a98f0dd900a7174a5a099770dd3467313eb00f0c38a2e",
+          "description": "equivalence.json"
+        },
+        {
+          "path": "raw/P2/td_capture/qualification.json",
+          "sha256": "ada3c44777b35f5658bf4c1a9fe8d4f6f9fcceff289a09cbd0b4f8a3ce179495",
+          "description": "qualification.json"
+        }
+      ],
+      "limitation": "Paired common-FP32 case only"
+    },
+    {
+      "id": "A08",
+      "result": "pass",
+      "evidence": [
+        {
+          "path": "workloads/tdmpc2_adarep/state_manifest.json",
+          "sha256": "3f19e681207eff2748e2e938e8c9cb9de9d7467e32825c6baa1536d4905cfe1f",
+          "description": "state_manifest.json"
+        },
+        {
+          "path": "configs/TD_SCENARIO.json",
+          "sha256": "4d8fc44780e18e8f31b0cbee941dc58e206e3c02a7bd47e95e017a9b84c45416",
+          "description": "TD_SCENARIO.json"
+        }
+      ],
+      "limitation": null
+    },
+    {
+      "id": "A09",
+      "result": "pass",
+      "evidence": [
+        {
+          "path": "raw/P2/td_capture/paired.json",
+          "sha256": "0f82e7a77654b8a0d96e645738ddbb5516238e1a672f0ed49fbb2020f286fffb",
+          "description": "paired.json"
+        },
+        {
+          "path": "raw/P2/td_capture/qualification.json",
+          "sha256": "ada3c44777b35f5658bf4c1a9fe8d4f6f9fcceff289a09cbd0b4f8a3ce179495",
+          "description": "qualification.json"
+        }
+      ],
+      "limitation": "Ordered single pair"
+    }
+  ],
+  "science_claims": [
+    {
+      "claim": "32 步范围内动作、观测、分支、回报和算子签名匹配",
+      "status": "supported",
+      "evidence_ids": [
+        "A07"
+      ]
+    }
+  ],
+  "blockers": [],
+  "costs": {
+    "wall_time_s": 93.34891999999999,
+    "measured_host_cpu_s": 12.46,
+    "architectural_runs": 0,
+    "rtl_runs": 0,
+    "synthesis_runs": 0,
+    "gpu_allocation_s": 80.737113,
+    "analytic_evaluations": 0
+  },
+  "next_steps": []
+}

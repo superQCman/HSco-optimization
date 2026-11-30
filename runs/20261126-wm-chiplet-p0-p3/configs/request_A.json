@@ -1,0 +1,7 @@
+{
+  "run_id": "20261126-wm-chiplet-p0-p3",
+  "config": "runs/20261126-wm-chiplet-p0-p3/configs/effective_A.json",
+  "logical_ir": "runs/20261126-wm-chiplet-p0-p3/workloads/tdmpc2_adarep/logical_ir.json",
+  "equivalence": "runs/20261126-wm-chiplet-p0-p3/raw/P3/tiled_reference/equivalence.json",
+  "output": "runs/20261126-wm-chiplet-p0-p3/derived/candidate_A"
+}

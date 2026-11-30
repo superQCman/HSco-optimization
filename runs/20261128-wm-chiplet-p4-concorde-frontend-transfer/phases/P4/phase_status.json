@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.0",
+  "run_id": "20261128-wm-chiplet-p4-concorde-frontend-transfer",
+  "phase": "P4",
+  "status": "partial",
+  "scope": "Prospectively frozen instruction-supply and redirect extension on public x86 gem5.",
+  "gates": [
+    {
+      "id": "unseen_program",
+      "result": "fail",
+      "evidence": [
+        {
+          "path": "derived/all_point_errors.csv",
+          "sha256": "833e9e91c08a7d4403ee6ee8238c5d72a2b84daca6e0ca6d38bff49c7c91e740",
+          "description": "Eight prospectively sealed points; threshold 5% per bucket."
+        }
+      ],
+      "limitation": "Eight prospectively sealed points; threshold 5% per bucket."
+    },
+    {
+      "id": "unseen_HPCG_input",
+      "result": "pass",
+      "evidence": [
+        {
+          "path": "derived/all_point_errors.csv",
+          "sha256": "833e9e91c08a7d4403ee6ee8238c5d72a2b84daca6e0ca6d38bff49c7c91e740",
+          "description": "Eight prospectively sealed points; threshold 5% per bucket."
+        }
+      ],
+      "limitation": "Eight prospectively sealed points; threshold 5% per bucket."
+    },
+    {
+      "id": "timing_blind",
+      "result": "pass",
+      "evidence": [
+        {
+          "path": "derived/verified_from_raw.json",
+          "sha256": "2a30c5f7a36f09aa8c784dc82e398f99f20f8ad996502841479f86ee4903a7cf",
+          "description": "Input, point and forecast hashes and cost arithmetic checked independently."
+        }
+      ],
+      "limitation": "Input, point and forecast hashes and cost arithmetic checked independently."
+    },
+    {
+      "id": "target_silicon_or_full_WM",
+      "result": "not_run",
+      "evidence": [],
+      "limitation": "This CPU-kernel experiment supplies x86 simulator references only."
+    }
+  ],
+  "science_claims": [
+    {
+      "claim": "The frozen candidate meets both 5% mean absolute CPI percentage error gates.",
+      "status": "contradicted",
+      "evidence_ids": [
+        "unseen_program",
+        "unseen_HPCG_input"
+      ]
+    },
+    {
+      "claim": "All four forecast heads were sealed before any held-out O3 reference.",
+      "status": "supported",
+      "evidence_ids": [
+        "timing_blind"
+      ]
+    }
+  ],
+  "blockers": [
+    "Author private training/test artifacts and original runnable model remain unavailable.",
+    "Independent external-workload accuracy or hardware sensitivity remains to be established at wider scope."
+  ],
+  "next_steps": [
+    "Use diagnosed exposed stage delays to test the next falsifiable hypothesis on independent data. Retain failed groups and legacy controls."
+  ],
+  "costs": {
+    "wall_time_s": 119.19279837608337,
+    "architectural_runs": 26,
+    "rtl_runs": 0,
+    "synthesis_runs": 0
+  }
+}

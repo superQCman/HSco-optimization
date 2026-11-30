@@ -1,0 +1,53 @@
+{
+  "scope": "Bounded P4 pilot. Metered commands through report invocation. Preflight reads and report/validation overhead archived in commands.log and raw logs.",
+  "max_microbenchmark_config_pairs": 24,
+  "executed_pairs": 24,
+  "cpu_microbenchmark_pairs": 16,
+  "npu_microbenchmark_pairs": 8,
+  "architectural_reference_batches": 1,
+  "detailed_whole_system_simulations": 0,
+  "remaining_microbenchmark_pairs": 0,
+  "cpu_only_container_launches": 3,
+  "cpu_container_allocation_s": {
+    "cpu_calibration": 6.039138,
+    "cpu_development": 5.465814,
+    "npu_scalesim_development": 1.200305
+  },
+  "cpu_container_allocation_total_s": 12.705257,
+  "max_concurrent_benchmark_cpu_workers": 1,
+  "reference_process_resources": {
+    "cpu_calibration": {
+      "record": "resources",
+      "wall_s": 3.099506655,
+      "user_cpu_s": 4.675763,
+      "system_cpu_s": 0.316254,
+      "peak_rss_kib": 512936,
+      "completed_cases": 10
+    },
+    "cpu_development": {
+      "record": "resources",
+      "wall_s": 1.779733363,
+      "user_cpu_s": 4.02501,
+      "system_cpu_s": 0.35208799999999996,
+      "peak_rss_kib": 498596,
+      "completed_cases": 6
+    },
+    "npu_scalesim_development": {
+      "wall_s": 0.40251367911696434,
+      "user_cpu_s": 0.492683,
+      "system_cpu_s": 0.166876,
+      "peak_rss_kib": 63364
+    }
+  },
+  "measured_host_command_cpu_core_s": 12.160000000000002,
+  "measured_reference_process_cpu_core_s": 10.028674,
+  "measured_total_cpu_core_h": 0.006163520555555556,
+  "measured_host_command_wall_s_sum": 36.390010000000004,
+  "reference_process_peak_rss_kib": 512936,
+  "gpu_jobs": 0,
+  "gpu_device_s": 0,
+  "rtl_runs": 0,
+  "synthesis_runs": 0,
+  "new_wm_rollouts": 0,
+  "new_full_ab_event_replays": 0
+}

@@ -1,0 +1,96 @@
+{
+  "component": "DDR service at request boundaries",
+  "preset": "DDR4_2933W",
+  "reference": "Stock controller, 2 channels, packed aligned staging, isolated requests and direct dual-Tile pairs.",
+  "sample_scope": "No whole-system model or DDR part is calibrated. Any direction admission applies at most to the declared isolated packed address policy.",
+  "map_direction_scores": {
+    "RoBaRaCoCh": {
+      "read": {
+        "diagnosis_length": {
+          "N_tile_keys": 23,
+          "N_lengths": 12,
+          "prior_MAPE_pct": 39.28507458539805,
+          "prior_max_abs_pct": 46.38676862424289,
+          "structural_MAPE_pct": 22.93675790502542,
+          "structural_max_abs_pct": 26.737152442433796,
+          "reference_admits_structural_service": null
+        },
+        "heldout_length": {
+          "N_tile_keys": 16,
+          "N_lengths": 8,
+          "prior_MAPE_pct": 38.468181363132906,
+          "prior_max_abs_pct": 39.29412294164113,
+          "structural_MAPE_pct": 25.330827137643503,
+          "structural_max_abs_pct": 27.488514548238907,
+          "reference_admits_structural_service": false
+        }
+      },
+      "write": {
+        "diagnosis_length": {
+          "N_tile_keys": 9,
+          "N_lengths": 5,
+          "prior_MAPE_pct": 37.686863164337275,
+          "prior_max_abs_pct": 45.88309285437433,
+          "structural_MAPE_pct": 10.402636519005856,
+          "structural_max_abs_pct": 24.570774513544457,
+          "reference_admits_structural_service": null
+        },
+        "heldout_length": {
+          "N_tile_keys": 6,
+          "N_lengths": 3,
+          "prior_MAPE_pct": 31.54607168972251,
+          "prior_max_abs_pct": 42.380177079961335,
+          "structural_MAPE_pct": 10.624730980943394,
+          "structural_max_abs_pct": 17.1997157071784,
+          "reference_admits_structural_service": false
+        }
+      }
+    },
+    "MOP4CLXOR": {
+      "read": {
+        "diagnosis_length": {
+          "N_tile_keys": 23,
+          "N_lengths": 12,
+          "prior_MAPE_pct": 4.514447619339786,
+          "prior_max_abs_pct": 6.95903383082107,
+          "structural_MAPE_pct": 2.7028658026090953,
+          "structural_max_abs_pct": 4.965357967667439,
+          "reference_admits_structural_service": null
+        },
+        "heldout_length": {
+          "N_tile_keys": 16,
+          "N_lengths": 8,
+          "prior_MAPE_pct": 3.754035642149092,
+          "prior_max_abs_pct": 6.6354943419629775,
+          "structural_MAPE_pct": 1.7368545984651331,
+          "structural_max_abs_pct": 4.633381757015065,
+          "reference_admits_structural_service": true
+        }
+      },
+      "write": {
+        "diagnosis_length": {
+          "N_tile_keys": 9,
+          "N_lengths": 5,
+          "prior_MAPE_pct": 5.67146595488755,
+          "prior_max_abs_pct": 26.813030038836484,
+          "structural_MAPE_pct": 0.3235162754886223,
+          "structural_max_abs_pct": 1.3513513513513487,
+          "reference_admits_structural_service": null
+        },
+        "heldout_length": {
+          "N_tile_keys": 6,
+          "N_lengths": 3,
+          "prior_MAPE_pct": 12.697833322081216,
+          "prior_max_abs_pct": 37.576481662503156,
+          "structural_MAPE_pct": 0.6880723733710847,
+          "structural_max_abs_pct": 1.851851851851849,
+          "reference_admits_structural_service": true
+        }
+      }
+    }
+  },
+  "raw": {
+    "runs/20261129-wm-chiplet-joint-calibration/raw/P4/ddr_cases_RoBaRaCoCh.log": "5d8b62c04b655127d90b37b18e718bd8f1c8d64ef0afb6aae6f23fe6d0a512f2",
+    "runs/20261129-wm-chiplet-joint-calibration/raw/P4/ddr_cases_MOP4CLXOR.log": "1a181a69c95c3b27df73a05305695401d90e77338f077fa67ffe2e79dbae366e"
+  }
+}

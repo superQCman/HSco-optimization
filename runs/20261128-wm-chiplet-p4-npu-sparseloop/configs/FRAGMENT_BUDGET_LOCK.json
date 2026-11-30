@@ -1,0 +1,49 @@
+{
+  "queue": "P4 local RTL timing and same-tensor precision check after public-paper scoring",
+  "goal": "Compare the frozen P3 analytic cycle forecasts with independent handshakes for the real event 85 and DMA 84/86, qualify an explicit reference implementation, and verify supported service transfer before A/B replay.",
+  "order": "Paper queue first. Freeze original forecasts from P3 plus mechanism-derived alternative. Dev RTL for real 84/85/86 and controlled boundary cases. Seal DMA mechanisms and held-out forecasts before independent held-out RTL. If a holdout fails retain a failure and replay only the supported subset plus labeled sensitivity.",
+  "resources": {
+    "wall_limit": null,
+    "one_H100_on_pinned_offline_image": 1,
+    "gpu_attempts_max": 1,
+    "steps_per_gpu_attempt": 1,
+    "rtl_builds_max": 10,
+    "separate_rtl_invocations_max": 12,
+    "process_virtual_bytes": 6442450944,
+    "scratch_bytes": 1073741824,
+    "retained_bytes": 268435456,
+    "cores": [
+      29,
+      30,
+      31,
+      32
+    ],
+    "synthesis_runs": 0,
+    "global_install": false,
+    "new_downloads": 0
+  },
+  "references": {
+    "logical_op": 5,
+    "shape": [
+      1,
+      128,
+      24
+    ],
+    "bias": true,
+    "physical_compute": 85,
+    "dma_read": 84,
+    "dma_write": 86,
+    "candidate": "A",
+    "num_eligible_compute_service_keys_max": 24,
+    "num_eligible_dma_service_keys_max": 36,
+    "hardware_match": "16x16 OS, FP32 fused MAC, fold active dimensions, non-overlapped macro DMA, 32-byte DMA beats, event clocks reused as assumed clock conversion. Project wrapper uses register data skew/propagation, one clear edge per wave, active completion, and 16-lane bias epilogue. Vendor HardFloat Release 1 and verilog-axi 516bd5d are immutable source components. This is a specified comparison design, pending target implementation, timing closure and integration.",
+    "dma_boundary": "Packed page-aligned D2D handoff to SRAM-streaming endpoint; measure descriptor valid/accept, last stream transfer (read), local AXI write response/status (write); standalone RAM models staging, not external DRAM. 128 beats maximum, INCR, no unaligned starting address. Ready-valid observed.",
+    "compute_boundary": "Local DMA input transaction complete before compute begins. Measure first local clear through all valid output lanes and any bias operation, with delay from supply gating separately identified. Feed only exact dense block token schedule. No cache or target SRAM block/port policy is inferred.",
+    "control": "A repeatable SRAM service refusal is a mechanism sensitivity control outside the nominal ample, conflict-free feeds. DMA sink refusal likewise. Diagnostic synthetic stress does not replace real window or timing evidence."
+  },
+  "acceptance": {
+    "same_work": "Exact op ID, operand layout and FP32 data from the pinned Walker prefix, same 3072 MAC and DMA payloads (read includes bias), confirm byte/data integrity and keep rounding tolerance per original scenario.",
+    "new_service": "Each covered holdout latency APE <= 5% before replacing a service for replay. Preserve unsupported/failed timing assumptions and old numbers. No whole-system calibration claim."
+  },
+  "data_retention": "The three small true tensor slices, GPU result, and any raw verbatim numeric dumps stay private to disposable runtime/work; persist only fingerprints, shapes, tolerances, counts and phase timings. Do not print or upload model weights."
+}

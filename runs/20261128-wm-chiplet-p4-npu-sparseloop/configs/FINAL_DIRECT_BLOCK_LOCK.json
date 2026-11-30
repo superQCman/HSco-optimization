@@ -1,0 +1,20 @@
+{
+  "maximum_launches": 1,
+  "existing_invocation_cap": 12,
+  "case": {
+    "id": 319,
+    "shape": [
+      128,
+      128,
+      518,
+      1
+    ],
+    "stall_period": 0,
+    "legacy_cycles": 35136,
+    "structural_nominal_cycles": 36160
+  },
+  "no_new_fitting": true,
+  "wall_limit": null,
+  "prior_direct_sha256": "23411975a79839ae5e063a56a9c007a0c814e86ea03ee006c6797aeee8a4ece6",
+  "prior_prediction_sha256": "bb2fef79913e0a02169961d1f11c0e26d97f8e81fc92e79ba2d1949a63c4b5dc"
+}

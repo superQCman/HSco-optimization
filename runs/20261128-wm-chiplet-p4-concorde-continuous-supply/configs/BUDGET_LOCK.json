@@ -1,0 +1,83 @@
+{
+  "objective": "Test continuous requester state across working-set markers and causal overlap of instruction, data, and FU service, building on published Concorde resource windows, the frozen backend, actual gem5 TAGE and public O3 hardware constraints. No additional fitting.",
+  "development": {
+    "programs": [
+      "embench_ud_lu",
+      "embench_aes128",
+      "wiki_insertion",
+      "nettle_sha256_compress",
+      "embench_matmult_int",
+      "embench_aha_mont64",
+      "hpcg_v4_local",
+      "hpcg_v4_permuted",
+      "hpcg_v5_local",
+      "hpcg_v5_permuted"
+    ],
+    "natural": "both previously sealed cache sizes and LQ settings for each program",
+    "interventions": "all twelve LU/AES code, data and divide controls; also archived primed-code larger_q11 sort and SHA",
+    "evaluated_before_new_labels": true
+  },
+  "holdout": {
+    "programs": [
+      "embench_nsichneu",
+      "embench_st",
+      "hpcg_v6_local",
+      "hpcg_v6_permuted"
+    ],
+    "caches": [
+      "larger",
+      "smaller"
+    ],
+    "queues": [
+      15,
+      35
+    ],
+    "buckets": {
+      "unseen_program": [
+        "embench_nsichneu",
+        "embench_st"
+      ],
+      "unseen_HPCG_input": [
+        "hpcg_v6_local",
+        "hpcg_v6_permuted"
+      ]
+    },
+    "inputs": [
+      "One original NSICHNEU Petri-net pass on canonical initial marking; independently verify all places and component arrays.",
+      "Embench ST benchmark_body(1), original two deterministic 100-double arrays, verify both sums, correlation and checked native hash against independent Python arithmetic. Preserve original precision and algorithm.",
+      "HPCG 68 x 52 x 36, 56 selected interior rows with physical column strides 1 and 1877, independently check stencil result."
+    ]
+  },
+  "primary": {
+    "window": 400,
+    "forecast": "B + (R-H) cycles. B is the unmodified calibrated backend-only floor with previous global release/write costs from the stored Concorde resource implementation. R is a continuous, finite-resource causal CPU event schedule with actual sequential TAGE predictions and cache hierarchy. H is the same calculation with ideal instruction-line service (all L1I hits) and correct control predictions. Both process the startup stream before measurement, retain outstanding requests, and separate real load, FU, store and commit constraints. Use signed difference, no test-based clamp (invalid nonpositive prediction explicitly fails). Report standalone R, B, previous sealed frontend, and comparison with reset at ROI on development controls. Do not consume post-seal O3 events, residency or timings as model input. Time and instruction denominators are specified with each result.",
+    "sensitivity": "Preserve all outliers. Before test O3, seal final model, all component cycles, all forecasts and architectures. Report per-program/bucket MAPEs, signed error, max and both hardware axes. Both independent eight-point gates must be <=5%.",
+    "speed": "Measure actual per-query model component and full prediction/trace construction separately on pinned core, including shared prep, controls and reference timing; claims limited to measured scopes."
+  },
+  "budget": {
+    "max_new_elfs": 4,
+    "max_guest_compiler_invocations": 6,
+    "max_native_checks": 4,
+    "max_qemu_captures": 4,
+    "max_atomic_processes": 16,
+    "max_complete_atomic_inputs": 14,
+    "max_new_o3_runs": 16,
+    "max_observer_build_attempts": 3,
+    "max_solver_build_attempts": 5,
+    "max_points": 80,
+    "max_serial_uops_per_elf": 220000,
+    "max_serial_packets_per_elf": 125000,
+    "max_branch_events": 85000,
+    "max_binary_roi_instructions": 90000,
+    "max_total_fetched_per_elf": 150000,
+    "max_reference_probes_per_cell": 180000,
+    "retained_bytes": 50331648,
+    "scratch_bytes": 33554432,
+    "max_detailed_for_development": 0,
+    "new_fits": 0,
+    "downloads": 0,
+    "gpu_npu_jobs": 0,
+    "wall_limit": null
+  },
+  "rules": "One CPU core, no global installs, no changes to history. Independently verify same ELF, full body PC/store/class/markers, prospective seal timing. No work from false-path future traces or from test-set counter searches. Save failures and logs; stop each capped queue."
+}

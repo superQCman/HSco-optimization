@@ -1,0 +1,18 @@
+{
+  "total_cpu_calls": 3362,
+  "by_state": {
+    "bitwise": 2434,
+    "within_tolerance": 875,
+    "allocation_only": 6,
+    "value_mismatch": 47
+  },
+  "first_nonpass_by_op": {
+    "aten.randn_like.default": 35,
+    "aten.randn.default": 187,
+    "aten.randperm.default": 407,
+    "aten.topk.default": 425,
+    "aten.exponential_.default": 1780
+  },
+  "failed_calls": 47,
+  "input_condition": "source supplies fresh, real arguments for every invocation; no target CPU window admitted"
+}

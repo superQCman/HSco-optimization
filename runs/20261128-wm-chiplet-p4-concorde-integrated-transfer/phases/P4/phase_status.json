@@ -1,0 +1,120 @@
+{
+  "schema_version": "1.0",
+  "phase": "P4",
+  "run_id": "20261128-wm-chiplet-p4-concorde-integrated-transfer",
+  "status": "partial",
+  "scope": "Independent evaluation of a Concorde-derived CPU model",
+  "gates": [
+    {
+      "id": "raw_recomputation",
+      "result": "pass",
+      "evidence": [
+        {
+          "path": "derived/verification.json",
+          "sha256": "66c056ff9e9f7501e3ad6115e831492cfd26e31d00c603ccac23f98a238c7f36",
+          "description": "36 input pins, 56 reconstructed cases, independent re-aggregation of archived counters"
+        }
+      ],
+      "limitation": null
+    },
+    {
+      "id": "independent_hpcg",
+      "result": "pass",
+      "evidence": [
+        {
+          "path": "derived/point_errors.csv",
+          "sha256": "c1ea6026d6c18d9c18e58977c65316cb34f6273c09b2ccc62a69c8495322e543",
+          "description": "Eight unseen input and hardware points"
+        }
+      ],
+      "limitation": null
+    },
+    {
+      "id": "independent_whole_program",
+      "result": "fail",
+      "evidence": [
+        {
+          "path": "derived/scores.json",
+          "sha256": "9f100e4e1147876eab10170df051ea42a1fd495c9bdcc277e80331b5d9f601f2",
+          "description": "Both whole-program families, all eight points"
+        }
+      ],
+      "limitation": "14.56% exceeds 5%."
+    },
+    {
+      "id": "semantic_trace",
+      "result": "pass",
+      "evidence": [
+        {
+          "path": "derived/serial_input_parity.json",
+          "sha256": "76287535fb2aa9884a6158526094e47654ddf024d4fdd981a5e969319887d0eb",
+          "description": "Matched QEMU and sequential decoder with committed instruction classes"
+        }
+      ],
+      "limitation": null
+    },
+    {
+      "id": "queue_direction",
+      "result": "fail",
+      "evidence": [
+        {
+          "path": "derived/queue_differences.csv",
+          "sha256": "ab7bdd17ca3453fb9fb6e25fe4ff1768836651428b776a630b305a3f8a94e485",
+          "description": "All pairs and predeclared 1% threshold"
+        }
+      ],
+      "limitation": "4/4 significant HPCG; 0/2 significant external-program pairs."
+    },
+    {
+      "id": "original_author_platform",
+      "result": "blocked",
+      "evidence": [],
+      "limitation": "Original private timing, ARM platform and author release not locally available."
+    },
+    {
+      "id": "this_version_silicon_and_speed",
+      "result": "not_run",
+      "evidence": [],
+      "limitation": "No silicon comparison or end-to-end speed timing for this new model version."
+    }
+  ],
+  "science_claims": [
+    {
+      "claim": "An input- and queue-held-out HPCG test meets 5% MAPE.",
+      "status": "supported",
+      "evidence_ids": [
+        "independent_hpcg"
+      ]
+    },
+    {
+      "claim": "This version meets 5% MAPE for both independent test groups.",
+      "status": "contradicted",
+      "evidence_ids": [
+        "independent_hpcg",
+        "independent_whole_program"
+      ]
+    },
+    {
+      "claim": "The traced kernels and captured instruction categories match the recorded workload.",
+      "status": "supported",
+      "evidence_ids": [
+        "semantic_trace",
+        "raw_recomputation"
+      ]
+    }
+  ],
+  "blockers": [
+    "Absolute CPI and load-queue response for integer matrix multiply.",
+    "Author platform and labels unavailable for original-number comparison."
+  ],
+  "costs": {
+    "wall_time_s": 104.59347299999999,
+    "architectural_runs": 22,
+    "rtl_runs": 0,
+    "synthesis_runs": 0
+  },
+  "next_steps": [
+    "Evaluate write allocation/retirement and commit-ordered queue release against the paired development intervention.",
+    "Seal the revised model and test both CPI and hardware effects on independent programs and inputs."
+  ]
+}

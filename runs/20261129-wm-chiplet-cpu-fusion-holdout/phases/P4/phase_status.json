@@ -1,0 +1,87 @@
+{
+  "schema_version": "1.0",
+  "phase": "P4",
+  "run_id": "20261129-wm-chiplet-cpu-fusion-holdout",
+  "status": "partial",
+  "scope": "Single-core warm Walker real row kernels, unseen seed 119, three SQ capacities.",
+  "gates": [
+    {
+      "id": "CPU_SOURCE_PARITY",
+      "result": "pass",
+      "limitation": "Two replayed prefixes and six real ELF regions matched.",
+      "evidence": [
+        {
+          "path": "derived/EVIDENCE_AUDIT.json",
+          "sha256": "8e948ae704df55af3e3765fdb8a087b83aab944fc68d26f727b13e5f30bb27f8",
+          "description": "Two replayed prefixes and six real ELF regions matched."
+        }
+      ]
+    },
+    {
+      "id": "CPU_LOCAL_FUSED_5PCT",
+      "result": "pass",
+      "limitation": "All points and both families passed locally; 48 entirely held out.",
+      "evidence": [
+        {
+          "path": "derived/ACCEPTANCE.json",
+          "sha256": "84b116c42ef13efc35bb32d4e615b3c45f5a9abd9ea35b20d6a8df700e40164f",
+          "description": "All points and both families passed locally; 48 entirely held out."
+        }
+      ]
+    },
+    {
+      "id": "CPU_SQ_DIRECTION",
+      "result": "fail",
+      "limitation": "All four material directions correct and four false gaps on exact reference ties.",
+      "evidence": [
+        {
+          "path": "derived/CAPACITY_RANK.csv",
+          "sha256": "af94c125d81b56e4a11415b81b17853145ad904b2759cd109f4421f719fd4b37",
+          "description": "All four material directions correct and four false gaps on exact reference ties."
+        }
+      ]
+    },
+    {
+      "id": "CPU_DSE_SPEED",
+      "result": "not_run",
+      "limitation": "Local costs measured. Equal-quality DSE not evaluated.",
+      "evidence": [
+        {
+          "path": "derived/BUDGET_USED.json",
+          "sha256": "aa77ce4b3aa9cca5b0bfdb0b63617839ff33a0d1b559c712f97d373b92b1a6c0",
+          "description": "Local costs measured. Equal-quality DSE not evaluated."
+        }
+      ]
+    }
+  ],
+  "science_claims": [
+    {
+      "claim": "The frozen fused predictor meets the 5% target in this local supported domain.",
+      "status": "supported",
+      "evidence_ids": [
+        "CPU_LOCAL_FUSED_5PCT"
+      ]
+    },
+    {
+      "claim": "This predictor can classify all significant and tied SQ pairs.",
+      "status": "contradicted",
+      "evidence_ids": [
+        "CPU_SQ_DIRECTION"
+      ]
+    }
+  ],
+  "blockers": [
+    "CPU capacity selection held pending independent tie classification. Full-window CPU, silicon accuracy and three-workload DSE efficiency remain unverified."
+  ],
+  "costs": {
+    "wall_time_s": null,
+    "architectural_runs": 16,
+    "rtl_runs": 0,
+    "synthesis_runs": 0,
+    "per_stage_and_parallel_active_time": "derived/BUDGET_USED.json",
+    "wall_scope": "Per-stage actual wall and active union archived; no equal-quality DSE timing performed."
+  },
+  "next_steps": [
+    "Derive the entry stack-line state from the target mapping, isolate one-time warm-up from recurring row work and validate on a fresh seed with both ties and material rankings."
+  ]
+}

@@ -1,0 +1,177 @@
+{
+  "schema_version": "1.0",
+  "run_id": "20261128-wm-chiplet-p4-concorde-continuous-supply",
+  "phase": "P4",
+  "status": "partial",
+  "scope": "The scoped public Concorde accuracy and generalization objective passed both frozen gates; broader P4 and original-platform equivalence remain partial.",
+  "gates": [
+    {
+      "id": "public_functional_whole_stream",
+      "result": "pass",
+      "evidence": [
+        {
+          "path": "derived/serial_input_parity.json",
+          "sha256": "32d8363399af6d9fbb0e2c880cf9ba43b3b1b55663b35208138947935ac1a351",
+          "description": "14 input images checked; four independent native functional checksums and QEMU bodies."
+        },
+        {
+          "path": "derived/guests.json",
+          "sha256": "8454d92c524eadd256667307c9d9ae0e89f843e05dd38b4a23dba55f0a84299b",
+          "description": "14 input images checked; four independent native functional checksums and QEMU bodies."
+        }
+      ],
+      "limitation": null
+    },
+    {
+      "id": "prospective_seal",
+      "result": "pass",
+      "evidence": [
+        {
+          "path": "derived/prediction_seal.json",
+          "sha256": "df80b10a3482af90bd8e5fea7c7d1371604078605500a92401f5d73ba7a9563f",
+          "description": "All predictions and hardware inputs locked before 16 detailed references."
+        },
+        {
+          "path": "derived/verified_from_raw.json",
+          "sha256": "24fb2bd89adbebf4e1a9f7763dc9a7fb775137ccb4ce380cce5a9031af60f8b7",
+          "description": "All predictions and hardware inputs locked before 16 detailed references."
+        }
+      ],
+      "limitation": null
+    },
+    {
+      "id": "unseen_program_5pct",
+      "result": "pass",
+      "evidence": [
+        {
+          "path": "derived/all_point_errors.csv",
+          "sha256": "7d2afdcdb87bcf7fcbeefaa9ff205b1c4c3d95f426f7fa8e1489aa282ac1ecbe",
+          "description": "Eight predeclared public x86 O3 points, two distinct programs."
+        },
+        {
+          "path": "derived/scores.json",
+          "sha256": "e430e8b0fc0693db2ebf8e1b7acdb87b392652989ca5f90ef4bb2ca87bb5f659",
+          "description": "Eight predeclared public x86 O3 points, two distinct programs."
+        }
+      ],
+      "limitation": null
+    },
+    {
+      "id": "unseen_HPCG_input_5pct",
+      "result": "pass",
+      "evidence": [
+        {
+          "path": "derived/o3_references.json",
+          "sha256": "b12c95609ee8f8ab9d48cde0b72b53193e6e895d27760709edb146eea18dd27a",
+          "description": "Eight points from two independent input layouts; grouped MAPE is the target."
+        },
+        {
+          "path": "derived/verified_from_raw.json",
+          "sha256": "24fb2bd89adbebf4e1a9f7763dc9a7fb775137ccb4ce380cce5a9031af60f8b7",
+          "description": "Eight points from two independent input layouts; grouped MAPE is the target."
+        }
+      ],
+      "limitation": null
+    },
+    {
+      "id": "mechanism_ablation",
+      "result": "pass",
+      "evidence": [
+        {
+          "path": "derived/controlled_changes.csv",
+          "sha256": "cee65970d61782f5d9f2918cf339eeb32809c2e6990a3858bee13e2ccbe6b2f2",
+          "description": "Continued vs reset state, code/table and divider controls are qualified historical comparisons."
+        },
+        {
+          "path": "derived/schedules_v1.json.gz",
+          "sha256": "9742bb071e35c8e43bcd899a99d465fc8fe5046843eac62a24824cd533ecc339",
+          "description": "Continued vs reset state, code/table and divider controls are qualified historical comparisons."
+        }
+      ],
+      "limitation": null
+    },
+    {
+      "id": "primary_only_cost",
+      "result": "pass",
+      "evidence": [
+        {
+          "path": "derived/primary_only_timing.json",
+          "sha256": "f178ee232abe57599411e950604a3e417db0e30543e58a76320a05ff6d63cf82",
+          "description": "Measured separately from reference and from trace construction, no speed threshold imposed."
+        },
+        {
+          "path": "derived/BUDGET_USED.json",
+          "sha256": "5fd2631c2c75feff759b7351023d269a23aaa8c2dc3a342e596806262d45a44f",
+          "description": "Measured separately from reference and from trace construction, no speed threshold imposed."
+        }
+      ],
+      "limitation": null
+    },
+    {
+      "id": "original_author_platform_and_private_labels",
+      "result": "blocked",
+      "evidence": [
+        {
+          "path": "MODEL_CHANGES_AND_RESULTS.md",
+          "sha256": "33781ad10eff5602dc770a8840b74263beb0f84868104031751d06855f9a077e",
+          "description": "Official-matching artifacts/licensed source, weights and ARM timing references are unavailable."
+        }
+      ],
+      "limitation": null
+    },
+    {
+      "id": "target_WM_hardware_transfer",
+      "result": "not_run",
+      "evidence": [
+        {
+          "path": "phases/P4/PHASE_REPORT.md",
+          "sha256": "afb85ad3cc2cf53cc5956d38c3e42950e3213afe311cb449932c301681a1837e",
+          "description": "Separate WM CPU/physical NPU and system validation."
+        }
+      ],
+      "limitation": "No new target hardware experiment in this subgoal."
+    }
+  ],
+  "science_claims": [
+    {
+      "claim": "The modified public x86 CPU model meets each predeclared 5% MAPE on this small prospective split.",
+      "status": "supported",
+      "evidence_ids": [
+        "prospective_seal",
+        "unseen_program_5pct",
+        "unseen_HPCG_input_5pct"
+      ]
+    },
+    {
+      "claim": "Startup fetch state explains the five spurious LU cold lines; code/data prewarm interactions differ as measured for AES.",
+      "status": "supported",
+      "evidence_ids": [
+        "mechanism_ablation"
+      ]
+    },
+    {
+      "claim": "Transfer to arbitrary WM paths, physical target CPU/NPU and author-original workloads.",
+      "status": "inconclusive",
+      "evidence_ids": [
+        "original_author_platform_and_private_labels",
+        "target_WM_hardware_transfer"
+      ]
+    }
+  ],
+  "blockers": [
+    "Author implementation/license and private reference environment unavailable for identical repetition.",
+    "An authorized target NPU endpoint with the needed execution environment and same workload is still needed for NPU timing."
+  ],
+  "costs": {
+    "wall_time_s": 82.15415800000001,
+    "architectural_runs": 30,
+    "rtl_runs": 0,
+    "synthesis_runs": 0,
+    "new_gem5_O3": 16,
+    "new_RTL_or_NPU_timing_measurements": 0
+  },
+  "next_steps": [
+    "Keep this accepted public CPU version frozen. Diagnose the two low-LQ HPCG cases and old insertion-sort regression via the B vs H queue-service difference.",
+    "For transfer, qualify one real TD-MPC2+AdaReP CPU region on matched binary, markers, thread count and inputs against Xeon timing and gem5. Obtain separate authorized NPU measurements for NPU calibration."
+  ]
+}

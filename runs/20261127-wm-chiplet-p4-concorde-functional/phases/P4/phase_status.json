@@ -1,0 +1,165 @@
+{
+  "schema_version": "1.0",
+  "phase": "P4",
+  "run_id": "20261127-wm-chiplet-p4-concorde-functional",
+  "status": "partial",
+  "scope": "Bounded x86 Concorde functional reproduction and matched Walker real-hardware timing",
+  "gates": [
+    {
+      "id": "P4_CONCORDE_TRACE_AND_ANALYTICS",
+      "result": "pass",
+      "evidence": [
+        {
+          "path": "sources/METHOD_AND_SUPPORT.md",
+          "sha256": "0d499e2f62f5984e22a7dbd5e2cd7d810e266a15e5e14b963a1b5b759f849e81",
+          "description": "Paper methods and deviations"
+        },
+        {
+          "path": "derived/concorde_features.jsonl",
+          "sha256": "1092ca5e77ad9dbdff33a0666decee8b2fa74765f0339cb7b5bf792b687e04e6",
+          "description": "12 rows of per-resource windows and 3873 inputs"
+        },
+        {
+          "path": "raw/P4/mechanism_tests.log",
+          "sha256": "cacb20cd90d98a309edf349eeb252d7b7c34039f9581ebe696f83fbf13602adf",
+          "description": "Algorithm, queue, PLRU, and distribution checks"
+        }
+      ]
+    },
+    {
+      "id": "P4_CONCORDE_GEM5_FUSION",
+      "result": "pass",
+      "evidence": [
+        {
+          "path": "raw/P4/concorde_fusion.log",
+          "sha256": "a60ae20f79c8f9b2342c43215110445fa5980fe07ea4cfd6bef8742ef5b9fc11",
+          "description": "Published head shape and the bounded fit"
+        },
+        {
+          "path": "derived/concorde_cpi_comparison.json",
+          "sha256": "4ce98a2f014332b9ce46213b086ac25876f5c746296505b5a8f22d5b4819ccc4",
+          "description": "Frozen prediction and matched held-out reference"
+        },
+        {
+          "path": "derived/gem5_roi_labels.jsonl",
+          "sha256": "b744a3e6dc889bd79f716e9b6efc46fefa9f890daee9166d920c8287868600eb",
+          "description": "12 independent same-ELF labels"
+        }
+      ],
+      "limitation": "Small single-workload held-out set and 38.06% MAPE. Functional evidence only."
+    },
+    {
+      "id": "P4_CONCORDE_AUTHOR_FULL_REPRODUCTION",
+      "result": "blocked",
+      "evidence": [
+        {
+          "path": "sources/METHOD_AND_SUPPORT.md",
+          "sha256": "0d499e2f62f5984e22a7dbd5e2cd7d810e266a15e5e14b963a1b5b759f849e81",
+          "description": "Paper methods and deviations"
+        }
+      ],
+      "limitation": "Author source/artifacts and original reference unavailable. TAGE, optional stride prefetch and full design space unverified."
+    },
+    {
+      "id": "P4_REAL_XEON_OPERATOR_AND_CONTROLLER",
+      "result": "pass",
+      "evidence": [
+        {
+          "path": "derived/calibration_evidence.json",
+          "sha256": "ea2b445309cc495802151b411b63a020d2e16f28d9a0e2651255ee709c067a16",
+          "description": "Verified hardware times and timing boundaries"
+        },
+        {
+          "path": "raw/P4/walker_cpu_retry.jsonl",
+          "sha256": "0207b39f2ae3e97a12d579203d36bddaec674fbc4025c97be76b6e52ffe8546f",
+          "description": "Real Xeon operator and 32-step controller timing"
+        }
+      ],
+      "limitation": "Eager one-thread host timings. CPU-only path and its RNG differ from the earlier GPU run."
+    },
+    {
+      "id": "P4_REAL_H100_REFERENCE",
+      "result": "pass",
+      "evidence": [
+        {
+          "path": "derived/calibration_evidence.json",
+          "sha256": "ea2b445309cc495802151b411b63a020d2e16f28d9a0e2651255ee709c067a16",
+          "description": "Verified hardware times and timing boundaries"
+        },
+        {
+          "path": "raw/P4/walker_h100.jsonl",
+          "sha256": "e63e8050b81fb7bf9797d0e55c72d2588d58d8eb9ead375cf88ef2af50a557b2",
+          "description": "Independent identical-operand H100 timing"
+        }
+      ],
+      "limitation": "GPU event span includes eager launch gaps."
+    },
+    {
+      "id": "P4_REAL_NPU_TIMING",
+      "result": "blocked",
+      "evidence": [
+        {
+          "path": "environment/accelerator_availability.json",
+          "sha256": "e235e054515c5ceda1391e4f1a8c3790fa5e49f9fbf2f92dc93ff410ad3e726e",
+          "description": "Authorized device availability"
+        },
+        {
+          "path": "raw/P4/host_environment.log",
+          "sha256": "24c53a03279f4ab995212859e456c8f45d00a4d3ecd0a6714252b065b8d3efef",
+          "description": "PCI and local runtime probe"
+        }
+      ]
+    },
+    {
+      "id": "P4_CYCLES_AND_INSTRUCTIONS_ON_XEON",
+      "result": "blocked",
+      "evidence": [
+        {
+          "path": "raw/P4/native_pmu_access.log",
+          "sha256": "3e16d8f851a488f8fd897a68f4b3bdf14c890916b53a59cf3456a56555dcb6bc",
+          "description": "Host PMU reader exit 255"
+        }
+      ]
+    }
+  ],
+  "science_claims": [
+    {
+      "claim": "Published per-resource modeling and learned fusion execute end-to-end on the supported x86 domain.",
+      "status": "supported",
+      "evidence_ids": [
+        "P4_CONCORDE_TRACE_AND_ANALYTICS",
+        "P4_CONCORDE_GEM5_FUSION"
+      ]
+    },
+    {
+      "claim": "The CPU-only Walker run has naturally occurring replanning and reuse with measured times.",
+      "status": "supported",
+      "evidence_ids": [
+        "P4_REAL_XEON_OPERATOR_AND_CONTROLLER"
+      ]
+    },
+    {
+      "claim": "Absolute target Chiplet CPU or NPU time is calibrated.",
+      "status": "inconclusive",
+      "evidence_ids": [
+        "P4_REAL_NPU_TIMING",
+        "P4_CYCLES_AND_INSTRUCTIONS_ON_XEON"
+      ]
+    }
+  ],
+  "blockers": [
+    "Original licensed Concorde program, private reference, and matched author artifacts unavailable",
+    "Target NPU or authorized matching hardware runtime path unavailable",
+    "PMU cycles/instructions permission unavailable in this environment"
+  ],
+  "costs": {
+    "wall_time_s": 80.83143500000001,
+    "architectural_runs": 12,
+    "rtl_runs": 0,
+    "synthesis_runs": 0
+  },
+  "next_steps": [
+    "Acquire the real LayerNorm ATen machine-instruction region and align counts and timing to the same CPU measurement scope.",
+    "At the authorized NPU runtime, check exact FP32 path and acquire the same checkpoint-derived 1x24x128 AddMM tail with device events."
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "schema_version": "1.0",
+  "phase": "P0",
+  "run_id": "20261126-wm-chiplet-p0-p3",
+  "status": "partial",
+  "scope": "工作区资产、原始证据、实际单步模型烟测。目标后端按已找到的资产核验。",
+  "gates": [
+    {
+      "id": "A01",
+      "result": "blocked",
+      "evidence": [
+        {
+          "path": "manifest.json",
+          "sha256": "b30d8a7fdeb1319aa8c88a7243c9be228a4a17803b8c5894f48e06641c1849df",
+          "description": "manifest.json"
+        },
+        {
+          "path": "environment/td_source.sha256",
+          "sha256": "8676f8a5044896c4b52c264f76843c37f24dd7869b74fe4e6339a44695716f32",
+          "description": "td_source.sha256"
+        },
+        {
+          "path": "raw/P0/direct_git_provenance.log",
+          "sha256": "f8d310b7b43e7be1dbe2d779619e244def4bc18f6f7164daf115198a90ad97bd",
+          "description": "direct_git_provenance.log"
+        }
+      ],
+      "limitation": "The workspace has no Git commit or reconstructable dirty patch. Input-byte and vendor pins are available."
+    },
+    {
+      "id": "P0-seed106-smoke",
+      "result": "pass",
+      "evidence": [
+        {
+          "path": "raw/P0/td_gpu_one_action.log",
+          "sha256": "3ee7519e3f2d62f53b6ed294dc089d8981c79901c63f4dc9ca2f6cb3f7b000ef",
+          "description": "td_gpu_one_action.log"
+        }
+      ],
+      "limitation": null
+    },
+    {
+      "id": "P0-assets",
+      "result": "pass",
+      "evidence": [
+        {
+          "path": "CAPABILITY_MATRIX.csv",
+          "sha256": "e89ee49e52bafbc67d5937b549a12da0ce5f40e663260a19bb546c8dbf2d8a10",
+          "description": "CAPABILITY_MATRIX.csv"
+        },
+        {
+          "path": "EXISTING_EVIDENCE_INDEX.csv",
+          "sha256": "137f8b9c3dc7d178aa4627eca268457338bb98c2e59be3d693b34503afbfec6b",
+          "description": "EXISTING_EVIDENCE_INDEX.csv"
+        },
+        {
+          "path": "raw/P0/particle_artifacts.log",
+          "sha256": "c2b80a2fe492f7e00a8b3629ee814191ff8d36106b21602d6f6edd5dcc6bf7e8",
+          "description": "particle_artifacts.log"
+        }
+      ],
+      "limitation": null
+    },
+    {
+      "id": "A32",
+      "result": "pass",
+      "evidence": [
+        {
+          "path": "configs/BUDGET_LOCK.yaml",
+          "sha256": "cd744bb7699e3801bf4b6f06fa7623cd37ed11d4f8ad60f0b1f7a77e41f09b7f",
+          "description": "BUDGET_LOCK.yaml"
+        },
+        {
+          "path": "raw/P0/td_gpu_one_action.log",
+          "sha256": "3ee7519e3f2d62f53b6ed294dc089d8981c79901c63f4dc9ca2f6cb3f7b000ef",
+          "description": "td_gpu_one_action.log"
+        }
+      ],
+      "limitation": null
+    }
+  ],
+  "science_claims": [
+    {
+      "claim": "已有单卡环境和本地 Walker 权重可执行",
+      "status": "supported",
+      "evidence_ids": [
+        "P0-seed106-smoke"
+      ]
+    }
+  ],
+  "blockers": [
+    "工作区没有 Git 元数据。",
+    "未发现现成的目标 CPU/NPU/D2D/DRAM 后端、RTL 或综合库。",
+    "Cosmos＋WorldCache 的配对复用记录未建立，WorldParticle 本轮只做资产审计。"
+  ],
+  "costs": {
+    "wall_time_s": 24.566064,
+    "logged_commands": 29,
+    "command_nonzero_exit_count": 3,
+    "measured_shell_child_cpu_s": 7.83,
+    "measured_shell_child_cpu_core_h": 0.002175,
+    "peak_measured_shell_child_rss_kib": 40084,
+    "gpu_container_launches": 1,
+    "single_device_container_allocated_s": 12.237539,
+    "gpu_allocated_h": 0.003399316,
+    "container_cpu_s": null,
+    "gpu_vram_peak_bytes": null,
+    "architectural_runs": 0,
+    "rtl_runs": 0,
+    "synthesis_runs": 0,
+    "analytic_real_replays": 0,
+    "cache_hits": null
+  },
+  "next_steps": [
+    "有可用 Git 检出时补齐工作区 commit 和 dirty patch。"
+  ]
+}

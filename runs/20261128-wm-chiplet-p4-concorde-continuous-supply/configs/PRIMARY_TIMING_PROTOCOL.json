@@ -1,0 +1,13 @@
+{
+  "purpose": "Time the actual sealed primary calculation, inclusive of the two event schedules; verify equal predictions on every held-out point. These measurements cannot change forecast or selection.",
+  "included": "For each of the same four prepared ELF streams, load public functional records and decoded uops once. Build previously frozen backend resource tables once per existing cache shape, evaluate B independently for each queue, start one solver process to reread the untimed binary and evaluate R and H, and assemble CPI. Measure all phases on the same pinned CPU, including process wall and individual core evaluation. Exclude one-time trace collection; report separately. No performance counters or clocks from gem5 while forecasting.",
+  "distinct_new_cases": 0,
+  "max_existing_point_replays": 16,
+  "max_new_labels": 0,
+  "max_new_fits": 0,
+  "max_simulation_processes": 0,
+  "max_solver_builds": 0,
+  "output_bytes_cap": 1048576,
+  "shared_parent_budget": "BUDGET_LOCK.json",
+  "wall_limit": null
+}

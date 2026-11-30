@@ -1,0 +1,410 @@
+{
+  "reference": "Same 44 sourced intervals, identical two warm / two timed repeats, same 5 capacities, one gem5 process per direct capacity, two fixed Intel CPU lanes, one production pass per method. Absolute target time uses 2GHz gem5; execution cost uses host wall.",
+  "common_s": {
+    "freeze": 0.336283,
+    "capture_new": 17.751349,
+    "build_common": 3.818246,
+    "build_test": 5.538569
+  },
+  "new_dev_s": {
+    "dev_lineage": 0.076629,
+    "build_dev": 0.328779,
+    "calibration": 464.893103,
+    "anchors": 0.044178
+  },
+  "prior_shared_preparation_and_diagnostic_s": [
+    {
+      "archive": "20261129-wm-chiplet-cpu-fusion-efficiency",
+      "job": "capture_dev",
+      "wall_s": 11.661842
+    },
+    {
+      "archive": "20261127-wm-chiplet-p3-replay",
+      "job": "capture_paired_01",
+      "wall_s": 81.094307
+    },
+    {
+      "archive": "20261127-wm-chiplet-p3-replay",
+      "job": "qualify_raw_capture",
+      "wall_s": 1.581369
+    },
+    {
+      "archive": "20261129-wm-chiplet-cpu-fusion-efficiency",
+      "job": "entry_diagnostic",
+      "wall_s": 126.719415
+    },
+    {
+      "archive": "20261129-wm-chiplet-cpu-fusion-holdout",
+      "job": "diagnose_entry",
+      "wall_s": 0.717536
+    }
+  ],
+  "prior_analytical_trace_and_entry_labels": [
+    {
+      "archive": "20261129-wm-chiplet-cpu-fusion-holdout",
+      "job": "capture_106",
+      "wall_s": 9.557767
+    },
+    {
+      "archive": "20261129-wm-chiplet-cpu-fusion-holdout",
+      "job": "job_cal_cal_mul_sq4",
+      "wall_s": 1.357067
+    },
+    {
+      "archive": "20261129-wm-chiplet-cpu-fusion-holdout",
+      "job": "job_cal_cal_mul_sq32",
+      "wall_s": 1.351819
+    }
+  ],
+  "original_training_jobs": [
+    {
+      "archive": "20261127-wm-chiplet-p4-concorde-lq-study",
+      "job": "study_hpcg_local_larger_q4",
+      "actual_wall_s": 1.061715,
+      "why": "hpcg_local/larger_q4"
+    },
+    {
+      "archive": "20261128-wm-chiplet-p4-concorde-hpcg-independent-grid",
+      "job": "o3_hpcg_local_larger_q6",
+      "actual_wall_s": 1.517632,
+      "why": "hpcg_local/larger_q6"
+    },
+    {
+      "archive": "20261127-wm-chiplet-p4-concorde-lq-study",
+      "job": "study_hpcg_local_larger_q10",
+      "actual_wall_s": 1.146569,
+      "why": "hpcg_local/larger_q10"
+    },
+    {
+      "archive": "20261128-wm-chiplet-p4-concorde-hpcg-independent-grid",
+      "job": "o3_hpcg_local_larger_q12",
+      "actual_wall_s": 1.431292,
+      "why": "hpcg_local/larger_q12"
+    },
+    {
+      "archive": "20261128-wm-chiplet-p4-concorde-hpcg-independent-grid",
+      "job": "o3_hpcg_local_larger_q16",
+      "actual_wall_s": 1.446823,
+      "why": "hpcg_local/larger_q16"
+    },
+    {
+      "archive": "20261127-wm-chiplet-p4-concorde-lq-study",
+      "job": "study_hpcg_local_larger_q24",
+      "actual_wall_s": 0.966765,
+      "why": "hpcg_local/larger_q24"
+    },
+    {
+      "archive": "20261128-wm-chiplet-p4-concorde-hpcg-independent-grid",
+      "job": "o3_hpcg_local_larger_q36",
+      "actual_wall_s": 1.40067,
+      "why": "hpcg_local/larger_q36"
+    },
+    {
+      "archive": "20261127-wm-chiplet-p4-concorde-lq-study",
+      "job": "study_hpcg_local_larger_q56",
+      "actual_wall_s": 0.926791,
+      "why": "hpcg_local/larger_q56"
+    },
+    {
+      "archive": "20261127-wm-chiplet-p4-concorde-lq-study",
+      "job": "study_hpcg_local_smaller_q4",
+      "actual_wall_s": 1.09702,
+      "why": "hpcg_local/smaller_q4"
+    },
+    {
+      "archive": "20261128-wm-chiplet-p4-concorde-hpcg-independent-grid",
+      "job": "o3_hpcg_local_smaller_q6",
+      "actual_wall_s": 1.504338,
+      "why": "hpcg_local/smaller_q6"
+    },
+    {
+      "archive": "20261127-wm-chiplet-p4-concorde-lq-study",
+      "job": "study_hpcg_local_smaller_q10",
+      "actual_wall_s": 0.976864,
+      "why": "hpcg_local/smaller_q10"
+    },
+    {
+      "archive": "20261128-wm-chiplet-p4-concorde-hpcg-independent-grid",
+      "job": "o3_hpcg_local_smaller_q12",
+      "actual_wall_s": 1.433961,
+      "why": "hpcg_local/smaller_q12"
+    },
+    {
+      "archive": "20261128-wm-chiplet-p4-concorde-hpcg-independent-grid",
+      "job": "o3_hpcg_local_smaller_q16",
+      "actual_wall_s": 1.415906,
+      "why": "hpcg_local/smaller_q16"
+    },
+    {
+      "archive": "20261127-wm-chiplet-p4-concorde-lq-study",
+      "job": "study_hpcg_local_smaller_q24",
+      "actual_wall_s": 0.983719,
+      "why": "hpcg_local/smaller_q24"
+    },
+    {
+      "archive": "20261128-wm-chiplet-p4-concorde-hpcg-independent-grid",
+      "job": "o3_hpcg_local_smaller_q36",
+      "actual_wall_s": 0.962811,
+      "why": "hpcg_local/smaller_q36"
+    },
+    {
+      "archive": "20261127-wm-chiplet-p4-concorde-lq-study",
+      "job": "study_hpcg_local_smaller_q56",
+      "actual_wall_s": 0.962241,
+      "why": "hpcg_local/smaller_q56"
+    },
+    {
+      "archive": "20261127-wm-chiplet-p4-concorde-lq-study",
+      "job": "study_hpcg_permuted_larger_q4",
+      "actual_wall_s": 1.101057,
+      "why": "hpcg_permuted/larger_q4"
+    },
+    {
+      "archive": "20261128-wm-chiplet-p4-concorde-hpcg-independent-grid",
+      "job": "o3_hpcg_permuted_larger_q6",
+      "actual_wall_s": 1.07763,
+      "why": "hpcg_permuted/larger_q6"
+    },
+    {
+      "archive": "20261127-wm-chiplet-p4-concorde-lq-study",
+      "job": "study_hpcg_permuted_larger_q10",
+      "actual_wall_s": 1.007558,
+      "why": "hpcg_permuted/larger_q10"
+    },
+    {
+      "archive": "20261128-wm-chiplet-p4-concorde-hpcg-independent-grid",
+      "job": "o3_hpcg_permuted_larger_q12",
+      "actual_wall_s": 1.018281,
+      "why": "hpcg_permuted/larger_q12"
+    },
+    {
+      "archive": "20261128-wm-chiplet-p4-concorde-hpcg-independent-grid",
+      "job": "o3_hpcg_permuted_larger_q16",
+      "actual_wall_s": 1.009457,
+      "why": "hpcg_permuted/larger_q16"
+    },
+    {
+      "archive": "20261127-wm-chiplet-p4-concorde-lq-study",
+      "job": "study_hpcg_permuted_larger_q24",
+      "actual_wall_s": 1.010015,
+      "why": "hpcg_permuted/larger_q24"
+    },
+    {
+      "archive": "20261128-wm-chiplet-p4-concorde-hpcg-independent-grid",
+      "job": "o3_hpcg_permuted_larger_q36",
+      "actual_wall_s": 0.991685,
+      "why": "hpcg_permuted/larger_q36"
+    },
+    {
+      "archive": "20261127-wm-chiplet-p4-concorde-lq-study",
+      "job": "study_hpcg_permuted_larger_q56",
+      "actual_wall_s": 1.059114,
+      "why": "hpcg_permuted/larger_q56"
+    },
+    {
+      "archive": "20261127-wm-chiplet-p4-concorde-lq-study",
+      "job": "study_hpcg_permuted_smaller_q4",
+      "actual_wall_s": 1.133578,
+      "why": "hpcg_permuted/smaller_q4"
+    },
+    {
+      "archive": "20261128-wm-chiplet-p4-concorde-hpcg-independent-grid",
+      "job": "o3_hpcg_permuted_smaller_q6",
+      "actual_wall_s": 1.081582,
+      "why": "hpcg_permuted/smaller_q6"
+    },
+    {
+      "archive": "20261127-wm-chiplet-p4-concorde-lq-study",
+      "job": "study_hpcg_permuted_smaller_q10",
+      "actual_wall_s": 1.092921,
+      "why": "hpcg_permuted/smaller_q10"
+    },
+    {
+      "archive": "20261128-wm-chiplet-p4-concorde-hpcg-independent-grid",
+      "job": "o3_hpcg_permuted_smaller_q12",
+      "actual_wall_s": 1.032567,
+      "why": "hpcg_permuted/smaller_q12"
+    },
+    {
+      "archive": "20261128-wm-chiplet-p4-concorde-hpcg-independent-grid",
+      "job": "o3_hpcg_permuted_smaller_q16",
+      "actual_wall_s": 1.002084,
+      "why": "hpcg_permuted/smaller_q16"
+    },
+    {
+      "archive": "20261127-wm-chiplet-p4-concorde-lq-study",
+      "job": "study_hpcg_permuted_smaller_q24",
+      "actual_wall_s": 0.968624,
+      "why": "hpcg_permuted/smaller_q24"
+    },
+    {
+      "archive": "20261128-wm-chiplet-p4-concorde-hpcg-independent-grid",
+      "job": "o3_hpcg_permuted_smaller_q36",
+      "actual_wall_s": 2.911787,
+      "why": "hpcg_permuted/smaller_q36"
+    },
+    {
+      "archive": "20261127-wm-chiplet-p4-concorde-lq-study",
+      "job": "study_hpcg_permuted_smaller_q56",
+      "actual_wall_s": 0.963266,
+      "why": "hpcg_permuted/smaller_q56"
+    },
+    {
+      "archive": "20261127-wm-chiplet-p4-concorde-lq-study",
+      "job": "hpcg_official_source",
+      "actual_wall_s": 18.80255,
+      "why": "one-time development preparation/feature assembly/fit, conservatively charged"
+    },
+    {
+      "archive": "20261127-wm-chiplet-p4-concorde-lq-study",
+      "job": "verify_hpcg_source",
+      "actual_wall_s": 0.012938,
+      "why": "one-time development preparation/feature assembly/fit, conservatively charged"
+    },
+    {
+      "archive": "20261127-wm-chiplet-p4-concorde-lq-study",
+      "job": "extract_hpcg_reference",
+      "actual_wall_s": 0.017259,
+      "why": "one-time development preparation/feature assembly/fit, conservatively charged"
+    },
+    {
+      "archive": "20261127-wm-chiplet-p4-concorde-lq-study",
+      "job": "build_guests",
+      "actual_wall_s": 1.683573,
+      "why": "one-time development preparation/feature assembly/fit, conservatively charged"
+    },
+    {
+      "archive": "20261127-wm-chiplet-p4-concorde-lq-study",
+      "job": "capture_new_guests",
+      "actual_wall_s": 7.989045,
+      "why": "one-time development preparation/feature assembly/fit, conservatively charged"
+    },
+    {
+      "archive": "20261128-wm-chiplet-p4-concorde-hpcg-onboarding",
+      "job": "capture_both_hpcg_layouts",
+      "actual_wall_s": 5.071701,
+      "why": "one-time development preparation/feature assembly/fit, conservatively charged"
+    },
+    {
+      "archive": "20261128-wm-chiplet-p4-concorde-hpcg-onboarding",
+      "job": "normalize_independent_hpcg_traces",
+      "actual_wall_s": 4.455343,
+      "why": "one-time development preparation/feature assembly/fit, conservatively charged"
+    },
+    {
+      "archive": "20261128-wm-chiplet-p4-concorde-integrated-transfer",
+      "job": "capture_serial_inputs",
+      "actual_wall_s": 3.960677,
+      "why": "one-time development preparation/feature assembly/fit, conservatively charged"
+    },
+    {
+      "archive": "20261128-wm-chiplet-p4-concorde-integrated-transfer",
+      "job": "qualify_all_functional_inputs",
+      "actual_wall_s": 5.182705,
+      "why": "one-time development preparation/feature assembly/fit, conservatively charged"
+    },
+    {
+      "archive": "20261128-wm-chiplet-p4-concorde-integrated-transfer",
+      "job": "assemble_fit_seal",
+      "actual_wall_s": 53.336214,
+      "why": "one-time development preparation/feature assembly/fit, conservatively charged"
+    },
+    {
+      "archive": "20261128-wm-chiplet-p4-concorde-integrated-transfer",
+      "job": "check_resident_hit_latency",
+      "actual_wall_s": 0.984241,
+      "why": "one-time development preparation/feature assembly/fit, conservatively charged"
+    }
+  ],
+  "original_training_wall_upper_s": 139.192569,
+  "model_stages_s": {
+    "cold": 21.68148,
+    "build_memory": 1.052276,
+    "reuse": 9.418009,
+    "seal": 0.317495,
+    "entry_control": 0.047884
+  },
+  "direct_gem5_batch_s": 10562.676378,
+  "calibration_batch_s": 464.893103,
+  "routes_wall_s": {
+    "fusion_including_all_trace_calibration_and_boundary_diagnostics": 898.537971,
+    "direct_gem5": 10590.120825,
+    "simulation_only": 714.966844,
+    "pure_analytical": 220.57788435517813,
+    "fusion_without_reuse": 933.406623
+  },
+  "speedup": 11.785946912420465,
+  "at_registered_quality": false,
+  "entry_and_accuracy_direction_pass": false,
+  "direct_schedule_sensitivity": {
+    "measured_process_s": {
+      "4": 3420.08135240525,
+      "8": 3324.5988724362105,
+      "16": 3266.270809387788,
+      "32": 3515.469614965841,
+      "48": 3875.258473984897
+    },
+    "best_nonpreemptive_two_lane_estimate_s": 10038.395481229249,
+    "ratio_if_individual_durations_unchanged": 11.171921282366428,
+    "one_lane_assignment": [
+      4,
+      8,
+      16
+    ],
+    "label": "Post hoc hypothetical assignment of measured job durations; primary speed uses the actual full batch stopwatch."
+  },
+  "additional_fusion_wall_over_equal_observation_rule_s": 183.57112699999993,
+  "processing_reuse": {
+    "on": 9.342964630573988,
+    "off": 44.19893870316446,
+    "factor": 4.730718829709311,
+    "whole_route_factor": 1.0388059860855896,
+    "identical_points": 220
+  },
+  "validation_costs_excluded_from_production_s": {
+    "noreuse": 44.286661,
+    "entry": 2.831928,
+    "baselines": 0.087744,
+    "trajectory": 0.364127,
+    "score": 0.415632
+  },
+  "charge_current_validation_too_ratio": 11.188432749860265,
+  "previous_full_validation_sweep_and_preparation_s": 10757.471716,
+  "if_old_validation_sweep_billed_entirely_to_one_new_window": {
+    "fusion_wall_s": 11656.009687,
+    "ratio": 0.9085545662175633,
+    "type_rule_wall_s": 11472.43856,
+    "type_rule_ratio": 0.9230923983261672,
+    "description": "Original blinded 137 benchmark later informed the choice of boundary tests. For an R&D-from-scratch single-window comparison, bill that entire old direct run and its preparation as well. Actual project R&D also includes engineering time, not measured."
+  },
+  "obs": {
+    "blind_q": [
+      8,
+      16,
+      48
+    ],
+    "host_cpus": [
+      27,
+      28
+    ],
+    "gpu_kernel_busy_time_s": null,
+    "training_comparison": "all scalar training-job durations charged conservatively in serial; no new fitted coefficients",
+    "cpu_frequency": "host scheduling/governor as observed; not controlled"
+  },
+  "budget_actual": {
+    "gpu_starts": 1,
+    "calibration_gem5_processes": 7,
+    "development_timed_intervals": 18,
+    "primary_gem5_processes": 5,
+    "primary_measured_intervals": 220,
+    "entry_gem5_processes": 4,
+    "structural_sweeps": 2,
+    "zero_tick_decode_processes": 2,
+    "main_guests_linked": 2,
+    "template_guests_linked": 2,
+    "entry_guests_specialized": 1,
+    "model_builds": 3,
+    "rtl": 0,
+    "new_fitted_coefficients": 0
+  }
+}

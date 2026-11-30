@@ -1,0 +1,5 @@
+# Audit only: back-to-back commands as frozen; run through launch.py for no-retry guards and caps.
+cd /path/to/HSco-optimization-2/runs/20261129-walker-cpu-window-admission/probe
+/usr/bin/taskset -c 27 /path/to/HSco-optimization-2/runs/20261127-wm-chiplet-p4-baselines/sources/gem5-24.1.0.2/build/X86/gem5.fast -d /path/to/HSco-optimization-2/runs/20261129-walker-cpu-window-admission/probe/raw/sq23 /path/to/HSco-optimization-2/runs/20261129-walker-cpu-window-admission/probe/tools/roi.py 23
+/usr/bin/taskset -c 27 /path/to/HSco-optimization-2/runs/20261127-wm-chiplet-p4-baselines/sources/gem5-24.1.0.2/build/X86/gem5.fast -d /path/to/HSco-optimization-2/runs/20261129-walker-cpu-window-admission/probe/raw/sq24 /path/to/HSco-optimization-2/runs/20261129-walker-cpu-window-admission/probe/tools/roi.py 24
+/usr/bin/taskset -c 27 /path/to/HSco-optimization-2/runs/20261127-wm-chiplet-p4-baselines/sources/gem5-24.1.0.2/build/X86/gem5.fast -d /path/to/HSco-optimization-2/runs/20261129-walker-cpu-window-admission/probe/raw/sq25 /path/to/HSco-optimization-2/runs/20261129-walker-cpu-window-admission/probe/tools/roi.py 25

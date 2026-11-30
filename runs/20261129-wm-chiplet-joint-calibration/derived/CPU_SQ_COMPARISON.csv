@@ -1,0 +1,6 @@
+sq,group,gem5_cycles,prior_cycles,candidate_cycles,prior_signed_pct,candidate_signed_pct,full_occupancy_cycles,rename_full_count,hot_write_response_cycles,already_commit_backlogged_gap_cycles
+16,diagnosis,40067,37297.0,,-6.913420021464045,,228,17793,2.0,0.0
+24,heldout_capacity,39994,37131.0,,-7.158573786067912,,233,17434,2.0,0.0
+32,diagnosis,39946,36983.0,,-7.417513643418616,,231,17518,2.0,0.0
+48,heldout_capacity,39917,36871.0,,-7.630833980509555,,212,17721,2.0,0.0
+64,diagnosis,40333,36839.0,,-8.662881511417453,,186,18786,2.0,0.0

@@ -1,0 +1,19 @@
+{
+  "torch": "2.7.1+cu128",
+  "image": "sha256:aae95547d2441094f229c6c981cbcd506d1695b7c53dc7d394bbb0e5d4961879",
+  "geometry": {"device": "NVIDIA H100 PCIe", "multiprocessors": 114, "threads_per_multiprocessor": 2048},
+  "cpu": 28,
+  "gpu": 0,
+  "threads": 1,
+  "timeout_seconds_per_container": 120,
+  "max_artifact_mib_per_attempt": 16,
+  "genuine_seeds": [119, 381217],
+  "steps": 2,
+  "rtol": 0.0001,
+  "atol": 0.0001,
+  "isolated_mixed": {"seed": 87316202112, "offset": 4294967300, "large_numel": 933907},
+  "isolated_tie_seeds": [0, 21, 28],
+  "origin": "Historical admission isolated-call tolerance (1e-4 absolute and relative); seed 381217 is an independent development reset, not a blind case. Seeds 21 and 28 were selected using the pre-freeze CPU model to exercise ties; seed 0 was selected as a no-tie control.",
+  "acceptance": "Elementwise raw float comparisons, exact integers, exact shape/stride/offset/dtype and in-place identity, exact serialized CUDA state before and after each op and at both step ends, both steps exercise all four ops, one actual tie case. GPU rollout must regenerate the Walker119 frozen source exactly; the CPU sampler never produces a GPU rollout input.",
+  "pre_freeze": "Pinned CPU-only importer and small smoke call initially failed because the shared object shadowed the Python module, then passed after libwalker_rng.so rename. No isolated GPU or genuine source raw outputs obtained before this freeze."
+}

@@ -1,0 +1,11 @@
+# ISCA 2025 Concorde 小规模复现验收
+
+| 论文范围 | 有效的公开证据 | 仍待验收 |
+| --- | --- | --- |
+| §3.1 采集、动态指令与数据 | 官方 DynamoRIO 11.2.0 已在固定 Dhrystone ELF 完成采集和解码。区域 111,466 个 PC 及指令长度、40,314 次访存、分支方向和目标与 QEMU 档案逐条对齐。用 DR 地址重建依赖，接入现有解析且特征完全相同。 [本轮报告](phases/P4/PHASE_REPORT.md) · [原始数据归档](derived/trace_and_runtime_archives.json) | 作者版本与原处理代码的等价性，含 REP 和实际预取的另一程序，以及压缩工具包重新解包后的完整解码。 |
+| §3–4 TAGE、Simple、缓存和前端资源 | 现有公开 TAGE 有对齐证据。度数 4 预取已在早期对照触发事件。本轮 Dhrystone 关／开均与原特征一致，实际无预取候选。前一轮对 Simple 的配置率有四档证据，I-cache 容量到 MSHR 阻塞及周期有两个有效配置。 [TAGE](../20261128-wm-chiplet-p4-concorde-branch-fix/phases/P4/PHASE_REPORT.md) · [前端](../20261128-wm-chiplet-p4-concorde-frontend-audit/phases/P4/PHASE_REPORT.md) | 作者 Simple 计时、可变取指缓冲、全部特征与作者实现的逐列核对。 |
+| 图 5–9 精度、泛化、长度及抽样 | 公开程序和微结构的独立留出、长短配对及连续切片已运行。长短小样本中短段平均误差 20.79%，长段 24.18%。Dhrystone 另有 9,952 组采样复算。 [长度](../20261128-wm-chiplet-p4-concorde-length-accuracy/phases/P4/PHASE_REPORT.md) · [抽样与泛化](../20261128-wm-chiplet-p4-concorde-dhr-transfer/phases/P4/PHASE_REPORT.md) | 论文约 2% CPI 误差、ARM N1 及 TAO 同平台对比、十亿指令的原结果。 |
+| 图 10–13 速度、预处理、消融及训练量 | 百万指令预计算后查询为 312–325 微秒，较同机 gem5 ROI 约 1.93–1.95 万倍。已记录首次成本、特征、窗口、深度与标签量对照。 [速度和全成本](../20261128-wm-chiplet-p4-concorde-speed-scale/phases/P4/PHASE_REPORT.md) · [消融](../20261128-wm-chiplet-p4-concorde-corrected-ablations/phases/P4/PHASE_REPORT.md) · [训练量](../20261128-wm-chiplet-p4-concorde-training-generalization/phases/P4/PHASE_REPORT.md) | 同版数据、原硬件绝对速度和完整误差分布。 |
+| 图 14 少样本适配 | 已复做不同样本数量和等量配置覆盖。两个未见 O3 配置上，两种两标签分配均 30/30 排序正确，差值和绝对 CPI 的准确性各有差异。 [适配](../20261128-wm-chiplet-p4-concorde-dhr-matched-rob/phases/P4/PHASE_REPORT.md) | 跨程序适配曲线、完整训练基线及作者标签。 |
+| §5.2.6 与 §6 占用和归因 | 公开 gem5 的 ROB 和重命名相关占用，以及多个小规模 Shapley 全组合均有记录。 [占用](../20261128-wm-chiplet-p4-concorde-occupancy/phases/P4/PHASE_REPORT.md) · [归因](../20261128-wm-chiplet-p4-concorde-shapley/phases/P4/PHASE_REPORT.md) | 作者 Rename Queue 定义、N1 和 Search3 的原结果。 |
+| 作者同版制品 | DynamoRIO 公开制品版本已可复算。Concorde 的作者论文及机构元数据存在，前一次 MIT ZIP 请求未获得文件。 [MIT 条目](https://dspace.mit.edu/entities/publication/57d54507-bbb8-4968-9e38-d6422ca39dac) · [上轮存档记录](../20261128-wm-chiplet-p4-concorde-frontend-audit/derived/official_deposit_inventory.json) · [本轮清单](manifest.json) | 作者 Concorde 源码及许可证、原始标签、权重、私有模拟器。论文整体状态仍为部分复现。 |

@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.0",
+  "phase": "P4",
+  "run_id": "20261127-wm-chiplet-p4-gem5-resume",
+  "status": "partial",
+  "scope": "Incremental gem5 build and one frozen x86 O3 Hello smoke without wall-clock limits",
+  "gates": [
+    {
+      "id": "P4_GEM5_BUILD",
+      "result": "pass",
+      "evidence": [
+        {
+          "path": "raw/P4/gem5_resume_build.log",
+          "sha256": "7cbcc111699b60ec827f408a3212b2a79dcec2f12240d7512e346b972dfcfc5e",
+          "description": "Incremental build and link"
+        },
+        {
+          "path": "raw/P4/gem5_binary_sha256.log",
+          "sha256": "9ab1731885de8698fc9012642e2fa336e5e10cd1cd67c954828d2a5ff99a236b",
+          "description": "Executable digest"
+        }
+      ]
+    },
+    {
+      "id": "P4_GEM5_X86_O3_SMOKE",
+      "result": "pass",
+      "evidence": [
+        {
+          "path": "derived/gem5_comparison.json",
+          "sha256": "e6b00b8f4936803ffc8fb1d533cdf145e4a7169036b76e52e5b5aeda0d0a12cd",
+          "description": "Frozen smoke checks and counters"
+        },
+        {
+          "path": "raw/P4/gem5_output/config.ini",
+          "sha256": "2d3518d87c21df667fe28916886f11b7514c960783b3dd5ce8e63d52f88004d5",
+          "description": "Effective model and caches"
+        },
+        {
+          "path": "raw/P4/gem5_output/stats.txt",
+          "sha256": "210876160088806c8eca3019567441651a83ee9ef78f6c7dda1610f9858805f0",
+          "description": "Raw simulated cycle and cache statistics"
+        }
+      ],
+      "limitation": "Upstream Hello guest. Simulated memory address range is smaller than the DRAM device capacity."
+    },
+    {
+      "id": "P4_CPU_REAL_LAYER_NORM",
+      "result": "not_run",
+      "evidence": [],
+      "limitation": "Still requires a matched implementation and executed instruction-path evidence."
+    }
+  ],
+  "science_claims": [
+    {
+      "claim": "The configured single-core gem5 O3 sample executes and emits timing and access counters.",
+      "status": "supported",
+      "evidence_ids": [
+        "P4_GEM5_X86_O3_SMOKE"
+      ]
+    },
+    {
+      "claim": "The real target CPU operator time is validated.",
+      "status": "inconclusive",
+      "evidence_ids": [
+        "P4_CPU_REAL_LAYER_NORM"
+      ]
+    }
+  ],
+  "blockers": [
+    "Matched target LayerNorm instruction and timing evidence is pending."
+  ],
+  "costs": {
+    "wall_time_s": 1188.141792,
+    "architectural_runs": 1,
+    "rtl_runs": 0,
+    "synthesis_runs": 0
+  },
+  "next_steps": [
+    "Confirm the actual FP32 LayerNorm code path and gem5 instruction coverage before taking timing."
+  ]
+}

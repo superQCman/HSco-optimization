@@ -1,0 +1,586 @@
+{
+  "torch": "2.7.1+cu128",
+  "device": "cpu",
+  "walker_by_step": {
+    "0": 6,
+    "1": 6
+  },
+  "walker_exact": 12,
+  "walker_cases": 12,
+  "native_walker_exact": 11,
+  "independent_exact": 28,
+  "independent_cases": 28,
+  "event_425": {
+    "event": 425,
+    "step": 0,
+    "mismatch_positions": [
+      50,
+      51
+    ],
+    "original_cpu_indices": [
+      279,
+      143
+    ],
+    "cuda_indices": [
+      143,
+      279
+    ],
+    "adapter_indices": [
+      143,
+      279
+    ],
+    "identical_value_bytes": true,
+    "input_tie_groups": 2,
+    "changed_tie_groups": [
+      {
+        "score": 181.09474182128906,
+        "fp32_bits": "0x43351841",
+        "all_input_indices": [
+          143,
+          279
+        ],
+        "cuda_output_positions": [
+          50,
+          51
+        ]
+      }
+    ],
+    "cutoff_score": 181.0411834716797,
+    "cutoff_score_bits": "0x43350a8b",
+    "cutoff_input_indices": [
+      282
+    ],
+    "source_sha": "ae9bedd1130ffacc66fcc944393fea622badc792b40fee8688d3e4f026dfab22",
+    "original_cpu_sha": "19d15e9f624af8f97576bf8f06fa1452eeacaffd1b288f57763a9ef92e98f0ac",
+    "dispatch_strided_kwargs": {
+      "values_exact": true,
+      "indices_exact": true
+    },
+    "direct_kwargs": {
+      "values_exact": true,
+      "indices_exact": true
+    }
+  },
+  "cases": [
+    {
+      "key": "event_425",
+      "kind": "walker119",
+      "step": 0,
+      "native": {
+        "values_exact": true,
+        "indices_exact": false
+      },
+      "cpu_cuda_semantics": {
+        "values_exact": true,
+        "indices_exact": true
+      }
+    },
+    {
+      "key": "event_690",
+      "kind": "walker119",
+      "step": 0,
+      "native": {
+        "values_exact": true,
+        "indices_exact": true
+      },
+      "cpu_cuda_semantics": {
+        "values_exact": true,
+        "indices_exact": true
+      }
+    },
+    {
+      "key": "event_955",
+      "kind": "walker119",
+      "step": 0,
+      "native": {
+        "values_exact": true,
+        "indices_exact": true
+      },
+      "cpu_cuda_semantics": {
+        "values_exact": true,
+        "indices_exact": true
+      }
+    },
+    {
+      "key": "event_1220",
+      "kind": "walker119",
+      "step": 0,
+      "native": {
+        "values_exact": true,
+        "indices_exact": true
+      },
+      "cpu_cuda_semantics": {
+        "values_exact": true,
+        "indices_exact": true
+      }
+    },
+    {
+      "key": "event_1485",
+      "kind": "walker119",
+      "step": 0,
+      "native": {
+        "values_exact": true,
+        "indices_exact": true
+      },
+      "cpu_cuda_semantics": {
+        "values_exact": true,
+        "indices_exact": true
+      }
+    },
+    {
+      "key": "event_1750",
+      "kind": "walker119",
+      "step": 0,
+      "native": {
+        "values_exact": true,
+        "indices_exact": true
+      },
+      "cpu_cuda_semantics": {
+        "values_exact": true,
+        "indices_exact": true
+      }
+    },
+    {
+      "key": "event_2296",
+      "kind": "walker119",
+      "step": 1,
+      "native": {
+        "values_exact": true,
+        "indices_exact": true
+      },
+      "cpu_cuda_semantics": {
+        "values_exact": true,
+        "indices_exact": true
+      }
+    },
+    {
+      "key": "event_2561",
+      "kind": "walker119",
+      "step": 1,
+      "native": {
+        "values_exact": true,
+        "indices_exact": true
+      },
+      "cpu_cuda_semantics": {
+        "values_exact": true,
+        "indices_exact": true
+      }
+    },
+    {
+      "key": "event_2826",
+      "kind": "walker119",
+      "step": 1,
+      "native": {
+        "values_exact": true,
+        "indices_exact": true
+      },
+      "cpu_cuda_semantics": {
+        "values_exact": true,
+        "indices_exact": true
+      }
+    },
+    {
+      "key": "event_3091",
+      "kind": "walker119",
+      "step": 1,
+      "native": {
+        "values_exact": true,
+        "indices_exact": true
+      },
+      "cpu_cuda_semantics": {
+        "values_exact": true,
+        "indices_exact": true
+      }
+    },
+    {
+      "key": "event_3356",
+      "kind": "walker119",
+      "step": 1,
+      "native": {
+        "values_exact": true,
+        "indices_exact": true
+      },
+      "cpu_cuda_semantics": {
+        "values_exact": true,
+        "indices_exact": true
+      }
+    },
+    {
+      "key": "event_3621",
+      "kind": "walker119",
+      "step": 1,
+      "native": {
+        "values_exact": true,
+        "indices_exact": true
+      },
+      "cpu_cuda_semantics": {
+        "values_exact": true,
+        "indices_exact": true
+      }
+    },
+    {
+      "key": "all_equal_11",
+      "kind": "independent",
+      "step": null,
+      "native": {
+        "values_exact": true,
+        "indices_exact": false
+      },
+      "cpu_cuda_semantics": {
+        "values_exact": true,
+        "indices_exact": true
+      }
+    },
+    {
+      "key": "all_equal_01",
+      "kind": "independent",
+      "step": null,
+      "native": {
+        "values_exact": true,
+        "indices_exact": false
+      },
+      "cpu_cuda_semantics": {
+        "values_exact": true,
+        "indices_exact": true
+      }
+    },
+    {
+      "key": "all_equal_10",
+      "kind": "independent",
+      "step": null,
+      "native": {
+        "values_exact": true,
+        "indices_exact": false
+      },
+      "cpu_cuda_semantics": {
+        "values_exact": true,
+        "indices_exact": true
+      }
+    },
+    {
+      "key": "all_equal_00",
+      "kind": "independent",
+      "step": null,
+      "native": {
+        "values_exact": true,
+        "indices_exact": false
+      },
+      "cpu_cuda_semantics": {
+        "values_exact": true,
+        "indices_exact": true
+      }
+    },
+    {
+      "key": "cutoff_tie_11",
+      "kind": "independent",
+      "step": null,
+      "native": {
+        "values_exact": true,
+        "indices_exact": false
+      },
+      "cpu_cuda_semantics": {
+        "values_exact": true,
+        "indices_exact": true
+      }
+    },
+    {
+      "key": "cutoff_tie_01",
+      "kind": "independent",
+      "step": null,
+      "native": {
+        "values_exact": true,
+        "indices_exact": true
+      },
+      "cpu_cuda_semantics": {
+        "values_exact": true,
+        "indices_exact": true
+      }
+    },
+    {
+      "key": "cutoff_tie_10",
+      "kind": "independent",
+      "step": null,
+      "native": {
+        "values_exact": false,
+        "indices_exact": false
+      },
+      "cpu_cuda_semantics": {
+        "values_exact": true,
+        "indices_exact": true
+      }
+    },
+    {
+      "key": "cutoff_tie_00",
+      "kind": "independent",
+      "step": null,
+      "native": {
+        "values_exact": false,
+        "indices_exact": false
+      },
+      "cpu_cuda_semantics": {
+        "values_exact": true,
+        "indices_exact": true
+      }
+    },
+    {
+      "key": "internal_ties_11",
+      "kind": "independent",
+      "step": null,
+      "native": {
+        "values_exact": true,
+        "indices_exact": false
+      },
+      "cpu_cuda_semantics": {
+        "values_exact": true,
+        "indices_exact": true
+      }
+    },
+    {
+      "key": "internal_ties_01",
+      "kind": "independent",
+      "step": null,
+      "native": {
+        "values_exact": true,
+        "indices_exact": false
+      },
+      "cpu_cuda_semantics": {
+        "values_exact": true,
+        "indices_exact": true
+      }
+    },
+    {
+      "key": "internal_ties_10",
+      "kind": "independent",
+      "step": null,
+      "native": {
+        "values_exact": false,
+        "indices_exact": false
+      },
+      "cpu_cuda_semantics": {
+        "values_exact": true,
+        "indices_exact": true
+      }
+    },
+    {
+      "key": "internal_ties_00",
+      "kind": "independent",
+      "step": null,
+      "native": {
+        "values_exact": false,
+        "indices_exact": false
+      },
+      "cpu_cuda_semantics": {
+        "values_exact": true,
+        "indices_exact": true
+      }
+    },
+    {
+      "key": "one_ulp_11",
+      "kind": "independent",
+      "step": null,
+      "native": {
+        "values_exact": true,
+        "indices_exact": true
+      },
+      "cpu_cuda_semantics": {
+        "values_exact": true,
+        "indices_exact": true
+      }
+    },
+    {
+      "key": "one_ulp_01",
+      "kind": "independent",
+      "step": null,
+      "native": {
+        "values_exact": true,
+        "indices_exact": true
+      },
+      "cpu_cuda_semantics": {
+        "values_exact": true,
+        "indices_exact": true
+      }
+    },
+    {
+      "key": "one_ulp_10",
+      "kind": "independent",
+      "step": null,
+      "native": {
+        "values_exact": false,
+        "indices_exact": false
+      },
+      "cpu_cuda_semantics": {
+        "values_exact": true,
+        "indices_exact": true
+      }
+    },
+    {
+      "key": "one_ulp_00",
+      "kind": "independent",
+      "step": null,
+      "native": {
+        "values_exact": false,
+        "indices_exact": false
+      },
+      "cpu_cuda_semantics": {
+        "values_exact": true,
+        "indices_exact": true
+      }
+    },
+    {
+      "key": "signed_zero_and_inf_11",
+      "kind": "independent",
+      "step": null,
+      "native": {
+        "values_exact": true,
+        "indices_exact": false
+      },
+      "cpu_cuda_semantics": {
+        "values_exact": true,
+        "indices_exact": true
+      }
+    },
+    {
+      "key": "signed_zero_and_inf_01",
+      "kind": "independent",
+      "step": null,
+      "native": {
+        "values_exact": true,
+        "indices_exact": false
+      },
+      "cpu_cuda_semantics": {
+        "values_exact": true,
+        "indices_exact": true
+      }
+    },
+    {
+      "key": "signed_zero_and_inf_10",
+      "kind": "independent",
+      "step": null,
+      "native": {
+        "values_exact": false,
+        "indices_exact": false
+      },
+      "cpu_cuda_semantics": {
+        "values_exact": true,
+        "indices_exact": true
+      }
+    },
+    {
+      "key": "signed_zero_and_inf_00",
+      "kind": "independent",
+      "step": null,
+      "native": {
+        "values_exact": true,
+        "indices_exact": false
+      },
+      "cpu_cuda_semantics": {
+        "values_exact": true,
+        "indices_exact": true
+      }
+    },
+    {
+      "key": "nan_payload_11",
+      "kind": "independent",
+      "step": null,
+      "native": {
+        "values_exact": false,
+        "indices_exact": false
+      },
+      "cpu_cuda_semantics": {
+        "values_exact": true,
+        "indices_exact": true
+      }
+    },
+    {
+      "key": "nan_payload_01",
+      "kind": "independent",
+      "step": null,
+      "native": {
+        "values_exact": true,
+        "indices_exact": false
+      },
+      "cpu_cuda_semantics": {
+        "values_exact": true,
+        "indices_exact": true
+      }
+    },
+    {
+      "key": "nan_payload_10",
+      "kind": "independent",
+      "step": null,
+      "native": {
+        "values_exact": false,
+        "indices_exact": false
+      },
+      "cpu_cuda_semantics": {
+        "values_exact": true,
+        "indices_exact": true
+      }
+    },
+    {
+      "key": "nan_payload_00",
+      "kind": "independent",
+      "step": null,
+      "native": {
+        "values_exact": true,
+        "indices_exact": false
+      },
+      "cpu_cuda_semantics": {
+        "values_exact": true,
+        "indices_exact": true
+      }
+    },
+    {
+      "key": "one_ulp_above_cutoff_11",
+      "kind": "independent",
+      "step": null,
+      "native": {
+        "values_exact": true,
+        "indices_exact": false
+      },
+      "cpu_cuda_semantics": {
+        "values_exact": true,
+        "indices_exact": true
+      }
+    },
+    {
+      "key": "one_ulp_above_cutoff_01",
+      "kind": "independent",
+      "step": null,
+      "native": {
+        "values_exact": true,
+        "indices_exact": false
+      },
+      "cpu_cuda_semantics": {
+        "values_exact": true,
+        "indices_exact": true
+      }
+    },
+    {
+      "key": "one_ulp_above_cutoff_10",
+      "kind": "independent",
+      "step": null,
+      "native": {
+        "values_exact": false,
+        "indices_exact": false
+      },
+      "cpu_cuda_semantics": {
+        "values_exact": true,
+        "indices_exact": true
+      }
+    },
+    {
+      "key": "one_ulp_above_cutoff_00",
+      "kind": "independent",
+      "step": null,
+      "native": {
+        "values_exact": true,
+        "indices_exact": false
+      },
+      "cpu_cuda_semantics": {
+        "values_exact": true,
+        "indices_exact": true
+      }
+    }
+  ]
+}

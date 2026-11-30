@@ -1,0 +1,21 @@
+{
+  "q": 23,
+  "pid": 2326743,
+  "ended_utc": "2026-11-29T14:50:55.604792+00:00",
+  "end_monotonic_ns": 10639802544178391,
+  "wall_s": 8.291485674,
+  "timeout": false,
+  "returncode": 1,
+  "parked_151": [
+    {
+      "pid": 2059453,
+      "state": "T (stopped)",
+      "cpus": "28"
+    },
+    {
+      "pid": 2063863,
+      "state": "T (stopped)",
+      "cpus": "27"
+    }
+  ]
+}

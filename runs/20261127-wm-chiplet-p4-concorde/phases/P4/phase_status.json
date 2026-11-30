@@ -1,0 +1,90 @@
+{
+  "schema_version": "1.0",
+  "phase": "P4",
+  "run_id": "20261127-wm-chiplet-p4-concorde",
+  "status": "partial",
+  "scope": "Concorde author artifact availability and the published Algorithm 1 load example.",
+  "gates": [
+    {
+      "id": "P4_CONCORDE_PUBLICATION",
+      "result": "pass",
+      "evidence": [
+        {
+          "path": "sources/SOURCES.md",
+          "sha256": "c302a95815c90eca82252b2c73af60b891005ed5a09eab65e972fa06a2064501",
+          "description": "Public paper and author artifact audit"
+        }
+      ]
+    },
+    {
+      "id": "P4_CONCORDE_ALGORITHM1_EXAMPLE",
+      "result": "pass",
+      "evidence": [
+        {
+          "path": "configs/ALGORITHM1_CASE.json",
+          "sha256": "c7cb67b4b99b56363e3f474e7b47bf03402b354c4d07f7ec9d4610e6eecfdc10",
+          "description": "Frozen inputs and published expectations"
+        },
+        {
+          "path": "derived/algorithm1_comparison.json",
+          "sha256": "b1715c31b66f8b171042d5454907ea279978f683302470e0e36ea1db63c2561c",
+          "description": "Per-request responses and test outcome"
+        },
+        {
+          "path": "raw/P4/algorithm1_paper_example.log",
+          "sha256": "b1715c31b66f8b171042d5454907ea279978f683302470e0e36ea1db63c2561c",
+          "description": "Recorded calculation stdout and exit status"
+        }
+      ],
+      "limitation": "Published two-load same-line example. The reverse-order check uses the same issue cycles."
+    },
+    {
+      "id": "P4_CONCORDE_AUTHOR_REPRODUCTION",
+      "result": "blocked",
+      "evidence": [
+        {
+          "path": "sources/SOURCES.md",
+          "sha256": "c302a95815c90eca82252b2c73af60b891005ed5a09eab65e972fa06a2064501",
+          "description": "Public paper and author artifact audit"
+        }
+      ],
+      "limitation": "The searched sources did not yield licensed author code and matched reference inputs and labels."
+    },
+    {
+      "id": "P4_CONCORDE_TARGET_CPU_LATENCY",
+      "result": "not_run",
+      "evidence": [],
+      "limitation": "This run did not execute a TD-MPC2+AdaReP CPU instruction trace or estimate its CPI."
+    }
+  ],
+  "science_claims": [
+    {
+      "claim": "Algorithm 1 reproduces the completion cycles and order-sensitive access-cost assignment described in section 3.1.",
+      "status": "supported",
+      "evidence_ids": [
+        "P4_CONCORDE_ALGORITHM1_EXAMPLE"
+      ]
+    },
+    {
+      "claim": "The author implementation reproduces the paper reference CPI and predicts target CPU operator timing.",
+      "status": "inconclusive",
+      "evidence_ids": [
+        "P4_CONCORDE_AUTHOR_REPRODUCTION",
+        "P4_CONCORDE_TARGET_CPU_LATENCY"
+      ]
+    }
+  ],
+  "blockers": [
+    "Runnable author version and its source license were not found in checked sources.",
+    "Matched author inputs and reference CPI or their generation path are unavailable for this run."
+  ],
+  "costs": {
+    "wall_time_s": 0.05185,
+    "architectural_runs": 0,
+    "rtl_runs": 0,
+    "synthesis_runs": 0
+  },
+  "next_steps": [
+    "With a licensed pinned author artifact and matched sample, compare its analytical components and composite CPI to the author reference."
+  ]
+}

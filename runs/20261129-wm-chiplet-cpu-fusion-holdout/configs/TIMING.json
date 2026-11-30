@@ -1,0 +1,588 @@
+{
+  "stages": {
+    "cacheLoadPorts": 2,
+    "cacheStorePorts": 2,
+    "commitToDecodeDelay": 1,
+    "commitToFetchDelay": 1,
+    "commitToIEWDelay": 1,
+    "commitToRenameDelay": 1,
+    "commitWidth": 5,
+    "decodeToFetchDelay": 1,
+    "decodeToRenameDelay": 1,
+    "decodeWidth": 5,
+    "dispatchWidth": 5,
+    "fetchBufferSize": 64,
+    "fetchQueueSize": 32,
+    "fetchToDecodeDelay": 1,
+    "fetchWidth": 5,
+    "iewToCommitDelay": 1,
+    "iewToDecodeDelay": 1,
+    "iewToFetchDelay": 1,
+    "iewToRenameDelay": 1,
+    "issueToExecuteDelay": 1,
+    "issueWidth": 8,
+    "numIQEntries": 64,
+    "renameToDecodeDelay": 1,
+    "renameToFetchDelay": 1,
+    "renameToIEWDelay": 2,
+    "renameToROBDelay": 1,
+    "renameWidth": 5,
+    "squashWidth": 8,
+    "wbWidth": 8
+  },
+  "cache": {
+    "l1i": {
+      "mshrs": 4,
+      "tgts_per_mshr": 16,
+      "tag_latency": 2,
+      "data_latency": 2,
+      "response_latency": 2,
+      "assoc": 8,
+      "size": 32768
+    },
+    "l1d": {
+      "mshrs": 8,
+      "tgts_per_mshr": 16,
+      "tag_latency": 2,
+      "data_latency": 2,
+      "response_latency": 2,
+      "assoc": 8,
+      "size": 32768
+    },
+    "l2": {
+      "mshrs": 16,
+      "tgts_per_mshr": 16,
+      "tag_latency": 6,
+      "data_latency": 6,
+      "response_latency": 6,
+      "assoc": 16,
+      "size": 1048576
+    },
+    "llc": {
+      "mshrs": 32,
+      "tgts_per_mshr": 16,
+      "tag_latency": 12,
+      "data_latency": 12,
+      "response_latency": 12,
+      "assoc": 16,
+      "size": 4194304
+    }
+  },
+  "public_source": "runs/20261128-wm-chiplet-p4-concorde-hpcg-independent-grid/raw/P4/o3_hpcg_local_larger_q6/config.ini.gz",
+  "ticks_per_cycle": 500,
+  "bandwidth_ticks_per_byte": 25.0,
+  "line_bytes": 64,
+  "load_store_order": "true",
+  "service": {
+    "l1d": 2,
+    "l2": 12,
+    "llc": 32,
+    "ram": 233
+  },
+  "units": {
+    "pools": {
+      "FUList0": 4,
+      "FUList1": 4,
+      "FUList2": 2,
+      "FUList3": 2,
+      "FUList4": 2,
+      "FUList5": 1,
+      "FUList6": 2
+    },
+    "classes": {
+      "IntAlu": [
+        {
+          "pool": "FUList0",
+          "latency": 1,
+          "occupancy": 1
+        }
+      ],
+      "IntMult": [
+        {
+          "pool": "FUList1",
+          "latency": 3,
+          "occupancy": 1
+        }
+      ],
+      "IntDiv": [
+        {
+          "pool": "FUList1",
+          "latency": 20,
+          "occupancy": 20
+        }
+      ],
+      "FloatAdd": [
+        {
+          "pool": "FUList2",
+          "latency": 2,
+          "occupancy": 1
+        }
+      ],
+      "FloatCmp": [
+        {
+          "pool": "FUList2",
+          "latency": 2,
+          "occupancy": 1
+        }
+      ],
+      "FloatCvt": [
+        {
+          "pool": "FUList2",
+          "latency": 2,
+          "occupancy": 1
+        }
+      ],
+      "FloatMult": [
+        {
+          "pool": "FUList3",
+          "latency": 4,
+          "occupancy": 1
+        }
+      ],
+      "FloatMultAcc": [
+        {
+          "pool": "FUList3",
+          "latency": 5,
+          "occupancy": 1
+        }
+      ],
+      "FloatMisc": [
+        {
+          "pool": "FUList3",
+          "latency": 3,
+          "occupancy": 1
+        }
+      ],
+      "FloatDiv": [
+        {
+          "pool": "FUList3",
+          "latency": 12,
+          "occupancy": 12
+        }
+      ],
+      "FloatSqrt": [
+        {
+          "pool": "FUList3",
+          "latency": 24,
+          "occupancy": 24
+        }
+      ],
+      "SimdAdd": [
+        {
+          "pool": "FUList4",
+          "latency": 1,
+          "occupancy": 1
+        }
+      ],
+      "SimdAddAcc": [
+        {
+          "pool": "FUList4",
+          "latency": 1,
+          "occupancy": 1
+        }
+      ],
+      "SimdAlu": [
+        {
+          "pool": "FUList4",
+          "latency": 1,
+          "occupancy": 1
+        }
+      ],
+      "SimdCmp": [
+        {
+          "pool": "FUList4",
+          "latency": 1,
+          "occupancy": 1
+        }
+      ],
+      "SimdCvt": [
+        {
+          "pool": "FUList4",
+          "latency": 1,
+          "occupancy": 1
+        }
+      ],
+      "SimdMisc": [
+        {
+          "pool": "FUList4",
+          "latency": 1,
+          "occupancy": 1
+        }
+      ],
+      "SimdMult": [
+        {
+          "pool": "FUList4",
+          "latency": 1,
+          "occupancy": 1
+        }
+      ],
+      "SimdMultAcc": [
+        {
+          "pool": "FUList4",
+          "latency": 1,
+          "occupancy": 1
+        }
+      ],
+      "SimdMatMultAcc": [
+        {
+          "pool": "FUList4",
+          "latency": 1,
+          "occupancy": 1
+        }
+      ],
+      "SimdShift": [
+        {
+          "pool": "FUList4",
+          "latency": 1,
+          "occupancy": 1
+        }
+      ],
+      "SimdShiftAcc": [
+        {
+          "pool": "FUList4",
+          "latency": 1,
+          "occupancy": 1
+        }
+      ],
+      "SimdDiv": [
+        {
+          "pool": "FUList4",
+          "latency": 1,
+          "occupancy": 1
+        }
+      ],
+      "SimdSqrt": [
+        {
+          "pool": "FUList4",
+          "latency": 1,
+          "occupancy": 1
+        }
+      ],
+      "SimdFloatAdd": [
+        {
+          "pool": "FUList4",
+          "latency": 1,
+          "occupancy": 1
+        }
+      ],
+      "SimdFloatAlu": [
+        {
+          "pool": "FUList4",
+          "latency": 1,
+          "occupancy": 1
+        }
+      ],
+      "SimdFloatCmp": [
+        {
+          "pool": "FUList4",
+          "latency": 1,
+          "occupancy": 1
+        }
+      ],
+      "SimdFloatCvt": [
+        {
+          "pool": "FUList4",
+          "latency": 1,
+          "occupancy": 1
+        }
+      ],
+      "SimdFloatDiv": [
+        {
+          "pool": "FUList4",
+          "latency": 1,
+          "occupancy": 1
+        }
+      ],
+      "SimdFloatMisc": [
+        {
+          "pool": "FUList4",
+          "latency": 1,
+          "occupancy": 1
+        }
+      ],
+      "SimdFloatMult": [
+        {
+          "pool": "FUList4",
+          "latency": 1,
+          "occupancy": 1
+        }
+      ],
+      "SimdFloatMultAcc": [
+        {
+          "pool": "FUList4",
+          "latency": 1,
+          "occupancy": 1
+        }
+      ],
+      "SimdFloatMatMultAcc": [
+        {
+          "pool": "FUList4",
+          "latency": 1,
+          "occupancy": 1
+        }
+      ],
+      "SimdFloatSqrt": [
+        {
+          "pool": "FUList4",
+          "latency": 1,
+          "occupancy": 1
+        }
+      ],
+      "SimdReduceAdd": [
+        {
+          "pool": "FUList4",
+          "latency": 1,
+          "occupancy": 1
+        }
+      ],
+      "SimdReduceAlu": [
+        {
+          "pool": "FUList4",
+          "latency": 1,
+          "occupancy": 1
+        }
+      ],
+      "SimdReduceCmp": [
+        {
+          "pool": "FUList4",
+          "latency": 1,
+          "occupancy": 1
+        }
+      ],
+      "SimdFloatReduceAdd": [
+        {
+          "pool": "FUList4",
+          "latency": 1,
+          "occupancy": 1
+        }
+      ],
+      "SimdFloatReduceCmp": [
+        {
+          "pool": "FUList4",
+          "latency": 1,
+          "occupancy": 1
+        }
+      ],
+      "SimdExt": [
+        {
+          "pool": "FUList4",
+          "latency": 1,
+          "occupancy": 1
+        }
+      ],
+      "SimdFloatExt": [
+        {
+          "pool": "FUList4",
+          "latency": 1,
+          "occupancy": 1
+        }
+      ],
+      "SimdConfig": [
+        {
+          "pool": "FUList4",
+          "latency": 1,
+          "occupancy": 1
+        }
+      ],
+      "SimdAes": [
+        {
+          "pool": "FUList4",
+          "latency": 1,
+          "occupancy": 1
+        }
+      ],
+      "SimdAesMix": [
+        {
+          "pool": "FUList4",
+          "latency": 1,
+          "occupancy": 1
+        }
+      ],
+      "SimdSha1Hash": [
+        {
+          "pool": "FUList4",
+          "latency": 1,
+          "occupancy": 1
+        }
+      ],
+      "SimdSha1Hash2": [
+        {
+          "pool": "FUList4",
+          "latency": 1,
+          "occupancy": 1
+        }
+      ],
+      "SimdSha256Hash": [
+        {
+          "pool": "FUList4",
+          "latency": 1,
+          "occupancy": 1
+        }
+      ],
+      "SimdSha256Hash2": [
+        {
+          "pool": "FUList4",
+          "latency": 1,
+          "occupancy": 1
+        }
+      ],
+      "SimdShaSigma2": [
+        {
+          "pool": "FUList4",
+          "latency": 1,
+          "occupancy": 1
+        }
+      ],
+      "SimdShaSigma3": [
+        {
+          "pool": "FUList4",
+          "latency": 1,
+          "occupancy": 1
+        }
+      ],
+      "IprAccess": [
+        {
+          "pool": "FUList5",
+          "latency": 3,
+          "occupancy": 3
+        }
+      ],
+      "MemRead": [
+        {
+          "pool": "FUList6",
+          "latency": 1,
+          "occupancy": 1
+        }
+      ],
+      "MemWrite": [
+        {
+          "pool": "FUList6",
+          "latency": 1,
+          "occupancy": 1
+        }
+      ],
+      "FloatMemRead": [
+        {
+          "pool": "FUList6",
+          "latency": 1,
+          "occupancy": 1
+        }
+      ],
+      "FloatMemWrite": [
+        {
+          "pool": "FUList6",
+          "latency": 1,
+          "occupancy": 1
+        }
+      ],
+      "SimdUnitStrideLoad": [
+        {
+          "pool": "FUList6",
+          "latency": 1,
+          "occupancy": 1
+        }
+      ],
+      "SimdUnitStrideStore": [
+        {
+          "pool": "FUList6",
+          "latency": 1,
+          "occupancy": 1
+        }
+      ],
+      "SimdUnitStrideMaskLoad": [
+        {
+          "pool": "FUList6",
+          "latency": 1,
+          "occupancy": 1
+        }
+      ],
+      "SimdUnitStrideMaskStore": [
+        {
+          "pool": "FUList6",
+          "latency": 1,
+          "occupancy": 1
+        }
+      ],
+      "SimdStridedLoad": [
+        {
+          "pool": "FUList6",
+          "latency": 1,
+          "occupancy": 1
+        }
+      ],
+      "SimdStridedStore": [
+        {
+          "pool": "FUList6",
+          "latency": 1,
+          "occupancy": 1
+        }
+      ],
+      "SimdIndexedLoad": [
+        {
+          "pool": "FUList6",
+          "latency": 1,
+          "occupancy": 1
+        }
+      ],
+      "SimdIndexedStore": [
+        {
+          "pool": "FUList6",
+          "latency": 1,
+          "occupancy": 1
+        }
+      ],
+      "SimdUnitStrideFaultOnlyFirstLoad": [
+        {
+          "pool": "FUList6",
+          "latency": 1,
+          "occupancy": 1
+        }
+      ],
+      "SimdWholeRegisterLoad": [
+        {
+          "pool": "FUList6",
+          "latency": 1,
+          "occupancy": 1
+        }
+      ],
+      "SimdWholeRegisterStore": [
+        {
+          "pool": "FUList6",
+          "latency": 1,
+          "occupancy": 1
+        }
+      ]
+    },
+    "widths": {
+      "fetchWidth": 5,
+      "decodeWidth": 5,
+      "renameWidth": 5,
+      "dispatchWidth": 5,
+      "issueWidth": 8,
+      "commitWidth": 5
+    },
+    "source_sha256": "899f3a0c38940d70fca6828f685d02dd14b93fb17733f4d02d147751a8220b29",
+    "source": "runs/20261128-wm-chiplet-p4-concorde-hpcg-independent-grid/raw/P4/o3_hpcg_local_larger_q6/config.ini.gz"
+  },
+  "fetch": {
+    "stages": {
+      "fetchWidth": 5,
+      "fetchBufferSize": 64,
+      "fetchToDecodeDelay": 1,
+      "decodeToRenameDelay": 1,
+      "renameToIEWDelay": 2,
+      "issueToExecuteDelay": 1,
+      "iewToCommitDelay": 1,
+      "commitToFetchDelay": 1
+    },
+    "l1i_hit": 2,
+    "physical_cycles": {
+      "l1i": 2,
+      "l2": 12,
+      "llc": 32,
+      "ram": 233
+    },
+    "source": "runs/20261128-wm-chiplet-p4-concorde-hpcg-independent-grid/raw/P4/o3_hpcg_local_larger_q6/config.ini.gz",
+    "source_sha256": "899f3a0c38940d70fca6828f685d02dd14b93fb17733f4d02d147751a8220b29"
+  }
+}

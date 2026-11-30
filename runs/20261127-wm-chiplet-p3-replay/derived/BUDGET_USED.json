@@ -1,0 +1,74 @@
+{
+  "locked_file": "configs/BUDGET_LOCK.json",
+  "script_cost_scope": "Host command CPU and wall time through report start, excluding non-timed preflight.",
+  "phase_host_commands": {
+    "P1": {
+      "wall_time_s": 0.18048799999999998,
+      "cpu_core_seconds": 0.16,
+      "peak_child_rss_kib": 13476,
+      "commands": 2.0,
+      "nonzero_exits": 0.0
+    },
+    "P0": {
+      "wall_time_s": 0.729857,
+      "cpu_core_seconds": 0.68,
+      "peak_child_rss_kib": 20292,
+      "commands": 3.0,
+      "nonzero_exits": 0.0
+    },
+    "P2": {
+      "wall_time_s": 93.34891999999999,
+      "cpu_core_seconds": 12.46,
+      "peak_child_rss_kib": 325176,
+      "commands": 6.0,
+      "nonzero_exits": 0.0
+    },
+    "P3": {
+      "wall_time_s": 142.689387,
+      "cpu_core_seconds": 142.44,
+      "peak_child_rss_kib": 301904,
+      "commands": 7.0,
+      "nonzero_exits": 0.0
+    }
+  },
+  "real_scenarios": 1,
+  "trace_steps": 32,
+  "functional_rollouts": 3,
+  "gpu_container_launches": 1,
+  "peak_concurrent_gpu_jobs": 1,
+  "gpu_allocation_seconds": 80.737113,
+  "gpu_allocation_hours": 0.02242697583333333,
+  "reference_process": {
+    "source_process_wall_s": 74.22037598863244,
+    "process_cpu_s": 78.44360800000001,
+    "process_peak_rss_kib": 1773000,
+    "torch_max_memory_allocated_bytes": 105572352,
+    "torch_max_memory_reserved_bytes": 136314880,
+    "device_global_vram_peak_bytes": null,
+    "passes_started": 3
+  },
+  "measured_cpu_core_seconds_including_reference_process": 234.18360800000002,
+  "measured_cpu_core_hours_including_reference_process": 0.06505100222222222,
+  "detailed_sim_runs": 0,
+  "rtl_runs": 0,
+  "synthesis_runs": 0,
+  "analytic_evaluations": {
+    "A": {
+      "evaluator_wall_time_s": 47.805408565327525,
+      "cpu_core_seconds": 47.742447246,
+      "gpu_seconds": 0,
+      "cache_hit": false,
+      "peak_rss_kib": 301904
+    },
+    "B": {
+      "evaluator_wall_time_s": 27.97406138665974,
+      "cpu_core_seconds": 27.955622593999998,
+      "gpu_seconds": 0,
+      "cache_hit": false,
+      "peak_rss_kib": 271100
+    }
+  },
+  "mechanism_test_attempts": 1,
+  "event_verifier_attempts": 1,
+  "remaining_analytic_evaluations": 0
+}

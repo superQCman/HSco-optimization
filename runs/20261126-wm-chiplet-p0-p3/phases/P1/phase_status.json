@@ -1,0 +1,110 @@
+{
+  "schema_version": "1.0",
+  "phase": "P1",
+  "run_id": "20261126-wm-chiplet-p0-p3",
+  "status": "partial",
+  "scope": "冻结 16 步早期窗口、两档 SRAM、一个软件模板、FP32 功能比对和预算。合法性限声明的事件拓扑。",
+  "gates": [
+    {
+      "id": "A02",
+      "result": "pass",
+      "evidence": [
+        {
+          "path": "VARIABLE_EFFECTS.csv",
+          "sha256": "e840ffab5325aa0bd8c55c81a88e98146de0238fafeaacd6e46fb23530f290dc",
+          "description": "VARIABLE_EFFECTS.csv"
+        },
+        {
+          "path": "raw/P3/mechanism_suite.log",
+          "sha256": "20acfcfd5c72490d83d497cad066383ad5f4edff22c6c60cadf053bbf8d2547e",
+          "description": "mechanism_suite.log"
+        },
+        {
+          "path": "derived/PAIR_COMPARISON.json",
+          "sha256": "3ff020de57e325569265dab3e37265ba622c1dca5e8237629a79a638e579cdbb",
+          "description": "PAIR_COMPARISON.json"
+        }
+      ],
+      "limitation": "SRAM is the only varied hardware parameter. Tiling derives from the feasible capacity."
+    },
+    {
+      "id": "A03",
+      "result": "blocked",
+      "evidence": [
+        {
+          "path": "OPERATOR_SUPPORT.csv",
+          "sha256": "271cbd9f8175124899040b6a9e45e9b24fe44bad8c1cb6ce63c7492dc20d3828",
+          "description": "OPERATOR_SUPPORT.csv"
+        },
+        {
+          "path": "ARCHITECTURE_SPEC.md",
+          "sha256": "d9b489ca400de09586ed33feddbfeb0e782f7cb1dbd263aec30519037898c03e",
+          "description": "ARCHITECTURE_SPEC.md"
+        },
+        {
+          "path": "raw/P0/backend_inventory.log",
+          "sha256": "eb740b050665ef22cbd4d62417a53f55334eb2a2bb0a28d32a95760eaf9613d4",
+          "description": "backend_inventory.log"
+        }
+      ],
+      "limitation": "FP32 source/reference arithmetic verified. CPU ISA timing backend and target FP32 RTL are absent."
+    },
+    {
+      "id": "A04",
+      "result": "pass",
+      "evidence": [
+        {
+          "path": "raw/P1/freeze_design_and_scope.log",
+          "sha256": "c13aeff862ea6b1dad54f92d4b76df657c2d7435c66240bf42600003952680f4",
+          "description": "freeze_design_and_scope.log"
+        },
+        {
+          "path": "raw/P3/mechanism_suite.log",
+          "sha256": "20acfcfd5c72490d83d497cad066383ad5f4edff22c6c60cadf053bbf8d2547e",
+          "description": "mechanism_suite.log"
+        }
+      ],
+      "limitation": null
+    }
+  ],
+  "science_claims": [
+    {
+      "claim": "SRAM 档位改变实际分块与搬移",
+      "status": "supported",
+      "evidence_ids": [
+        "A02"
+      ]
+    },
+    {
+      "claim": "目标芯片 ISA 时序与 PPA",
+      "status": "inconclusive",
+      "evidence_ids": [
+        "A03"
+      ]
+    }
+  ],
+  "blockers": [
+    "目标 CPU 指令/CPI、FP32 阵列 RTL 和工艺参数缺失。PPA 约束和独立准确性未知。"
+  ],
+  "costs": {
+    "wall_time_s": 0.117369,
+    "logged_commands": 1,
+    "command_nonzero_exit_count": 0,
+    "measured_shell_child_cpu_s": 0.11,
+    "measured_shell_child_cpu_core_h": 3.0556e-05,
+    "peak_measured_shell_child_rss_kib": 13432,
+    "gpu_container_launches": 0,
+    "single_device_container_allocated_s": 0,
+    "gpu_allocated_h": 0.0,
+    "container_cpu_s": 0,
+    "gpu_vram_peak_bytes": null,
+    "architectural_runs": 0,
+    "rtl_runs": 0,
+    "synthesis_runs": 0,
+    "analytic_real_replays": 0,
+    "cache_hits": null
+  },
+  "next_steps": [
+    "先固定一个共同 FP32 执行语义并核对两个 SRAM 档的质量。保留现有硬件范围。"
+  ]
+}

@@ -1,0 +1,118 @@
+{
+  "schema_version": "1.0",
+  "phase": "P4",
+  "run_id": "20261127-wm-chiplet-p4-concorde-paper-repro",
+  "status": "partial",
+  "scope": "Small public analogue of Concorde evaluation plus a fresh coverage follow-up.",
+  "gates": [
+    {
+      "id": "P4_CONCORDE_TAGE_STRIDE_FUNCTION",
+      "result": "pass",
+      "evidence": [
+        {
+          "path": "derived/round_1_mechanisms.json",
+          "description": "Executed TAGE and stride replay",
+          "sha256": "0c2463018fcce0def0a31ae011d0c2f884a4b7f5c9ef788e1351b3944959eda2"
+        }
+      ]
+    },
+    {
+      "id": "P4_CONCORDE_PUBLIC_EXPERIMENTS",
+      "result": "pass",
+      "evidence": [
+        {
+          "path": "sources/PUBLIC_PROTOCOL.md",
+          "description": "Exact public method scope and unavailable original tools",
+          "sha256": "923840ffa75cab5ca25a1783c56977873f8e39b219473b5418dba220be8240cb"
+        },
+        {
+          "path": "derived/paper_experiment_summary.json",
+          "description": "104 verified timing rows and ablation metrics",
+          "sha256": "c368a105de2b228fd6f0a1c18780e5b25f6eecf57785058753d0b8a79f899177"
+        },
+        {
+          "path": "derived/long_region_comparison.json",
+          "description": "Sampled and full continuous ROI",
+          "sha256": "e0e3dace39070cf83e0c0e0037a8ec179093811440c41c545bbdf3d186fec135"
+        }
+      ],
+      "limitation": "Execution and measurement gate. Several original quantitative or cross-workload conclusions remain unverified."
+    },
+    {
+      "id": "P4_CONCORDE_COVERAGE_DIAGNOSIS",
+      "result": "pass",
+      "evidence": [
+        {
+          "path": "derived/coverage_diagnosis.json",
+          "description": "Separate observed coverage recovery and failed LQ sign",
+          "sha256": "3e028e75e5980b7ffe053cee7f3c49305b23347188c8454109d07d70c9b782b2"
+        }
+      ]
+    },
+    {
+      "id": "P4_CONCORDE_LOAD_QUEUE_ATTRIBUTION",
+      "result": "fail",
+      "evidence": [
+        {
+          "path": "derived/paper_experiment_summary.json",
+          "description": "104 verified timing rows and ablation metrics",
+          "sha256": "c368a105de2b228fd6f0a1c18780e5b25f6eecf57785058753d0b8a79f899177"
+        },
+        {
+          "path": "derived/coverage_diagnosis.json",
+          "description": "Separate observed coverage recovery and failed LQ sign",
+          "sha256": "3e028e75e5980b7ffe053cee7f3c49305b23347188c8454109d07d70c9b782b2"
+        }
+      ],
+      "limitation": "Expanded training fixes the cache contribution sign on independent rows; the reference load queue sign is missed."
+    },
+    {
+      "id": "P4_CONCORDE_AUTHOR_EXACT_REFERENCE",
+      "result": "blocked",
+      "evidence": [
+        {
+          "path": "sources/PUBLIC_PROTOCOL.md",
+          "description": "Exact public method scope and unavailable original tools",
+          "sha256": "923840ffa75cab5ca25a1783c56977873f8e39b219473b5418dba220be8240cb"
+        }
+      ],
+      "limitation": "Matched author code, original labels and ARM N1/TAO setup were unavailable."
+    }
+  ],
+  "science_claims": [
+    {
+      "claim": "On the known-program/unseen-design split, the published analysis and auxiliary features improve the local CPI prediction.",
+      "status": "supported",
+      "evidence_ids": [
+        "P4_CONCORDE_PUBLIC_EXPERIMENTS"
+      ]
+    },
+    {
+      "claim": "The small public model accurately generalizes to a completely unseen program family.",
+      "status": "contradicted",
+      "evidence_ids": [
+        "P4_CONCORDE_PUBLIC_EXPERIMENTS"
+      ]
+    },
+    {
+      "claim": "Expanded data coverage restores the cache contribution on separate configurations.",
+      "status": "supported",
+      "evidence_ids": [
+        "P4_CONCORDE_COVERAGE_DIAGNOSIS"
+      ]
+    }
+  ],
+  "blockers": [
+    "Exact original software and labels, ARM N1 and matched TAO environment are unavailable."
+  ],
+  "costs": {
+    "wall_time_s": 464.286798,
+    "architectural_runs": 143,
+    "rtl_runs": 0,
+    "synthesis_runs": 0
+  },
+  "next_steps": [
+    "Preregister an independent memory-workload family and isolate Load Queue/sign errors at fixed cache settings.",
+    "Acquire licensed original reference artifacts for an exact quantitative reproduction."
+  ]
+}

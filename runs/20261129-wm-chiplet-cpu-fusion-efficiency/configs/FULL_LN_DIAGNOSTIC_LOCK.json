@@ -1,0 +1,17 @@
+{
+  "purpose": "Post-score inspection of the 34 material SQ32/SQ48 comparisons incorrectly called tied; validation only.",
+  "case": "s0_e201",
+  "selection": "First complete [512,512] LayerNorm in the original held-out suite; retain preceding small LayerNorm and all native warm calls.",
+  "q": [
+    32,
+    48
+  ],
+  "remaining_diagnostic_starts": 2,
+  "original_shared_cap": 8,
+  "extra_training_labels": 0,
+  "sample_queue_cycles_from_roi_begin": 8192,
+  "full_roi_gem5_statistics": true,
+  "max_records_per_probe": 1500000,
+  "reference": "All five primary direct configurations now verified, all forecasts remain sealed. No model update, no new scenario/configuration.",
+  "wall_limit": null
+}

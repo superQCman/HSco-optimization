@@ -1,0 +1,42 @@
+{
+  "recorded_top_level_commands": 49,
+  "host_cpu_reported_seconds": 5191.749999999999,
+  "additional_observed_cpu_seconds_lower_bound": 1675,
+  "host_cpu_seconds_at_least": 6866.749999999999,
+  "accounting_scope": "The original superseded child was observed at CPU 27:55 before termination. The child's final CPU usage, the interrupted L07 session, and container-side CPU are unavailable. GPU wrapper wall time includes container startup.",
+  "unmeasured_top_level_wall_s_for": [
+    "paper_exact_l07_parallel"
+  ],
+  "sum_measured_host_wall_s": 7764.816285000004,
+  "parallel_elapsed_job_union_s": 4109.76916384697,
+  "peak_rss_kib": 775956,
+  "failed_top_level_commands": [
+    "build_author_mapper",
+    "build_author_mapper_fixed_paths",
+    "retire_own_debug_duplicate",
+    "paper_fixed_maps",
+    "paper_exact_masks_optimized",
+    "paper_exact_l07_parallel",
+    "score_paper_final",
+    "close_scientific_phase"
+  ],
+  "retained_bytes_before_closure": 111767552,
+  "scratch_bytes_at_close": 179085312,
+  "limits": {
+    "retained_bytes": 268435456,
+    "scratch_bytes": 1073741824,
+    "wall_limit": null
+  },
+  "public_artifact_commands": {
+    "timeloop-mapper": 16,
+    "timeloop-model": 126
+  },
+  "rtl_builds": 3,
+  "rtl_simulations": 11,
+  "gpu_jobs": 1,
+  "gpu_wrapper_wall_s": 9.091376,
+  "replays": 2,
+  "pure_gemm_timeloop_calls": 1,
+  "synthesis_runs": 0,
+  "downloads_completed": 3
+}

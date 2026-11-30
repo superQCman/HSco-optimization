@@ -1,0 +1,17 @@
+program,axis,from_profile,to_profile,from_gem5_cycles,to_gem5_cycles,gem5_gain_pct,model_gain_pct,absolute_gap_pp,eligible_ge_1pct,same_direction
+embench_nsichneu,LQ,larger_q15,larger_q35,49506,49506,0.0,-0.05894726903041825,0.05894726903041825,False,False
+embench_nsichneu,LQ,smaller_q15,smaller_q35,49506,49506,0.0,-0.05894726903041825,0.05894726903041825,False,False
+embench_nsichneu,cache,smaller_q15,larger_q15,49506,49506,0.0,0.0,0.0,False,False
+embench_nsichneu,cache,smaller_q35,larger_q35,49506,49506,0.0,0.0,0.0,False,False
+embench_st,LQ,larger_q15,larger_q35,7946,7946,0.0,0.0,0.0,False,False
+embench_st,LQ,smaller_q15,smaller_q35,7946,7946,0.0,0.0,0.0,False,False
+embench_st,cache,smaller_q15,larger_q15,7946,7946,0.0,0.0,0.0,False,False
+embench_st,cache,smaller_q35,larger_q35,7946,7946,0.0,0.0,0.0,False,False
+hpcg_v6_local,LQ,larger_q15,larger_q35,64971,49881,23.225746871681217,10.300953791569167,12.92479308011205,True,True
+hpcg_v6_local,LQ,smaller_q15,smaller_q35,65011,49904,23.23760594360954,10.313225289967908,12.924380653641633,True,True
+hpcg_v6_local,cache,smaller_q15,larger_q15,65011,64971,0.0615280490993797,0.050213860405601274,0.011314188693778426,False,True
+hpcg_v6_local,cache,smaller_q35,larger_q35,49904,49881,0.046088489900619756,0.03653811340130764,0.009550376499312119,False,True
+hpcg_v6_permuted,LQ,larger_q15,larger_q35,82693,57300,30.707556866965767,28.350973014091487,2.35658385287428,True,True
+hpcg_v6_permuted,LQ,smaller_q15,smaller_q35,82913,58280,29.70945448843969,28.374211418651342,1.3352430697883477,True,True
+hpcg_v6_permuted,cache,smaller_q15,larger_q15,82913,82693,0.2653383667217457,0.14860079445059293,0.11673757227115278,False,True
+hpcg_v6_permuted,cache,smaller_q35,larger_q35,58280,57300,1.6815374056279975,0.11620482008765087,1.5653325855403466,True,True

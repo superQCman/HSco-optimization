@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0",
+  "allowed_phases": [
+    "P4"
+  ],
+  "run_id": "20261127-wm-chiplet-p4",
+  "scenario": "existing 32-step paired Walker-walk dev trace; no new WM rollouts",
+  "hardware_profiles": [
+    "A",
+    "B"
+  ],
+  "hardware_source": "runs/20261127-wm-chiplet-p3-replay/configs",
+  "host_image_id": "sha256:aae95547d2441094f229c6c981cbcd506d1695b7c53dc7d394bbb0e5d4961879",
+  "max_microbenchmark_config_pairs": 24,
+  "cpu_pair_count": 16,
+  "npu_pair_count": 8,
+  "max_parallel_cpu_workers": 4,
+  "max_concurrent_gpu_jobs": 0,
+  "max_synthesis_runs": 0,
+  "max_rtl_runs": 0,
+  "cpu": {
+    "max_hardware_jobs": 2,
+    "max_job_wall_s": 90,
+    "max_job_memory_bytes": 4294967296,
+    "timer_repeats": 7,
+    "warmup_calls": 12,
+    "target_batch_time_ns": 35000000,
+    "max_batch_iterations": 15000,
+    "local_promotion_mape_max": 0.1,
+    "local_promotion_p95_max": 0.2,
+    "dtype": "float32",
+    "threads": 1,
+    "reference": "single pinned Xeon host PyTorch eager ATen call, warm repeated buffers, wall service includes memory and eager dispatch",
+    "timing_boundary": "elapsed op call including host-mapped tensor memory access and output allocation. Setup data generation and correctness checks excluded",
+    "fitting": "piecewise affine interpolation in element count inside controlled operator/width/affine/layout context, by calibration medians only",
+    "promotion_policy": "per group, both predeclared local development thresholds required; preserve default uncalibrated cost when unsupported or group fails, no dev refit",
+    "functional_rtol": 0.00001,
+    "functional_atol": 0.000002,
+    "appliance": "CPU reference is a local proxy; convert its predicted ns into integer ticks/cycles without pretending this is an ISA or frequency measurement for the target"
+  },
+  "npu": {
+    "max_reference_jobs": 1,
+    "max_job_wall_s": 90,
+    "memory_bytes": 4294967296,
+    "backend": "SCALE-Sim 2.0.2 pinned public wheel, if obtainable; report no independent hardware reference when blocked",
+    "clock_boundary": "one isolated 16x16 output-stationary array, predeclared M/N/K microbench; compare core-cycle field only with audited definition; bias, PHY, SRAM ports and explicit DMA excluded from tool comparison",
+    "precision_mapping": "geometry and FP32 project-side bytes; SCALE-Sim supplies cycle comparison, with native element units not assumed FP32 bytes",
+    "predeclared_estimators": [
+      "P3 fixed physical wave footprint",
+      "active rectangle tail diagnostic"
+    ],
+    "fitter": "none for NPU geometry. parameter changes require an independent validation set"
+  },
+  "development_replay": {
+    "max_evaluations": 2,
+    "max_job_wall_s": 180,
+    "max_job_memory_bytes": 3221225472,
+    "reference_whole_trace_latency": "missing",
+    "procedure": "use verified P3 trace, retain workload semantics and mapping. Flag all scenario timings as mixed and uncalibrated, even when a CPU group passes"
+  },
+  "end_to_end_error_thresholds_from_plan": {
+    "MAPE": 0.1,
+    "P95_APE": 0.2
+  },
+  "samples": {
+    "calibration_and_development": "pinned distinct shapes in microbench_matrix.json",
+    "final_test": "sealed and empty for this P4 scope"
+  },
+  "stop_on_permission_error": true,
+  "stop_at_frozen_limit": true,
+  "next_phase_authorized": false
+}

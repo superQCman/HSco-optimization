@@ -1,0 +1,73 @@
+{
+  "schema_version": "1.0",
+  "parameter_version": "event-assumptions-v1",
+  "model_version": "wm-serial-aten-tiled-gemm-v1",
+  "profiles": {
+    "A": {
+      "npu_sram_bytes_per_tile": 491520
+    },
+    "B": {
+      "npu_sram_bytes_per_tile": 655360
+    }
+  },
+  "hardware_fixed": {
+    "cpu_chiplets": 1,
+    "cpu_isa": "x86_64",
+    "cpu_cores": 1,
+    "cpu_hz": 2000000000,
+    "npu_chiplets": 1,
+    "npu_tiles_per_chiplet": 2,
+    "npu_array_rows": 16,
+    "npu_array_cols": 16,
+    "npu_hz": 900000000,
+    "npu_dtype": "float32",
+    "accumulator_dtype": "float32",
+    "dma_engines": 1,
+    "dma_hz": 600000000,
+    "dma_bytes_per_cycle": 32,
+    "dma_setup_cycles": 6,
+    "d2d_links": 1,
+    "d2d_hz": 800000000,
+    "d2d_bytes_per_cycle": 32,
+    "d2d_setup_cycles": 8,
+    "d2d_header_bytes": 32,
+    "d2d_alignment_bytes": 32,
+    "dram_controllers": 1,
+    "dram_hz": 750000000,
+    "dram_bytes_per_cycle": 64,
+    "dram_setup_cycles": 30,
+    "dram_capacity_bytes": 1073741824,
+    "cpu_dispatch_cycles": 40,
+    "cpu_view_cycles": 8,
+    "cpu_setup_cycles": 24,
+    "npu_config_cycles": 16
+  },
+  "policy": {
+    "id": "fixed-placement-output-stationary-v1",
+    "cpu_threads": 1,
+    "placement": "supported_fp32_GEMM_on_NPU__remaining_ATen_on_CPU",
+    "m_block_candidates": [
+      128,
+      64,
+      32,
+      16,
+      8,
+      4,
+      2,
+      1
+    ],
+    "n_block_max": 128,
+    "memory_home": "CPU_attached_DRAM",
+    "cross_operator_npu_residency": false,
+    "extra_recomputation": false,
+    "double_buffering": false,
+    "tile_assignment": "row_major_round_robin",
+    "controller_issue": "serial_source_semantic_order",
+    "resource_arbitration": "earliest_available_FIFO_same_time_by_submission_id",
+    "decision_information": "revealed_current_ATen_call_only",
+    "functional_arithmetic": {
+      "id": "profile-A-row-partition-full-K-fp32",
+      "canonical_sram_bytes_per_tile": 491520
+    }
+  }
+}

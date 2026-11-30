@@ -1,0 +1,108 @@
+{
+  "schema_version": "1.0",
+  "phase": "P4",
+  "run_id": "20261129-wm-chiplet-cpu-fusion-row-state",
+  "status": "partial",
+  "scope": "已核对的 Walker 151 四档全或前缀参考及同标签消融，按用户要求暂停。",
+  "gates": [
+    {
+      "id": "VERIFIED_PREFIX",
+      "result": "pass",
+      "evidence": [
+        {
+          "path": "closeout/STATUS.json",
+          "sha256": "8039a6226890ed6b48f82096be252a61c0cf1144c767b6e844b7873c24a72d39",
+          "description": "已核对 258 个目标计时区间及客体输出。"
+        }
+      ]
+    },
+    {
+      "id": "ALL_RANKS",
+      "result": "fail",
+      "evidence": [
+        {
+          "path": "closeout/STATUS.json",
+          "sha256": "8039a6226890ed6b48f82096be252a61c0cf1144c767b6e844b7873c24a72d39",
+          "description": "22 个真实 16／24 项区段分类误判。"
+        }
+      ]
+    },
+    {
+      "id": "FULL_MAPE",
+      "result": "not_run",
+      "evidence": [
+        {
+          "path": "closeout/STATUS.json",
+          "sha256": "8039a6226890ed6b48f82096be252a61c0cf1144c767b6e844b7873c24a72d39",
+          "description": "剩余目标区段与 32／48 项独立参考待完成。"
+        }
+      ]
+    },
+    {
+      "id": "QUALIFIED_TENFOLD",
+      "result": "not_run",
+      "evidence": [
+        {
+          "path": "closeout/STATUS.json",
+          "sha256": "8039a6226890ed6b48f82096be252a61c0cf1144c767b6e844b7873c24a72d39",
+          "description": "六档直接批次墙钟尚未采全。"
+        }
+      ]
+    },
+    {
+      "id": "UNIQUE_ANALYTICAL_BENEFIT",
+      "result": "fail",
+      "evidence": [
+        {
+          "path": "closeout/STATUS.json",
+          "sha256": "8039a6226890ed6b48f82096be252a61c0cf1144c767b6e844b7873c24a72d39",
+          "description": "同标定预算规则在所有未标定容量上给出相同预测。"
+        }
+      ]
+    },
+    {
+      "id": "ENTRY_CONTROL",
+      "result": "not_run",
+      "evidence": [
+        {
+          "path": "closeout/STATUS.json",
+          "sha256": "8039a6226890ed6b48f82096be252a61c0cf1144c767b6e844b7873c24a72d39",
+          "description": "本轮新入口对照尚未启动。"
+        }
+      ]
+    },
+    {
+      "id": "NO_REUSE_CONTROL",
+      "result": "not_run",
+      "evidence": [
+        {
+          "path": "closeout/STATUS.json",
+          "sha256": "8039a6226890ed6b48f82096be252a61c0cf1144c767b6e844b7873c24a72d39",
+          "description": "关闭复用的本轮对照尚未启动。"
+        }
+      ]
+    }
+  ],
+  "science_claims": [
+    {
+      "claim": "按算子简单规则在密集标定窗口与融合给出相同配置选择。",
+      "status": "supported",
+      "evidence_ids": [
+        "UNIQUE_ANALYTICAL_BENEFIT"
+      ]
+    }
+  ],
+  "blockers": [
+    "用户暂停目标，仿真与排队控制器保留在挂起状态。"
+  ],
+  "costs": {
+    "wall_time_s": 7227.402942857,
+    "architectural_runs": 56,
+    "rtl_runs": 0,
+    "synthesis_runs": 0
+  },
+  "next_steps": [
+    "恢复后从同一进程及封存预测继续，核对六档并扣除挂起时长。",
+    "另行冻结对 23／24／25 项的仲裁及占用验证。"
+  ]
+}

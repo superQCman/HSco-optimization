@@ -1,0 +1,2216 @@
+{
+  "label": "walker-381217",
+  "seed": 381217,
+  "offset": 0,
+  "steps": [
+    {
+      "step": 0,
+      "rng": "21d10500000000008c00000000000000",
+      "calls": 23
+    },
+    {
+      "step": 1,
+      "rng": "21d10500000000001801000000000000",
+      "calls": 46
+    }
+  ],
+  "rows": [
+    {
+      "key": "v000",
+      "step": 0,
+      "event": 35,
+      "stage": "plan",
+      "op": "aten.randn_like.default",
+      "args": [
+        {
+          "tensor": {
+            "shape": [
+              24,
+              6
+            ],
+            "stride": [
+              12,
+              1
+            ],
+            "offset": 0,
+            "dtype": "float32"
+          }
+        }
+      ],
+      "kwargs": {
+        "pin_memory": false
+      },
+      "before": "21d10500000000000000000000000000",
+      "after": "21d10500000000000400000000000000",
+      "output": {
+        "shape": [
+          24,
+          6
+        ],
+        "stride": [
+          6,
+          1
+        ],
+        "offset": 0,
+        "dtype": "float32"
+      },
+      "inplace": false
+    },
+    {
+      "key": "v001",
+      "step": 0,
+      "event": 94,
+      "stage": "plan",
+      "op": "aten.randn_like.default",
+      "args": [
+        {
+          "tensor": {
+            "shape": [
+              24,
+              6
+            ],
+            "stride": [
+              12,
+              1
+            ],
+            "offset": 0,
+            "dtype": "float32"
+          }
+        }
+      ],
+      "kwargs": {
+        "pin_memory": false
+      },
+      "before": "21d10500000000000400000000000000",
+      "after": "21d10500000000000800000000000000",
+      "output": {
+        "shape": [
+          24,
+          6
+        ],
+        "stride": [
+          6,
+          1
+        ],
+        "offset": 0,
+        "dtype": "float32"
+      },
+      "inplace": false
+    },
+    {
+      "key": "v002",
+      "step": 0,
+      "event": 153,
+      "stage": "plan",
+      "op": "aten.randn_like.default",
+      "args": [
+        {
+          "tensor": {
+            "shape": [
+              24,
+              6
+            ],
+            "stride": [
+              12,
+              1
+            ],
+            "offset": 0,
+            "dtype": "float32"
+          }
+        }
+      ],
+      "kwargs": {
+        "pin_memory": false
+      },
+      "before": "21d10500000000000800000000000000",
+      "after": "21d10500000000000c00000000000000",
+      "output": {
+        "shape": [
+          24,
+          6
+        ],
+        "stride": [
+          6,
+          1
+        ],
+        "offset": 0,
+        "dtype": "float32"
+      },
+      "inplace": false
+    },
+    {
+      "key": "v003",
+      "step": 0,
+      "event": 187,
+      "stage": "plan",
+      "op": "aten.randn.default",
+      "args": [
+        [
+          3,
+          488,
+          6
+        ]
+      ],
+      "kwargs": {
+        "device": "cuda:0",
+        "pin_memory": false
+      },
+      "before": "21d10500000000000c00000000000000",
+      "after": "21d10500000000001000000000000000",
+      "output": {
+        "shape": [
+          3,
+          488,
+          6
+        ],
+        "stride": [
+          2928,
+          6,
+          1
+        ],
+        "offset": 0,
+        "dtype": "float32"
+      },
+      "inplace": false
+    },
+    {
+      "key": "v004",
+      "step": 0,
+      "event": 336,
+      "stage": "plan",
+      "op": "aten.randn_like.default",
+      "args": [
+        {
+          "tensor": {
+            "shape": [
+              512,
+              6
+            ],
+            "stride": [
+              12,
+              1
+            ],
+            "offset": 0,
+            "dtype": "float32"
+          }
+        }
+      ],
+      "kwargs": {
+        "pin_memory": false
+      },
+      "before": "21d10500000000001000000000000000",
+      "after": "21d10500000000001400000000000000",
+      "output": {
+        "shape": [
+          512,
+          6
+        ],
+        "stride": [
+          6,
+          1
+        ],
+        "offset": 0,
+        "dtype": "float32"
+      },
+      "inplace": false
+    },
+    {
+      "key": "v005",
+      "step": 0,
+      "event": 407,
+      "stage": "plan",
+      "op": "aten.randperm.default",
+      "args": [
+        5
+      ],
+      "kwargs": {
+        "device": "cuda:0",
+        "pin_memory": false
+      },
+      "before": "21d10500000000001400000000000000",
+      "after": "21d10500000000002000000000000000",
+      "output": {
+        "shape": [
+          5
+        ],
+        "stride": [
+          1
+        ],
+        "offset": 0,
+        "dtype": "int64"
+      },
+      "inplace": false
+    },
+    {
+      "key": "v006",
+      "step": 0,
+      "event": 452,
+      "stage": "plan",
+      "op": "aten.randn.default",
+      "args": [
+        [
+          3,
+          488,
+          6
+        ]
+      ],
+      "kwargs": {
+        "device": "cuda:0",
+        "pin_memory": false
+      },
+      "before": "21d10500000000002000000000000000",
+      "after": "21d10500000000002400000000000000",
+      "output": {
+        "shape": [
+          3,
+          488,
+          6
+        ],
+        "stride": [
+          2928,
+          6,
+          1
+        ],
+        "offset": 0,
+        "dtype": "float32"
+      },
+      "inplace": false
+    },
+    {
+      "key": "v007",
+      "step": 0,
+      "event": 601,
+      "stage": "plan",
+      "op": "aten.randn_like.default",
+      "args": [
+        {
+          "tensor": {
+            "shape": [
+              512,
+              6
+            ],
+            "stride": [
+              12,
+              1
+            ],
+            "offset": 0,
+            "dtype": "float32"
+          }
+        }
+      ],
+      "kwargs": {
+        "pin_memory": false
+      },
+      "before": "21d10500000000002400000000000000",
+      "after": "21d10500000000002800000000000000",
+      "output": {
+        "shape": [
+          512,
+          6
+        ],
+        "stride": [
+          6,
+          1
+        ],
+        "offset": 0,
+        "dtype": "float32"
+      },
+      "inplace": false
+    },
+    {
+      "key": "v008",
+      "step": 0,
+      "event": 672,
+      "stage": "plan",
+      "op": "aten.randperm.default",
+      "args": [
+        5
+      ],
+      "kwargs": {
+        "device": "cuda:0",
+        "pin_memory": false
+      },
+      "before": "21d10500000000002800000000000000",
+      "after": "21d10500000000003400000000000000",
+      "output": {
+        "shape": [
+          5
+        ],
+        "stride": [
+          1
+        ],
+        "offset": 0,
+        "dtype": "int64"
+      },
+      "inplace": false
+    },
+    {
+      "key": "v009",
+      "step": 0,
+      "event": 717,
+      "stage": "plan",
+      "op": "aten.randn.default",
+      "args": [
+        [
+          3,
+          488,
+          6
+        ]
+      ],
+      "kwargs": {
+        "device": "cuda:0",
+        "pin_memory": false
+      },
+      "before": "21d10500000000003400000000000000",
+      "after": "21d10500000000003800000000000000",
+      "output": {
+        "shape": [
+          3,
+          488,
+          6
+        ],
+        "stride": [
+          2928,
+          6,
+          1
+        ],
+        "offset": 0,
+        "dtype": "float32"
+      },
+      "inplace": false
+    },
+    {
+      "key": "v010",
+      "step": 0,
+      "event": 866,
+      "stage": "plan",
+      "op": "aten.randn_like.default",
+      "args": [
+        {
+          "tensor": {
+            "shape": [
+              512,
+              6
+            ],
+            "stride": [
+              12,
+              1
+            ],
+            "offset": 0,
+            "dtype": "float32"
+          }
+        }
+      ],
+      "kwargs": {
+        "pin_memory": false
+      },
+      "before": "21d10500000000003800000000000000",
+      "after": "21d10500000000003c00000000000000",
+      "output": {
+        "shape": [
+          512,
+          6
+        ],
+        "stride": [
+          6,
+          1
+        ],
+        "offset": 0,
+        "dtype": "float32"
+      },
+      "inplace": false
+    },
+    {
+      "key": "v011",
+      "step": 0,
+      "event": 937,
+      "stage": "plan",
+      "op": "aten.randperm.default",
+      "args": [
+        5
+      ],
+      "kwargs": {
+        "device": "cuda:0",
+        "pin_memory": false
+      },
+      "before": "21d10500000000003c00000000000000",
+      "after": "21d10500000000004800000000000000",
+      "output": {
+        "shape": [
+          5
+        ],
+        "stride": [
+          1
+        ],
+        "offset": 0,
+        "dtype": "int64"
+      },
+      "inplace": false
+    },
+    {
+      "key": "v012",
+      "step": 0,
+      "event": 982,
+      "stage": "plan",
+      "op": "aten.randn.default",
+      "args": [
+        [
+          3,
+          488,
+          6
+        ]
+      ],
+      "kwargs": {
+        "device": "cuda:0",
+        "pin_memory": false
+      },
+      "before": "21d10500000000004800000000000000",
+      "after": "21d10500000000004c00000000000000",
+      "output": {
+        "shape": [
+          3,
+          488,
+          6
+        ],
+        "stride": [
+          2928,
+          6,
+          1
+        ],
+        "offset": 0,
+        "dtype": "float32"
+      },
+      "inplace": false
+    },
+    {
+      "key": "v013",
+      "step": 0,
+      "event": 1131,
+      "stage": "plan",
+      "op": "aten.randn_like.default",
+      "args": [
+        {
+          "tensor": {
+            "shape": [
+              512,
+              6
+            ],
+            "stride": [
+              12,
+              1
+            ],
+            "offset": 0,
+            "dtype": "float32"
+          }
+        }
+      ],
+      "kwargs": {
+        "pin_memory": false
+      },
+      "before": "21d10500000000004c00000000000000",
+      "after": "21d10500000000005000000000000000",
+      "output": {
+        "shape": [
+          512,
+          6
+        ],
+        "stride": [
+          6,
+          1
+        ],
+        "offset": 0,
+        "dtype": "float32"
+      },
+      "inplace": false
+    },
+    {
+      "key": "v014",
+      "step": 0,
+      "event": 1202,
+      "stage": "plan",
+      "op": "aten.randperm.default",
+      "args": [
+        5
+      ],
+      "kwargs": {
+        "device": "cuda:0",
+        "pin_memory": false
+      },
+      "before": "21d10500000000005000000000000000",
+      "after": "21d10500000000005c00000000000000",
+      "output": {
+        "shape": [
+          5
+        ],
+        "stride": [
+          1
+        ],
+        "offset": 0,
+        "dtype": "int64"
+      },
+      "inplace": false
+    },
+    {
+      "key": "v015",
+      "step": 0,
+      "event": 1247,
+      "stage": "plan",
+      "op": "aten.randn.default",
+      "args": [
+        [
+          3,
+          488,
+          6
+        ]
+      ],
+      "kwargs": {
+        "device": "cuda:0",
+        "pin_memory": false
+      },
+      "before": "21d10500000000005c00000000000000",
+      "after": "21d10500000000006000000000000000",
+      "output": {
+        "shape": [
+          3,
+          488,
+          6
+        ],
+        "stride": [
+          2928,
+          6,
+          1
+        ],
+        "offset": 0,
+        "dtype": "float32"
+      },
+      "inplace": false
+    },
+    {
+      "key": "v016",
+      "step": 0,
+      "event": 1396,
+      "stage": "plan",
+      "op": "aten.randn_like.default",
+      "args": [
+        {
+          "tensor": {
+            "shape": [
+              512,
+              6
+            ],
+            "stride": [
+              12,
+              1
+            ],
+            "offset": 0,
+            "dtype": "float32"
+          }
+        }
+      ],
+      "kwargs": {
+        "pin_memory": false
+      },
+      "before": "21d10500000000006000000000000000",
+      "after": "21d10500000000006400000000000000",
+      "output": {
+        "shape": [
+          512,
+          6
+        ],
+        "stride": [
+          6,
+          1
+        ],
+        "offset": 0,
+        "dtype": "float32"
+      },
+      "inplace": false
+    },
+    {
+      "key": "v017",
+      "step": 0,
+      "event": 1467,
+      "stage": "plan",
+      "op": "aten.randperm.default",
+      "args": [
+        5
+      ],
+      "kwargs": {
+        "device": "cuda:0",
+        "pin_memory": false
+      },
+      "before": "21d10500000000006400000000000000",
+      "after": "21d10500000000007000000000000000",
+      "output": {
+        "shape": [
+          5
+        ],
+        "stride": [
+          1
+        ],
+        "offset": 0,
+        "dtype": "int64"
+      },
+      "inplace": false
+    },
+    {
+      "key": "v018",
+      "step": 0,
+      "event": 1512,
+      "stage": "plan",
+      "op": "aten.randn.default",
+      "args": [
+        [
+          3,
+          488,
+          6
+        ]
+      ],
+      "kwargs": {
+        "device": "cuda:0",
+        "pin_memory": false
+      },
+      "before": "21d10500000000007000000000000000",
+      "after": "21d10500000000007400000000000000",
+      "output": {
+        "shape": [
+          3,
+          488,
+          6
+        ],
+        "stride": [
+          2928,
+          6,
+          1
+        ],
+        "offset": 0,
+        "dtype": "float32"
+      },
+      "inplace": false
+    },
+    {
+      "key": "v019",
+      "step": 0,
+      "event": 1661,
+      "stage": "plan",
+      "op": "aten.randn_like.default",
+      "args": [
+        {
+          "tensor": {
+            "shape": [
+              512,
+              6
+            ],
+            "stride": [
+              12,
+              1
+            ],
+            "offset": 0,
+            "dtype": "float32"
+          }
+        }
+      ],
+      "kwargs": {
+        "pin_memory": false
+      },
+      "before": "21d10500000000007400000000000000",
+      "after": "21d10500000000007800000000000000",
+      "output": {
+        "shape": [
+          512,
+          6
+        ],
+        "stride": [
+          6,
+          1
+        ],
+        "offset": 0,
+        "dtype": "float32"
+      },
+      "inplace": false
+    },
+    {
+      "key": "v020",
+      "step": 0,
+      "event": 1732,
+      "stage": "plan",
+      "op": "aten.randperm.default",
+      "args": [
+        5
+      ],
+      "kwargs": {
+        "device": "cuda:0",
+        "pin_memory": false
+      },
+      "before": "21d10500000000007800000000000000",
+      "after": "21d10500000000008400000000000000",
+      "output": {
+        "shape": [
+          5
+        ],
+        "stride": [
+          1
+        ],
+        "offset": 0,
+        "dtype": "int64"
+      },
+      "inplace": false
+    },
+    {
+      "key": "v021",
+      "step": 0,
+      "event": 1780,
+      "stage": "plan",
+      "op": "aten.exponential_.default",
+      "args": [
+        {
+          "tensor": {
+            "shape": [
+              64
+            ],
+            "stride": [
+              1
+            ],
+            "offset": 0,
+            "dtype": "float32"
+          }
+        }
+      ],
+      "kwargs": {},
+      "before": "21d10500000000008400000000000000",
+      "after": "21d10500000000008800000000000000",
+      "output": {
+        "shape": [
+          64
+        ],
+        "stride": [
+          1
+        ],
+        "offset": 0,
+        "dtype": "float32"
+      },
+      "inplace": true
+    },
+    {
+      "key": "v022",
+      "step": 0,
+      "event": 1791,
+      "stage": "plan",
+      "op": "aten.randn.default",
+      "args": [
+        [
+          6
+        ]
+      ],
+      "kwargs": {
+        "device": "cuda:0",
+        "pin_memory": false
+      },
+      "before": "21d10500000000008800000000000000",
+      "after": "21d10500000000008c00000000000000",
+      "output": {
+        "shape": [
+          6
+        ],
+        "stride": [
+          1
+        ],
+        "offset": 0,
+        "dtype": "float32"
+      },
+      "inplace": false
+    },
+    {
+      "key": "v023",
+      "step": 1,
+      "event": 1903,
+      "stage": "plan",
+      "op": "aten.randn_like.default",
+      "args": [
+        {
+          "tensor": {
+            "shape": [
+              24,
+              6
+            ],
+            "stride": [
+              12,
+              1
+            ],
+            "offset": 0,
+            "dtype": "float32"
+          }
+        }
+      ],
+      "kwargs": {
+        "pin_memory": false
+      },
+      "before": "21d10500000000008c00000000000000",
+      "after": "21d10500000000009000000000000000",
+      "output": {
+        "shape": [
+          24,
+          6
+        ],
+        "stride": [
+          6,
+          1
+        ],
+        "offset": 0,
+        "dtype": "float32"
+      },
+      "inplace": false
+    },
+    {
+      "key": "v024",
+      "step": 1,
+      "event": 1962,
+      "stage": "plan",
+      "op": "aten.randn_like.default",
+      "args": [
+        {
+          "tensor": {
+            "shape": [
+              24,
+              6
+            ],
+            "stride": [
+              12,
+              1
+            ],
+            "offset": 0,
+            "dtype": "float32"
+          }
+        }
+      ],
+      "kwargs": {
+        "pin_memory": false
+      },
+      "before": "21d10500000000009000000000000000",
+      "after": "21d10500000000009400000000000000",
+      "output": {
+        "shape": [
+          24,
+          6
+        ],
+        "stride": [
+          6,
+          1
+        ],
+        "offset": 0,
+        "dtype": "float32"
+      },
+      "inplace": false
+    },
+    {
+      "key": "v025",
+      "step": 1,
+      "event": 2021,
+      "stage": "plan",
+      "op": "aten.randn_like.default",
+      "args": [
+        {
+          "tensor": {
+            "shape": [
+              24,
+              6
+            ],
+            "stride": [
+              12,
+              1
+            ],
+            "offset": 0,
+            "dtype": "float32"
+          }
+        }
+      ],
+      "kwargs": {
+        "pin_memory": false
+      },
+      "before": "21d10500000000009400000000000000",
+      "after": "21d10500000000009800000000000000",
+      "output": {
+        "shape": [
+          24,
+          6
+        ],
+        "stride": [
+          6,
+          1
+        ],
+        "offset": 0,
+        "dtype": "float32"
+      },
+      "inplace": false
+    },
+    {
+      "key": "v026",
+      "step": 1,
+      "event": 2058,
+      "stage": "plan",
+      "op": "aten.randn.default",
+      "args": [
+        [
+          3,
+          488,
+          6
+        ]
+      ],
+      "kwargs": {
+        "device": "cuda:0",
+        "pin_memory": false
+      },
+      "before": "21d10500000000009800000000000000",
+      "after": "21d10500000000009c00000000000000",
+      "output": {
+        "shape": [
+          3,
+          488,
+          6
+        ],
+        "stride": [
+          2928,
+          6,
+          1
+        ],
+        "offset": 0,
+        "dtype": "float32"
+      },
+      "inplace": false
+    },
+    {
+      "key": "v027",
+      "step": 1,
+      "event": 2207,
+      "stage": "plan",
+      "op": "aten.randn_like.default",
+      "args": [
+        {
+          "tensor": {
+            "shape": [
+              512,
+              6
+            ],
+            "stride": [
+              12,
+              1
+            ],
+            "offset": 0,
+            "dtype": "float32"
+          }
+        }
+      ],
+      "kwargs": {
+        "pin_memory": false
+      },
+      "before": "21d10500000000009c00000000000000",
+      "after": "21d1050000000000a000000000000000",
+      "output": {
+        "shape": [
+          512,
+          6
+        ],
+        "stride": [
+          6,
+          1
+        ],
+        "offset": 0,
+        "dtype": "float32"
+      },
+      "inplace": false
+    },
+    {
+      "key": "v028",
+      "step": 1,
+      "event": 2278,
+      "stage": "plan",
+      "op": "aten.randperm.default",
+      "args": [
+        5
+      ],
+      "kwargs": {
+        "device": "cuda:0",
+        "pin_memory": false
+      },
+      "before": "21d1050000000000a000000000000000",
+      "after": "21d1050000000000ac00000000000000",
+      "output": {
+        "shape": [
+          5
+        ],
+        "stride": [
+          1
+        ],
+        "offset": 0,
+        "dtype": "int64"
+      },
+      "inplace": false
+    },
+    {
+      "key": "v029",
+      "step": 1,
+      "event": 2323,
+      "stage": "plan",
+      "op": "aten.randn.default",
+      "args": [
+        [
+          3,
+          488,
+          6
+        ]
+      ],
+      "kwargs": {
+        "device": "cuda:0",
+        "pin_memory": false
+      },
+      "before": "21d1050000000000ac00000000000000",
+      "after": "21d1050000000000b000000000000000",
+      "output": {
+        "shape": [
+          3,
+          488,
+          6
+        ],
+        "stride": [
+          2928,
+          6,
+          1
+        ],
+        "offset": 0,
+        "dtype": "float32"
+      },
+      "inplace": false
+    },
+    {
+      "key": "v030",
+      "step": 1,
+      "event": 2472,
+      "stage": "plan",
+      "op": "aten.randn_like.default",
+      "args": [
+        {
+          "tensor": {
+            "shape": [
+              512,
+              6
+            ],
+            "stride": [
+              12,
+              1
+            ],
+            "offset": 0,
+            "dtype": "float32"
+          }
+        }
+      ],
+      "kwargs": {
+        "pin_memory": false
+      },
+      "before": "21d1050000000000b000000000000000",
+      "after": "21d1050000000000b400000000000000",
+      "output": {
+        "shape": [
+          512,
+          6
+        ],
+        "stride": [
+          6,
+          1
+        ],
+        "offset": 0,
+        "dtype": "float32"
+      },
+      "inplace": false
+    },
+    {
+      "key": "v031",
+      "step": 1,
+      "event": 2543,
+      "stage": "plan",
+      "op": "aten.randperm.default",
+      "args": [
+        5
+      ],
+      "kwargs": {
+        "device": "cuda:0",
+        "pin_memory": false
+      },
+      "before": "21d1050000000000b400000000000000",
+      "after": "21d1050000000000c000000000000000",
+      "output": {
+        "shape": [
+          5
+        ],
+        "stride": [
+          1
+        ],
+        "offset": 0,
+        "dtype": "int64"
+      },
+      "inplace": false
+    },
+    {
+      "key": "v032",
+      "step": 1,
+      "event": 2588,
+      "stage": "plan",
+      "op": "aten.randn.default",
+      "args": [
+        [
+          3,
+          488,
+          6
+        ]
+      ],
+      "kwargs": {
+        "device": "cuda:0",
+        "pin_memory": false
+      },
+      "before": "21d1050000000000c000000000000000",
+      "after": "21d1050000000000c400000000000000",
+      "output": {
+        "shape": [
+          3,
+          488,
+          6
+        ],
+        "stride": [
+          2928,
+          6,
+          1
+        ],
+        "offset": 0,
+        "dtype": "float32"
+      },
+      "inplace": false
+    },
+    {
+      "key": "v033",
+      "step": 1,
+      "event": 2737,
+      "stage": "plan",
+      "op": "aten.randn_like.default",
+      "args": [
+        {
+          "tensor": {
+            "shape": [
+              512,
+              6
+            ],
+            "stride": [
+              12,
+              1
+            ],
+            "offset": 0,
+            "dtype": "float32"
+          }
+        }
+      ],
+      "kwargs": {
+        "pin_memory": false
+      },
+      "before": "21d1050000000000c400000000000000",
+      "after": "21d1050000000000c800000000000000",
+      "output": {
+        "shape": [
+          512,
+          6
+        ],
+        "stride": [
+          6,
+          1
+        ],
+        "offset": 0,
+        "dtype": "float32"
+      },
+      "inplace": false
+    },
+    {
+      "key": "v034",
+      "step": 1,
+      "event": 2808,
+      "stage": "plan",
+      "op": "aten.randperm.default",
+      "args": [
+        5
+      ],
+      "kwargs": {
+        "device": "cuda:0",
+        "pin_memory": false
+      },
+      "before": "21d1050000000000c800000000000000",
+      "after": "21d1050000000000d400000000000000",
+      "output": {
+        "shape": [
+          5
+        ],
+        "stride": [
+          1
+        ],
+        "offset": 0,
+        "dtype": "int64"
+      },
+      "inplace": false
+    },
+    {
+      "key": "v035",
+      "step": 1,
+      "event": 2853,
+      "stage": "plan",
+      "op": "aten.randn.default",
+      "args": [
+        [
+          3,
+          488,
+          6
+        ]
+      ],
+      "kwargs": {
+        "device": "cuda:0",
+        "pin_memory": false
+      },
+      "before": "21d1050000000000d400000000000000",
+      "after": "21d1050000000000d800000000000000",
+      "output": {
+        "shape": [
+          3,
+          488,
+          6
+        ],
+        "stride": [
+          2928,
+          6,
+          1
+        ],
+        "offset": 0,
+        "dtype": "float32"
+      },
+      "inplace": false
+    },
+    {
+      "key": "v036",
+      "step": 1,
+      "event": 3002,
+      "stage": "plan",
+      "op": "aten.randn_like.default",
+      "args": [
+        {
+          "tensor": {
+            "shape": [
+              512,
+              6
+            ],
+            "stride": [
+              12,
+              1
+            ],
+            "offset": 0,
+            "dtype": "float32"
+          }
+        }
+      ],
+      "kwargs": {
+        "pin_memory": false
+      },
+      "before": "21d1050000000000d800000000000000",
+      "after": "21d1050000000000dc00000000000000",
+      "output": {
+        "shape": [
+          512,
+          6
+        ],
+        "stride": [
+          6,
+          1
+        ],
+        "offset": 0,
+        "dtype": "float32"
+      },
+      "inplace": false
+    },
+    {
+      "key": "v037",
+      "step": 1,
+      "event": 3073,
+      "stage": "plan",
+      "op": "aten.randperm.default",
+      "args": [
+        5
+      ],
+      "kwargs": {
+        "device": "cuda:0",
+        "pin_memory": false
+      },
+      "before": "21d1050000000000dc00000000000000",
+      "after": "21d1050000000000e800000000000000",
+      "output": {
+        "shape": [
+          5
+        ],
+        "stride": [
+          1
+        ],
+        "offset": 0,
+        "dtype": "int64"
+      },
+      "inplace": false
+    },
+    {
+      "key": "v038",
+      "step": 1,
+      "event": 3118,
+      "stage": "plan",
+      "op": "aten.randn.default",
+      "args": [
+        [
+          3,
+          488,
+          6
+        ]
+      ],
+      "kwargs": {
+        "device": "cuda:0",
+        "pin_memory": false
+      },
+      "before": "21d1050000000000e800000000000000",
+      "after": "21d1050000000000ec00000000000000",
+      "output": {
+        "shape": [
+          3,
+          488,
+          6
+        ],
+        "stride": [
+          2928,
+          6,
+          1
+        ],
+        "offset": 0,
+        "dtype": "float32"
+      },
+      "inplace": false
+    },
+    {
+      "key": "v039",
+      "step": 1,
+      "event": 3267,
+      "stage": "plan",
+      "op": "aten.randn_like.default",
+      "args": [
+        {
+          "tensor": {
+            "shape": [
+              512,
+              6
+            ],
+            "stride": [
+              12,
+              1
+            ],
+            "offset": 0,
+            "dtype": "float32"
+          }
+        }
+      ],
+      "kwargs": {
+        "pin_memory": false
+      },
+      "before": "21d1050000000000ec00000000000000",
+      "after": "21d1050000000000f000000000000000",
+      "output": {
+        "shape": [
+          512,
+          6
+        ],
+        "stride": [
+          6,
+          1
+        ],
+        "offset": 0,
+        "dtype": "float32"
+      },
+      "inplace": false
+    },
+    {
+      "key": "v040",
+      "step": 1,
+      "event": 3338,
+      "stage": "plan",
+      "op": "aten.randperm.default",
+      "args": [
+        5
+      ],
+      "kwargs": {
+        "device": "cuda:0",
+        "pin_memory": false
+      },
+      "before": "21d1050000000000f000000000000000",
+      "after": "21d1050000000000fc00000000000000",
+      "output": {
+        "shape": [
+          5
+        ],
+        "stride": [
+          1
+        ],
+        "offset": 0,
+        "dtype": "int64"
+      },
+      "inplace": false
+    },
+    {
+      "key": "v041",
+      "step": 1,
+      "event": 3383,
+      "stage": "plan",
+      "op": "aten.randn.default",
+      "args": [
+        [
+          3,
+          488,
+          6
+        ]
+      ],
+      "kwargs": {
+        "device": "cuda:0",
+        "pin_memory": false
+      },
+      "before": "21d1050000000000fc00000000000000",
+      "after": "21d10500000000000001000000000000",
+      "output": {
+        "shape": [
+          3,
+          488,
+          6
+        ],
+        "stride": [
+          2928,
+          6,
+          1
+        ],
+        "offset": 0,
+        "dtype": "float32"
+      },
+      "inplace": false
+    },
+    {
+      "key": "v042",
+      "step": 1,
+      "event": 3532,
+      "stage": "plan",
+      "op": "aten.randn_like.default",
+      "args": [
+        {
+          "tensor": {
+            "shape": [
+              512,
+              6
+            ],
+            "stride": [
+              12,
+              1
+            ],
+            "offset": 0,
+            "dtype": "float32"
+          }
+        }
+      ],
+      "kwargs": {
+        "pin_memory": false
+      },
+      "before": "21d10500000000000001000000000000",
+      "after": "21d10500000000000401000000000000",
+      "output": {
+        "shape": [
+          512,
+          6
+        ],
+        "stride": [
+          6,
+          1
+        ],
+        "offset": 0,
+        "dtype": "float32"
+      },
+      "inplace": false
+    },
+    {
+      "key": "v043",
+      "step": 1,
+      "event": 3603,
+      "stage": "plan",
+      "op": "aten.randperm.default",
+      "args": [
+        5
+      ],
+      "kwargs": {
+        "device": "cuda:0",
+        "pin_memory": false
+      },
+      "before": "21d10500000000000401000000000000",
+      "after": "21d10500000000001001000000000000",
+      "output": {
+        "shape": [
+          5
+        ],
+        "stride": [
+          1
+        ],
+        "offset": 0,
+        "dtype": "int64"
+      },
+      "inplace": false
+    },
+    {
+      "key": "v044",
+      "step": 1,
+      "event": 3651,
+      "stage": "plan",
+      "op": "aten.exponential_.default",
+      "args": [
+        {
+          "tensor": {
+            "shape": [
+              64
+            ],
+            "stride": [
+              1
+            ],
+            "offset": 0,
+            "dtype": "float32"
+          }
+        }
+      ],
+      "kwargs": {},
+      "before": "21d10500000000001001000000000000",
+      "after": "21d10500000000001401000000000000",
+      "output": {
+        "shape": [
+          64
+        ],
+        "stride": [
+          1
+        ],
+        "offset": 0,
+        "dtype": "float32"
+      },
+      "inplace": true
+    },
+    {
+      "key": "v045",
+      "step": 1,
+      "event": 3662,
+      "stage": "plan",
+      "op": "aten.randn.default",
+      "args": [
+        [
+          6
+        ]
+      ],
+      "kwargs": {
+        "device": "cuda:0",
+        "pin_memory": false
+      },
+      "before": "21d10500000000001401000000000000",
+      "after": "21d10500000000001801000000000000",
+      "output": {
+        "shape": [
+          6
+        ],
+        "stride": [
+          1
+        ],
+        "offset": 0,
+        "dtype": "float32"
+      },
+      "inplace": false
+    }
+  ],
+  "rng_end": "21d10500000000001801000000000000",
+  "kind": "genuine",
+  "source_parity": null,
+  "source_trace": {
+    "steps": [
+      {
+        "step": 0,
+        "path": "replan",
+        "reason": "episode_reset",
+        "cursor_before": 0,
+        "plan_before": null,
+        "plan_step": 0,
+        "cursor_after": 1,
+        "deviation": null,
+        "sensitivity": null,
+        "threshold": null,
+        "visibility_event": 15,
+        "controller_objects": {
+          "plan": {
+            "object": 1653,
+            "version": 0,
+            "shape": [
+              3,
+              6
+            ],
+            "stride": [
+              6,
+              1
+            ],
+            "storage_offset_elements": 0,
+            "item_bytes": 4,
+            "dtype": "float32"
+          },
+          "nominal": [
+            {
+              "object": 74,
+              "version": 0,
+              "shape": [
+                1,
+                512
+              ],
+              "stride": [
+                512,
+                1
+              ],
+              "storage_offset_elements": 0,
+              "item_bytes": 4,
+              "dtype": "float32"
+            },
+            {
+              "object": 1669,
+              "version": 0,
+              "shape": [
+                1,
+                512
+              ],
+              "stride": [
+                512,
+                1
+              ],
+              "storage_offset_elements": 0,
+              "item_bytes": 4,
+              "dtype": "float32"
+            },
+            {
+              "object": 1685,
+              "version": 0,
+              "shape": [
+                1,
+                512
+              ],
+              "stride": [
+                512,
+                1
+              ],
+              "storage_offset_elements": 0,
+              "item_bytes": 4,
+              "dtype": "float32"
+            },
+            {
+              "object": 1701,
+              "version": 0,
+              "shape": [
+                1,
+                512
+              ],
+              "stride": [
+                512,
+                1
+              ],
+              "storage_offset_elements": 0,
+              "item_bytes": 4,
+              "dtype": "float32"
+            }
+          ],
+          "latent": {
+            "object": 74,
+            "version": 0,
+            "shape": [
+              1,
+              512
+            ],
+            "stride": [
+              512,
+              1
+            ],
+            "storage_offset_elements": 0,
+            "item_bytes": 4,
+            "dtype": "float32"
+          },
+          "previous_action": {
+            "object": 1653,
+            "version": 0,
+            "shape": [
+              6
+            ],
+            "stride": [
+              1
+            ],
+            "storage_offset_elements": 0,
+            "item_bytes": 4,
+            "dtype": "float32"
+          },
+          "warm_mean": {
+            "object": 62,
+            "version": 1,
+            "shape": [
+              3,
+              6
+            ],
+            "stride": [
+              6,
+              1
+            ],
+            "storage_offset_elements": 0,
+            "item_bytes": 4,
+            "dtype": "float32"
+          }
+        },
+        "reference_checks": {
+          "operator_sha256": "7ef73c807a26bf722c195764b5094d6bd69e5d6542445b1030d44a14bb6c0d9f",
+          "aten_calls": 1845,
+          "controller_state_sha256": {
+            "plan": "66e0696b2c4b08a2da30cb7c66373fe5e75e6bb893594fcd187a83567ccefb47",
+            "latent": "54bfdd6519020975ef5037c8a21f75ccd85080e1bc0771f659d99c9f7fdc878c",
+            "previous_action": "65b8fa26dd778a928c93a4e31858b9ec9c8c7e550da511ddc835fb25f7a4ed1e",
+            "warm_mean": "d80157311bcca97e9a6df262124a71ad6af0136a5840b1719ca8a22b2cff3297",
+            "cpu_rng": "fe5ccbfbcb235123354545add66353a61045d7c1a566487503905d28cbb5a801",
+            "cuda_rng": "36bb53075da36c4e714da59a38d64652e6868f9142ed8198cc37a74eea329e21",
+            "nominal_0": "54bfdd6519020975ef5037c8a21f75ccd85080e1bc0771f659d99c9f7fdc878c",
+            "nominal_1": "8fc1921600bd71d67557faed91c7513251a85d9860e092aef04380fa1cceecb6",
+            "nominal_2": "7cdac87f51c801c3425cdd3a8fb2730e2ed6cc869ce70e472005c7ff3d4fcec6",
+            "nominal_3": "670202d795f1bfaf60d20d5c4bf0366340ef92ae5c3c4d3c8f67920c81a971e9",
+            "mujoCo_state_sha256": "5b7a2de5242849612dc8ca7e7fcb3eacf92fbbf9a17e390446af18856e01806b",
+            "deviation_history_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "sensitivity_history_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          }
+        },
+        "observation": [
+          0.19827300310134888,
+          -0.9801468253135681,
+          -0.4625219404697418,
+          -0.886607825756073,
+          0.9503921866416931,
+          -0.31105414032936096,
+          0.787061870098114,
+          -0.6168740391731262,
+          -0.39856651425361633,
+          -0.9171394109725952,
+          -0.1264219880104065,
+          -0.9919765591621399,
+          0.02266361191868782,
+          -0.9997431635856628,
+          1.2999999523162842,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "action": [
+          -0.861274242401123,
+          0.7429578304290771,
+          -1.0,
+          0.9718996286392212,
+          -1.0,
+          0.9352623820304871
+        ],
+        "reward": 0.29988619685173035,
+        "next_observation": [
+          0.19181528687477112,
+          -0.9814310669898987,
+          -0.38855886459350586,
+          -0.9214239120483398,
+          0.9399494528770447,
+          -0.3413136601448059,
+          0.997977077960968,
+          -0.0635744258761406,
+          -0.7005597949028015,
+          -0.7135937213897705,
+          0.28683188557624817,
+          -0.9579809308052063,
+          -0.2297217696905136,
+          -0.9732563495635986,
+          1.2879797220230103,
+          -0.33580052852630615,
+          0.7370516061782837,
+          -1.083649754524231,
+          -4.947690010070801,
+          5.102441310882568,
+          -23.952253341674805,
+          9.71992301940918,
+          -23.51703453063965,
+          19.530532836914062
+        ]
+      },
+      {
+        "step": 1,
+        "path": "replan",
+        "reason": "deviation_exceeded",
+        "cursor_before": 1,
+        "plan_before": 0,
+        "plan_step": 1,
+        "cursor_after": 1,
+        "deviation": 0.29655978083610535,
+        "sensitivity": 0.7467077374458313,
+        "threshold": 0.28408675044377374,
+        "visibility_event": 1883,
+        "controller_objects": {
+          "plan": {
+            "object": 3302,
+            "version": 0,
+            "shape": [
+              3,
+              6
+            ],
+            "stride": [
+              6,
+              1
+            ],
+            "storage_offset_elements": 0,
+            "item_bytes": 4,
+            "dtype": "float32"
+          },
+          "nominal": [
+            {
+              "object": 1714,
+              "version": 0,
+              "shape": [
+                1,
+                512
+              ],
+              "stride": [
+                512,
+                1
+              ],
+              "storage_offset_elements": 0,
+              "item_bytes": 4,
+              "dtype": "float32"
+            },
+            {
+              "object": 3318,
+              "version": 0,
+              "shape": [
+                1,
+                512
+              ],
+              "stride": [
+                512,
+                1
+              ],
+              "storage_offset_elements": 0,
+              "item_bytes": 4,
+              "dtype": "float32"
+            },
+            {
+              "object": 3334,
+              "version": 0,
+              "shape": [
+                1,
+                512
+              ],
+              "stride": [
+                512,
+                1
+              ],
+              "storage_offset_elements": 0,
+              "item_bytes": 4,
+              "dtype": "float32"
+            },
+            {
+              "object": 3350,
+              "version": 0,
+              "shape": [
+                1,
+                512
+              ],
+              "stride": [
+                512,
+                1
+              ],
+              "storage_offset_elements": 0,
+              "item_bytes": 4,
+              "dtype": "float32"
+            }
+          ],
+          "latent": {
+            "object": 1714,
+            "version": 0,
+            "shape": [
+              1,
+              512
+            ],
+            "stride": [
+              512,
+              1
+            ],
+            "storage_offset_elements": 0,
+            "item_bytes": 4,
+            "dtype": "float32"
+          },
+          "previous_action": {
+            "object": 3302,
+            "version": 0,
+            "shape": [
+              6
+            ],
+            "stride": [
+              1
+            ],
+            "storage_offset_elements": 0,
+            "item_bytes": 4,
+            "dtype": "float32"
+          },
+          "warm_mean": {
+            "object": 62,
+            "version": 2,
+            "shape": [
+              3,
+              6
+            ],
+            "stride": [
+              6,
+              1
+            ],
+            "storage_offset_elements": 0,
+            "item_bytes": 4,
+            "dtype": "float32"
+          }
+        },
+        "reference_checks": {
+          "operator_sha256": "65d761ec358d9ec8cca0c6b067731de810c26d74ac3f047bea16b0d51335f4ea",
+          "aten_calls": 1857,
+          "controller_state_sha256": {
+            "plan": "cb60e415f07264ea02e84896fe3b96282fceec72ad1ca093514820cafa04b761",
+            "latent": "d1c5c1df3360be060a976b90bafd0ad6eb43eafe2f06c211cc6e9b198c54d601",
+            "previous_action": "f8e54536ef54714e4b03c94a54c87983c67cd5fbf123abfdd607b4c9b48b8632",
+            "warm_mean": "5df33612ad7853b8d8846dcb173c7b316c4b5e01b8e395c775eb2efb9ecc2dad",
+            "cpu_rng": "fe5ccbfbcb235123354545add66353a61045d7c1a566487503905d28cbb5a801",
+            "cuda_rng": "1550a89283a84e76c7f2d29e142f74adcdf659590a7bdf7088f6d60e5fc16e90",
+            "nominal_0": "d1c5c1df3360be060a976b90bafd0ad6eb43eafe2f06c211cc6e9b198c54d601",
+            "nominal_1": "df4d0bf7caac3a8bf6a41a5e41d76feba1a5a011802869ec9fcd67fe4b44a3b4",
+            "nominal_2": "6b504067ac6f0b8d7262bf73114862637269c726d7db31232c7776f298d25d77",
+            "nominal_3": "eef6d06846bf55cd8877cf6004ed9f796126331fb29c91af63981c8069cb5582",
+            "mujoCo_state_sha256": "58be0d59d4501852255288084296c17d3450001622b1a88502da084e6c6ae75d",
+            "deviation_history_sha256": "52edd53da0112646e91bf76120b27394218889898f5c7c132f21e007df267f99",
+            "sensitivity_history_sha256": "088d7988bd6f07b71d84200588621f0ce0ac7ad8b868860668280b2f8f07b831"
+          }
+        },
+        "observation": [
+          0.19181528687477112,
+          -0.9814310669898987,
+          -0.38855886459350586,
+          -0.9214239120483398,
+          0.9399494528770447,
+          -0.3413136601448059,
+          0.997977077960968,
+          -0.0635744258761406,
+          -0.7005597949028015,
+          -0.7135937213897705,
+          0.28683188557624817,
+          -0.9579809308052063,
+          -0.2297217696905136,
+          -0.9732563495635986,
+          1.2879797220230103,
+          -0.33580052852630615,
+          0.7370516061782837,
+          -1.083649754524231,
+          -4.947690010070801,
+          5.102441310882568,
+          -23.952253341674805,
+          9.71992301940918,
+          -23.51703453063965,
+          19.530532836914062
+        ],
+        "action": [
+          -0.9472830891609192,
+          0.9531212449073792,
+          -0.5053684711456299,
+          -1.0,
+          -0.9902122020721436,
+          1.0
+        ],
+        "reward": 0.2869182527065277,
+        "next_observation": [
+          -0.2674944996833801,
+          -0.9635593891143799,
+          0.25298672914505005,
+          -0.9674697518348694,
+          0.8329572081565857,
+          -0.5533374547958374,
+          0.9383965134620667,
+          0.34556031227111816,
+          -0.7865009307861328,
+          -0.6175890564918518,
+          0.9069671630859375,
+          -0.42120134830474854,
+          0.22844046354293823,
+          -0.9735578894615173,
+          1.2580069303512573,
+          -0.6942701935768127,
+          1.0108007192611694,
+          -5.624731063842773,
+          -15.510176658630371,
+          16.33644676208496,
+          2.9501850605010986,
+          -5.8335466384887695,
+          -17.660120010375977,
+          -3.1144206523895264
+        ]
+      }
+    ],
+    "closed_loop_source_wall_s": 2.6510456539690495,
+    "initial_state": {
+      "physics_state": [
+        0.0,
+        0.0,
+        -1.3712007061240372,
+        0.6804331889400435,
+        -1.7353319156054003,
+        0.3484628526812339,
+        0.6095489326251697,
+        -0.2831921255724037,
+        -0.1494267392338845,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "observation": [
+        0.19827300310134888,
+        -0.9801468253135681,
+        -0.4625219404697418,
+        -0.886607825756073,
+        0.9503921866416931,
+        -0.31105414032936096,
+        0.787061870098114,
+        -0.6168740391731262,
+        -0.39856651425361633,
+        -0.9171394109725952,
+        -0.1264219880104065,
+        -0.9919765591621399,
+        0.02266361191868782,
+        -0.9997431635856628,
+        1.2999999523162842,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "torch_cpu_rng": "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",
+      "torch_cuda_rng": "IdEFAAAAAAAAAAAAAAAAAA==",
+      "plan": null,
+      "forecast": null,
+      "monitor_history": [],
+      "cursor": 0,
+      "planner_warm_mean": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    "reason_counts": {
+      "episode_reset": 1,
+      "deviation_exceeded": 1
+    },
+    "partial_return": 0.5868044495582581,
+    "official_normalized_return": null
+  },
+  "event_count": 3730,
+  "gemm_reference": {
+    "gemm_comparisons": 340,
+    "macro_block_count": 11370,
+    "arithmetic_subtile_count": 11370,
+    "gemms_out_of_tolerance": {},
+    "max_gemm_abs_diff": 9.1552734375e-05,
+    "reference_fallback_calls": {
+      "aten._to_copy.default": 5,
+      "aten.unsqueeze.default": 70,
+      "aten.t.default": 304,
+      "aten.native_layer_norm.default": 274,
+      "aten.mish.default": 226,
+      "aten.view.default": 252,
+      "aten._softmax.default": 98,
+      "aten.empty.memory_format": 4,
+      "aten.repeat.default": 4,
+      "aten.split.Tensor": 18,
+      "aten.mul.Tensor": 374,
+      "aten.tanh.default": 54,
+      "aten.add.Tensor": 239,
+      "aten.randn_like.default": 18,
+      "aten.pow.Tensor_Scalar": 48,
+      "aten.sub.Tensor": 128,
+      "aten.sum.dim_IntList": 156,
+      "aten.exp.default": 78,
+      "aten.rsub.Scalar": 66,
+      "aten.relu.default": 18,
+      "aten.log.default": 22,
+      "aten.div.Tensor": 69,
+      "aten.neg.default": 38,
+      "aten.lift_fresh.default": 18,
+      "aten.select.int": 88,
+      "aten.copy_.default": 23,
+      "aten.cat.default": 96,
+      "aten.zeros.default": 14,
+      "aten.full.default": 2,
+      "aten.slice.Tensor": 56,
+      "aten.randn.default": 14,
+      "aten.clamp.default": 26,
+      "aten.linspace.default": 48,
+      "aten.sign.default": 48,
+      "aten.abs.default": 48,
+      "aten.transpose.int": 48,
+      "aten.expand.default": 72,
+      "aten._unsafe_view.default": 36,
+      "aten.mul.Scalar": 36,
+      "aten.randperm.default": 12,
+      "aten.index.Tensor": 36,
+      "aten.nan_to_num.default": 12,
+      "aten.squeeze.dim": 16,
+      "aten.topk.default": 12,
+      "aten.max.dim": 12,
+      "aten.sqrt.default": 12,
+      "aten.empty_like.default": 2,
+      "aten.exponential_.default": 2,
+      "aten.argmax.default": 2,
+      "aten.index_select.default": 2,
+      "aten.unbind.int": 2,
+      "aten.linalg_vector_norm.default": 3,
+      "aten.stack.default": 1
+    }
+  }
+}

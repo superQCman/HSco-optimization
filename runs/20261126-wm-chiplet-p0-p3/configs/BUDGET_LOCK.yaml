@@ -1,0 +1,37 @@
+schema_version: '1.0'
+phase_budget:
+  P0:
+    max_reference_containers: 1
+    timeout_s: 90
+    max_model_steps: 1
+  P1:
+    max_score_runs: 0
+  P2:
+    max_reference_containers: 1
+    timeout_s: 150
+    max_controller_passes: 2
+    scene_id: walker-walk-106
+    window_steps: [0, 16]
+  P3:
+    max_hardware_configs: 2
+    max_real_analytic_event_evaluations: 2
+    max_mechanism_suite_attempts: 3
+    analytic_timeout_s: 120
+    analytic_address_space_bytes: 3221225472
+    max_reference_containers: 1
+    reference_timeout_s: 150
+    max_tiled_reference_passes: 2
+architectural_smoke_run_cap: 8
+architectural_smoke_runs_planned: 0
+max_real_smoke_scenarios_per_workload: 1
+max_cpu_workers: 4
+reference_cpu_budget_capacity: 2
+reference_cpu_threads_in_pytorch: 1
+max_concurrent_gpu_jobs: 1
+container_memory_bytes: 8589934592
+max_concurrent_rtl_jobs: 1
+rtl_runs_planned: 0
+synthesis_runs_planned: 0
+no_cloud_or_network_in_job: true
+max_total_reference_container_wall_s: 390
+later_phases_authorized: false

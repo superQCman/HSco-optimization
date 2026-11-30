@@ -1,0 +1,296 @@
+[
+  {
+    "step": 0,
+    "final_slots": [
+      62,
+      62
+    ],
+    "iterations": [
+      {
+        "event": 425,
+        "different_members": [],
+        "ordering_changes": [],
+        "max_input_score_diff": 0.000152587890625,
+        "chosen_if_final": null
+      },
+      {
+        "event": 690,
+        "different_members": [],
+        "ordering_changes": [],
+        "max_input_score_diff": 0.0001373291015625,
+        "chosen_if_final": null
+      },
+      {
+        "event": 955,
+        "different_members": [],
+        "ordering_changes": [],
+        "max_input_score_diff": 0.000152587890625,
+        "chosen_if_final": null
+      },
+      {
+        "event": 1220,
+        "different_members": [],
+        "ordering_changes": [],
+        "max_input_score_diff": 0.0001678466796875,
+        "chosen_if_final": null
+      },
+      {
+        "event": 1485,
+        "different_members": [],
+        "ordering_changes": [],
+        "max_input_score_diff": 0.000152587890625,
+        "chosen_if_final": null
+      },
+      {
+        "event": 1750,
+        "different_members": [],
+        "ordering_changes": [
+          {
+            "position": 9,
+            "reference_id": 448,
+            "target_id": 224,
+            "source_scores": [
+              182.18666076660156,
+              182.1866455078125
+            ],
+            "live_scores": [
+              182.1865692138672,
+              182.18666076660156
+            ]
+          },
+          {
+            "position": 10,
+            "reference_id": 224,
+            "target_id": 448,
+            "source_scores": [
+              182.1866455078125,
+              182.18666076660156
+            ],
+            "live_scores": [
+              182.18666076660156,
+              182.1865692138672
+            ]
+          },
+          {
+            "position": 37,
+            "reference_id": 69,
+            "target_id": 346,
+            "source_scores": [
+              182.06619262695312,
+              182.06617736816406
+            ],
+            "live_scores": [
+              182.06619262695312,
+              182.06625366210938
+            ]
+          },
+          {
+            "position": 38,
+            "reference_id": 346,
+            "target_id": 69,
+            "source_scores": [
+              182.06617736816406,
+              182.06619262695312
+            ],
+            "live_scores": [
+              182.06625366210938,
+              182.06619262695312
+            ]
+          }
+        ],
+        "max_input_score_diff": 0.000152587890625,
+        "chosen_if_final": [
+          292,
+          292
+        ]
+      }
+    ]
+  },
+  {
+    "step": 1,
+    "final_slots": [
+      25,
+      25
+    ],
+    "iterations": [
+      {
+        "event": 2296,
+        "different_members": [],
+        "ordering_changes": [],
+        "max_input_score_diff": 0.00018310546875,
+        "chosen_if_final": null
+      },
+      {
+        "event": 2561,
+        "different_members": [],
+        "ordering_changes": [
+          {
+            "position": 50,
+            "reference_id": 236,
+            "target_id": 112,
+            "source_scores": [
+              182.270751953125,
+              182.2707061767578
+            ],
+            "live_scores": [
+              182.2707061767578,
+              182.27076721191406
+            ]
+          },
+          {
+            "position": 51,
+            "reference_id": 112,
+            "target_id": 236,
+            "source_scores": [
+              182.2707061767578,
+              182.270751953125
+            ],
+            "live_scores": [
+              182.27076721191406,
+              182.2707061767578
+            ]
+          }
+        ],
+        "max_input_score_diff": 0.00018310546875,
+        "chosen_if_final": null
+      },
+      {
+        "event": 2826,
+        "different_members": [],
+        "ordering_changes": [
+          {
+            "position": 15,
+            "reference_id": 113,
+            "target_id": 507,
+            "source_scores": [
+              182.8987579345703,
+              182.8987274169922
+            ],
+            "live_scores": [
+              182.89871215820312,
+              182.8987579345703
+            ]
+          },
+          {
+            "position": 16,
+            "reference_id": 507,
+            "target_id": 113,
+            "source_scores": [
+              182.8987274169922,
+              182.8987579345703
+            ],
+            "live_scores": [
+              182.8987579345703,
+              182.89871215820312
+            ]
+          }
+        ],
+        "max_input_score_diff": 0.000152587890625,
+        "chosen_if_final": null
+      },
+      {
+        "event": 3091,
+        "different_members": [],
+        "ordering_changes": [],
+        "max_input_score_diff": 0.0001678466796875,
+        "chosen_if_final": null
+      },
+      {
+        "event": 3356,
+        "different_members": [],
+        "ordering_changes": [],
+        "max_input_score_diff": 0.000152587890625,
+        "chosen_if_final": null
+      },
+      {
+        "event": 3621,
+        "different_members": [],
+        "ordering_changes": [
+          {
+            "position": 13,
+            "reference_id": 415,
+            "target_id": 109,
+            "source_scores": [
+              183.14059448242188,
+              183.14053344726562
+            ],
+            "live_scores": [
+              183.14053344726562,
+              183.14053344726562
+            ]
+          },
+          {
+            "position": 14,
+            "reference_id": 109,
+            "target_id": 415,
+            "source_scores": [
+              183.14053344726562,
+              183.14059448242188
+            ],
+            "live_scores": [
+              183.14053344726562,
+              183.14053344726562
+            ]
+          },
+          {
+            "position": 25,
+            "reference_id": 417,
+            "target_id": 232,
+            "source_scores": [
+              183.1268310546875,
+              183.1267547607422
+            ],
+            "live_scores": [
+              183.126708984375,
+              183.12680053710938
+            ]
+          },
+          {
+            "position": 26,
+            "reference_id": 232,
+            "target_id": 417,
+            "source_scores": [
+              183.1267547607422,
+              183.1268310546875
+            ],
+            "live_scores": [
+              183.12680053710938,
+              183.126708984375
+            ]
+          },
+          {
+            "position": 42,
+            "reference_id": 429,
+            "target_id": 25,
+            "source_scores": [
+              183.09375,
+              183.09373474121094
+            ],
+            "live_scores": [
+              183.09365844726562,
+              183.09376525878906
+            ]
+          },
+          {
+            "position": 43,
+            "reference_id": 25,
+            "target_id": 429,
+            "source_scores": [
+              183.09373474121094,
+              183.09375
+            ],
+            "live_scores": [
+              183.09376525878906,
+              183.09365844726562
+            ]
+          }
+        ],
+        "max_input_score_diff": 0.000152587890625,
+        "chosen_if_final": [
+          417,
+          232
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,234 @@
+{
+  "cpu": [
+    {
+      "id": "mish_c256",
+      "group": "mish",
+      "shape": [
+        1,
+        256
+      ],
+      "role": "calibration",
+      "seed": 4700
+    },
+    {
+      "id": "mish_c12288",
+      "group": "mish",
+      "shape": [
+        24,
+        512
+      ],
+      "role": "calibration",
+      "seed": 4701
+    },
+    {
+      "id": "mish_c262144",
+      "group": "mish",
+      "shape": [
+        512,
+        512
+      ],
+      "role": "calibration",
+      "seed": 4702
+    },
+    {
+      "id": "mish_c1310720",
+      "group": "mish",
+      "shape": [
+        5,
+        512,
+        512
+      ],
+      "role": "calibration",
+      "seed": 4703
+    },
+    {
+      "id": "mish_d512",
+      "group": "mish",
+      "shape": [
+        1,
+        512
+      ],
+      "role": "development",
+      "seed": 4704
+    },
+    {
+      "id": "mish_d786432",
+      "group": "mish",
+      "shape": [
+        3,
+        512,
+        512
+      ],
+      "role": "development",
+      "seed": 4705
+    },
+    {
+      "id": "ln_aff_c1",
+      "group": "layernorm_affine_512",
+      "shape": [
+        1,
+        512
+      ],
+      "role": "calibration",
+      "seed": 4706
+    },
+    {
+      "id": "ln_aff_c24",
+      "group": "layernorm_affine_512",
+      "shape": [
+        24,
+        512
+      ],
+      "role": "calibration",
+      "seed": 4707
+    },
+    {
+      "id": "ln_aff_c512",
+      "group": "layernorm_affine_512",
+      "shape": [
+        512,
+        512
+      ],
+      "role": "calibration",
+      "seed": 4708
+    },
+    {
+      "id": "ln_aff_d8",
+      "group": "layernorm_affine_512",
+      "shape": [
+        8,
+        512
+      ],
+      "role": "development",
+      "seed": 4709
+    },
+    {
+      "id": "ln_aff_d128",
+      "group": "layernorm_affine_512",
+      "shape": [
+        128,
+        512
+      ],
+      "role": "development",
+      "seed": 4710
+    },
+    {
+      "id": "ln_noaff_c1",
+      "group": "layernorm_no_affine_512",
+      "shape": [
+        1,
+        512
+      ],
+      "role": "calibration",
+      "seed": 4711
+    },
+    {
+      "id": "ln_noaff_c512",
+      "group": "layernorm_no_affine_512",
+      "shape": [
+        512,
+        512
+      ],
+      "role": "calibration",
+      "seed": 4712
+    },
+    {
+      "id": "ln_noaff_c2560",
+      "group": "layernorm_no_affine_512",
+      "shape": [
+        5,
+        512,
+        512
+      ],
+      "role": "calibration",
+      "seed": 4713
+    },
+    {
+      "id": "ln_noaff_d24",
+      "group": "layernorm_no_affine_512",
+      "shape": [
+        24,
+        512
+      ],
+      "role": "development",
+      "seed": 4714
+    },
+    {
+      "id": "ln_noaff_d1024",
+      "group": "layernorm_no_affine_512",
+      "shape": [
+        2,
+        512,
+        512
+      ],
+      "role": "development",
+      "seed": 4715
+    }
+  ],
+  "npu": [
+    {
+      "id": "small_1x16x24",
+      "m": 1,
+      "n": 16,
+      "k": 24,
+      "bias": false,
+      "role": "development"
+    },
+    {
+      "id": "full_16x16x32",
+      "m": 16,
+      "n": 16,
+      "k": 32,
+      "bias": false,
+      "role": "development"
+    },
+    {
+      "id": "tail_15x13x37",
+      "m": 15,
+      "n": 13,
+      "k": 37,
+      "bias": false,
+      "role": "development"
+    },
+    {
+      "id": "both_tail_17x19x64",
+      "m": 17,
+      "n": 19,
+      "k": 64,
+      "bias": false,
+      "role": "development"
+    },
+    {
+      "id": "pair_A_64x128x512",
+      "m": 64,
+      "n": 128,
+      "k": 512,
+      "bias": true,
+      "role": "development"
+    },
+    {
+      "id": "pair_B_128x128x512",
+      "m": 128,
+      "n": 128,
+      "k": 512,
+      "bias": true,
+      "role": "development"
+    },
+    {
+      "id": "tail_64x101x518",
+      "m": 64,
+      "n": 101,
+      "k": 518,
+      "bias": true,
+      "role": "development"
+    },
+    {
+      "id": "tiny_1x12x512",
+      "m": 1,
+      "n": 12,
+      "k": 512,
+      "bias": true,
+      "role": "development"
+    }
+  ]
+}

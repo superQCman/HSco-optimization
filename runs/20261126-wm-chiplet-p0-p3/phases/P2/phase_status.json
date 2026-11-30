@@ -1,0 +1,151 @@
+{
+  "schema_version": "1.0",
+  "phase": "P2",
+  "run_id": "20261126-wm-chiplet-p0-p3",
+  "status": "partial",
+  "scope": "H100 Walker-walk seed 106 真连续轨迹和 55 类 ATen 的逻辑 IR。",
+  "gates": [
+    {
+      "id": "A05",
+      "result": "pass",
+      "evidence": [
+        {
+          "path": "workloads/tdmpc2_adarep/trace_audit.json",
+          "sha256": "1f2ea8ecc8ae15984254816f4bb7b56fa248fde149281f1ca1dd0d1839f6fffd",
+          "description": "trace_audit.json"
+        },
+        {
+          "path": "raw/P0/td_source_historical_hash.log",
+          "sha256": "4fec2a7546cf2d58a6af9e6285f0f3b05cdec4562e911d551ae1b358109b02f4",
+          "description": "td_source_historical_hash.log"
+        },
+        {
+          "path": "raw/P2/td_paired_capture.log",
+          "sha256": "a72a6bdfce292a1ed659d7201ad724f795c8768f64f5a6b840d564cf37a7112b",
+          "description": "td_paired_capture.log"
+        }
+      ],
+      "limitation": null
+    },
+    {
+      "id": "A06",
+      "result": "pass",
+      "evidence": [
+        {
+          "path": "workloads/tdmpc2_adarep/trace_audit.json",
+          "sha256": "1f2ea8ecc8ae15984254816f4bb7b56fa248fde149281f1ca1dd0d1839f6fffd",
+          "description": "trace_audit.json"
+        },
+        {
+          "path": "workloads/tdmpc2_adarep/semantic_trace.jsonl",
+          "sha256": "1e5cd68861b3395e4d9af228305093ee05dc541082042f379bb1360335f0ee0e",
+          "description": "semantic_trace.jsonl"
+        },
+        {
+          "path": "raw/P2/derive_real_ir.log",
+          "sha256": "74bd2f15a0199f01e33fc8382786dd58378e5a26bf4f4cb11e7449528af9ba2f",
+          "description": "derive_real_ir.log"
+        }
+      ],
+      "limitation": null
+    },
+    {
+      "id": "A07",
+      "result": "fail",
+      "evidence": [
+        {
+          "path": "raw/P2/td_capture/paired.json",
+          "sha256": "a5359599ba90d6816e314b6c945538ca04a9c048725862e14791d96d6ed9d5c8",
+          "description": "paired.json"
+        },
+        {
+          "path": "raw/P3/tiled_reference/equivalence.json",
+          "sha256": "a3ec4f701d4ba019e725394f3992220ca1be57db299ff8d5ee40034c754764ad",
+          "description": "equivalence.json"
+        }
+      ],
+      "limitation": "Instrumented source is exact, tiled reference rollouts differ from the captured source from step 3."
+    },
+    {
+      "id": "A08",
+      "result": "pass",
+      "evidence": [
+        {
+          "path": "workloads/tdmpc2_adarep/state_manifest.json",
+          "sha256": "3f19e681207eff2748e2e938e8c9cb9de9d7467e32825c6baa1536d4905cfe1f",
+          "description": "state_manifest.json"
+        },
+        {
+          "path": "configs/TD_SCENARIO.json",
+          "sha256": "9c60b3efcc1be391850b8cd26ca61318b71bcf86b25c9c1c2273e20015b83290",
+          "description": "TD_SCENARIO.json"
+        }
+      ],
+      "limitation": null
+    },
+    {
+      "id": "A09",
+      "result": "pass",
+      "evidence": [
+        {
+          "path": "raw/P2/td_capture/paired.json",
+          "sha256": "a5359599ba90d6816e314b6c945538ca04a9c048725862e14791d96d6ed9d5c8",
+          "description": "paired.json"
+        },
+        {
+          "path": "derived/PAIR_COMPARISON.json",
+          "sha256": "3ff020de57e325569265dab3e37265ba622c1dca5e8237629a79a638e579cdbb",
+          "description": "PAIR_COMPARISON.json"
+        }
+      ],
+      "limitation": "One ordered pair. Bitwise value digest is archived. Wall-time overhead is descriptive."
+    }
+  ],
+  "science_claims": [
+    {
+      "claim": "本次轨迹实际出现偏差重规划和计划复用",
+      "status": "supported",
+      "evidence_ids": [
+        "A06"
+      ]
+    },
+    {
+      "claim": "计划耗尽和非有限监控触发",
+      "status": "not_observed",
+      "evidence_ids": [
+        "A06"
+      ]
+    },
+    {
+      "claim": "原始 H100 与分块参考语义轨迹可复用",
+      "status": "contradicted",
+      "evidence_ids": [
+        "A07"
+      ]
+    }
+  ],
+  "blockers": [
+    "源采集精确复现。闭环分块参考在 3 步开始超容差，源分支复用不通过。"
+  ],
+  "costs": {
+    "wall_time_s": 21.626657,
+    "logged_commands": 8,
+    "command_nonzero_exit_count": 0,
+    "measured_shell_child_cpu_s": 8.45,
+    "measured_shell_child_cpu_core_h": 0.002347222,
+    "peak_measured_shell_child_rss_kib": 226156,
+    "gpu_container_launches": 1,
+    "single_device_container_allocated_s": 13.006561,
+    "gpu_allocated_h": 0.003612934,
+    "container_cpu_s": null,
+    "gpu_vram_peak_bytes": null,
+    "architectural_runs": 0,
+    "rtl_runs": 0,
+    "synthesis_runs": 0,
+    "analytic_real_replays": 0,
+    "cache_hits": null
+  },
+  "next_steps": [
+    "在下一轮预算内用两候选共同的分块功能语义采一次原生连续轨迹，保留未观察到的分支。"
+  ]
+}

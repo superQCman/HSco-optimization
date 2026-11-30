@@ -1,0 +1,38 @@
+{
+  "result": "pass",
+  "source_pins": "checked",
+  "CPU": {
+    "gem5_source_sha256": {
+      "runs/20261127-wm-chiplet-p4-baselines/sources/gem5-24.1.0.2/src/cpu/o3/rename.cc": "b23d49354f848b36aedb92b6ed0b7e7d8ea45f6bfe86ab80a6deaed2bfbdc256",
+      "runs/20261127-wm-chiplet-p4-baselines/sources/gem5-24.1.0.2/src/cpu/o3/iew.cc": "e69d17ea7141bb0a238404a378ce71b8615d829c26814ec139a70354877fdb16",
+      "runs/20261127-wm-chiplet-p4-baselines/sources/gem5-24.1.0.2/src/cpu/o3/lsq_unit.cc": "fd98126417c44b3ed30996d3a6e3a15c0065756de5f85c285e86b113ba43770a"
+    },
+    "exact_macro_uop_output_and_cpu_clock": true,
+    "claude_partition_conserved": true,
+    "heldout_CAPACITY_count": 2,
+    "heldout_MAPE_pct": 7.3947038832887335
+  },
+  "NPU": {
+    "stable_ordering_for_maps": [
+      "RoBaRaCoCh",
+      "MOP4CLXOR"
+    ],
+    "per_action_rows_checked": 128,
+    "continuous_reference_completed_lines": 730184,
+    "isolated_and_pair_completed_lines": 568418,
+    "direct_complete_recipe_lines": {
+      "RoBaRaCoCh": {
+        "04a13813b31333c1e76d": 420,
+        "a8736285e22a09bea9cd": 215552,
+        "c60dbb1844e673f2a251": 149120
+      },
+      "MOP4CLXOR": {
+        "04a13813b31333c1e76d": 420,
+        "a8736285e22a09bea9cd": 215552,
+        "c60dbb1844e673f2a251": 149120
+      }
+    },
+    "full_evaluations": 8
+  },
+  "scope": "Archive integrity and component timing interactions. Does not establish target absolute latency, generalization, quality or PPA."
+}

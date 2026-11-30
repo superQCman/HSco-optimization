@@ -1,0 +1,20 @@
+{
+  "scope": "Post-score mechanism localization only. No data from these probes enters the 220 frozen predictions or any endpoint calibration.",
+  "case": "s0_e21",
+  "selection": "First real short LayerNorm with a verified false material gap between SQ16 and SQ32. Both primary timing files already exist. Use its original first position, actual full seed137 suite ELF, canonical argv and cold startup.",
+  "sq": [
+    16,
+    32
+  ],
+  "new_diagnostic_starts": 2,
+  "shared_original_extra_starts_cap": 8,
+  "previously_reserved_entry_starts": 4,
+  "max_buffer_records": 1500000,
+  "active_host_cpus": [
+    27,
+    28
+  ],
+  "wall_limit": null,
+  "stop": "Verify identical primary begin/end ticks and native output fragment. Sample queue, accepted writes, acknowledgments and rename counters. Queue occupancy does not represent exposed stall time. Run after primary direct reference.",
+  "primary_gates_unchanged": true
+}

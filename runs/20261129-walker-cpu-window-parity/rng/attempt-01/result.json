@@ -1,0 +1,171 @@
+{
+  "pass_": true,
+  "tie_coverage": true,
+  "torch": "2.7.1+cu128",
+  "gpu_available": false,
+  "atol": 0.0001,
+  "rtol": 0.0001,
+  "reports": [
+    {
+      "label": "walker-119",
+      "kind": "genuine",
+      "source_ok": true,
+      "steps_ok": true,
+      "end_ok": true,
+      "final_offset": 280,
+      "counts": {
+        "aten.randn_like.default": 18,
+        "aten.randn.default": 14,
+        "aten.randperm.default": 12,
+        "aten.exponential_.default": 2
+      },
+      "by_step": {
+        "0": {
+          "aten.randn_like.default": 9,
+          "aten.randn.default": 7,
+          "aten.randperm.default": 6,
+          "aten.exponential_.default": 1
+        },
+        "1": {
+          "aten.randn_like.default": 9,
+          "aten.randn.default": 7,
+          "aten.randperm.default": 6,
+          "aten.exponential_.default": 1
+        }
+      },
+      "state_failures": 0,
+      "geometry_failures": 0,
+      "values": 143336,
+      "values_outside": 0,
+      "calls": 46,
+      "bitwise_calls": 12,
+      "max_abs": 2.1457672119140625e-06,
+      "tie_islands": 1,
+      "pass": true
+    },
+    {
+      "label": "walker-381217",
+      "kind": "genuine",
+      "source_ok": true,
+      "steps_ok": true,
+      "end_ok": true,
+      "final_offset": 280,
+      "counts": {
+        "aten.randn_like.default": 18,
+        "aten.randn.default": 14,
+        "aten.randperm.default": 12,
+        "aten.exponential_.default": 2
+      },
+      "by_step": {
+        "0": {
+          "aten.randn_like.default": 9,
+          "aten.randn.default": 7,
+          "aten.randperm.default": 6,
+          "aten.exponential_.default": 1
+        },
+        "1": {
+          "aten.randn_like.default": 9,
+          "aten.randn.default": 7,
+          "aten.randperm.default": 6,
+          "aten.exponential_.default": 1
+        }
+      },
+      "state_failures": 0,
+      "geometry_failures": 0,
+      "values": 143336,
+      "values_outside": 0,
+      "calls": 46,
+      "bitwise_calls": 12,
+      "max_abs": 2.2649765014648438e-06,
+      "tie_islands": 0,
+      "pass": true
+    },
+    {
+      "label": "isolated-mixed",
+      "kind": "isolated",
+      "source_ok": true,
+      "steps_ok": true,
+      "end_ok": true,
+      "final_offset": 4294967328,
+      "counts": {
+        "aten.randn.default": 2,
+        "aten.randn_like.default": 1,
+        "aten.exponential_.default": 1,
+        "aten.randperm.default": 1
+      },
+      "by_step": {},
+      "state_failures": 0,
+      "geometry_failures": 0,
+      "values": 933939,
+      "values_outside": 0,
+      "calls": 5,
+      "bitwise_calls": 2,
+      "max_abs": 2.5779008865356445e-06,
+      "tie_islands": 0,
+      "pass": true
+    },
+    {
+      "label": "tie-0",
+      "kind": "tie",
+      "source_ok": true,
+      "steps_ok": true,
+      "end_ok": true,
+      "final_offset": 12,
+      "counts": {
+        "aten.randperm.default": 1
+      },
+      "by_step": {},
+      "state_failures": 0,
+      "geometry_failures": 0,
+      "values": 5,
+      "values_outside": 0,
+      "calls": 1,
+      "bitwise_calls": 1,
+      "max_abs": 0.0,
+      "tie_islands": 0,
+      "pass": true
+    },
+    {
+      "label": "tie-21",
+      "kind": "tie",
+      "source_ok": true,
+      "steps_ok": true,
+      "end_ok": true,
+      "final_offset": 12,
+      "counts": {
+        "aten.randperm.default": 1
+      },
+      "by_step": {},
+      "state_failures": 0,
+      "geometry_failures": 0,
+      "values": 5,
+      "values_outside": 0,
+      "calls": 1,
+      "bitwise_calls": 1,
+      "max_abs": 0.0,
+      "tie_islands": 1,
+      "pass": true
+    },
+    {
+      "label": "tie-28",
+      "kind": "tie",
+      "source_ok": true,
+      "steps_ok": true,
+      "end_ok": true,
+      "final_offset": 12,
+      "counts": {
+        "aten.randperm.default": 1
+      },
+      "by_step": {},
+      "state_failures": 0,
+      "geometry_failures": 0,
+      "values": 5,
+      "values_outside": 0,
+      "calls": 1,
+      "bitwise_calls": 1,
+      "max_abs": 0.0,
+      "tie_islands": 1,
+      "pass": true
+    }
+  ]
+}

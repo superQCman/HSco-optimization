@@ -1,0 +1,94 @@
+{
+  "schema_version": "1.0",
+  "phase": "P4",
+  "run_id": "20261128-wm-chiplet-p4-concorde-window-interventions",
+  "status": "partial",
+  "scope": "Controlled diagnosis on two previously unblinded public CPU workloads.",
+  "gates": [
+    {
+      "id": "equal_architectural_work",
+      "result": "pass",
+      "limitation": "All twelve detailed references match the same functional instruction and store sequence.",
+      "evidence": [
+        {
+          "path": "derived/causal_cases.json",
+          "description": "All twelve detailed references match the same functional instruction and store sequence.",
+          "sha256": "b1165763403f22ad896f39a3b264e0de0433ccecdef024a1440faa7b3c5e1e2a"
+        }
+      ]
+    },
+    {
+      "id": "entry_state_cause",
+      "result": "pass",
+      "limitation": "Five static lines absent in committed-path setup appear in O3 L1I before the region.",
+      "evidence": [
+        {
+          "path": "derived/verified_from_raw.json",
+          "description": "Five static lines absent in committed-path setup appear in O3 L1I before the region.",
+          "sha256": "0f1bda5a814369727690e54c459c537d3129594446775bc6e80383a5b3fafbe7"
+        }
+      ]
+    },
+    {
+      "id": "partial_overlap_interaction",
+      "result": "pass",
+      "limitation": "Public cache and divider interventions exhibit interaction in the reference.",
+      "evidence": [
+        {
+          "path": "derived/interactions.json",
+          "description": "Public cache and divider interventions exhibit interaction in the reference.",
+          "sha256": "fb2e580531d467c081f0cad8df45d8bf800f57178f3647cb741db39a66ba38e1"
+        }
+      ]
+    },
+    {
+      "id": "candidate_reproduces_exposed_cycles",
+      "result": "fail",
+      "limitation": "Large errors remain in cold-code savings and queue effects.",
+      "evidence": [
+        {
+          "path": "derived/paired_effects.csv",
+          "description": "Large errors remain in cold-code savings and queue effects.",
+          "sha256": "72fbeb3114cae1b1e7a9f97e5e7fd4254f804eb012bd5040b9dd5d23e4463cf9"
+        }
+      ]
+    },
+    {
+      "id": "new_generalization",
+      "result": "not_run",
+      "limitation": "Diagnostic only. The last sealed independent gate remains 16.33% / 3.53%.",
+      "evidence": []
+    }
+  ],
+  "science_claims": [
+    {
+      "claim": "Correct-path-only setup misses code present before measured work retires.",
+      "status": "supported",
+      "evidence_ids": [
+        "equal_architectural_work",
+        "entry_state_cause"
+      ]
+    },
+    {
+      "claim": "A window-wide maximum accurately captures exposed cold instruction latency under both AES table states.",
+      "status": "contradicted",
+      "evidence_ids": [
+        "partial_overlap_interaction",
+        "candidate_reproduces_exposed_cycles"
+      ]
+    }
+  ],
+  "blockers": [
+    "Architectural-only warmup loses run-ahead and outstanding transactions.",
+    "Real CPU, NPU, complete WM and original paper platform are outside these tests."
+  ],
+  "costs": {
+    "wall_time_s": 31.139633,
+    "architectural_runs": 12,
+    "rtl_runs": 0,
+    "synthesis_runs": 0
+  },
+  "next_steps": [
+    "Carry frontend and outstanding resource state across region boundaries and schedule partial overlaps causally. Require newly sealed prospective validation after the change."
+  ]
+}

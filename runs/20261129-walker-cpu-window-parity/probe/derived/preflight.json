@@ -1,0 +1,54 @@
+{
+  "admission_manifest_files_verified": 48,
+  "heldout_manifest_files_verified": 36,
+  "archive": {
+    "archive_output_parity": false,
+    "archived_roi_begin": 297997500,
+    "archived_roi_end": 424544500,
+    "archived_roi_cycles": 253094,
+    "records_on_disk": 600000,
+    "raw_last_tick": 361975000,
+    "conservative_prefix_end": 361974500,
+    "prefix_cycles": 127954,
+    "prefix_fraction": 0.5055591993488585,
+    "marker_count": 27,
+    "paired_receipts": 54340,
+    "pending_at_cut": 1,
+    "replay_counts_match_archive": true,
+    "gzip_modes_match": true,
+    "archive_trace_sha256": "36c76ab662ca20d94f16fee4ff22c92a000724a1c734039859178fc880c0eebd"
+  },
+  "binary_layout": {
+    "case": "s0_e66",
+    "seed": 149,
+    "rows": 24,
+    "activation_sha256": "04b4073ebc4335b91a5a6ab7e5d7d50d946b92f33b05c2800f26870fee43c0ea",
+    "operand_sha256": [
+      "04b4073ebc4335b91a5a6ab7e5d7d50d946b92f33b05c2800f26870fee43c0ea",
+      "c70a591651346c0f934d435f9b3a8004e1740af5fd8315b2b599df12b9135968",
+      "f24d4a85256e9ee426e8f577caa8fa8c9356640c9b57f603c5c65c8c6d61e94c"
+    ],
+    "historical_149_ln_cases_checked": 3,
+    "historical_512_ln_slices_checked": 489,
+    "executable_sha256": "05cd155d29e6dc5bbe9bd8a8bd8b4c489000586da295cc90444a3470ed0b1a0c",
+    "text_segment_sha256": "bb15f62d02cbde9eba9a7f32457f46c089d9fc096d268b638b3d1e9979b0d3e0",
+    "load_layout_equal_to_historical": true,
+    "exact_elf_reconstruction_from_frozen_operand_bytes": true,
+    "x_w_bias_vaddrs": [
+      "0x403000",
+      "0x40f000",
+      "0x40f800"
+    ],
+    "workspace_vaddr": "0x554000",
+    "workload_vaddr": "0x551e80",
+    "marker_vaddrs": [
+      "0x401158",
+      "0x40111a",
+      "0x40115d"
+    ],
+    "native_bytes": 49344,
+    "native_sha256": "026a60919db27da0da6222671cda501cd7bb42b7800beaa1676d7236b57fee1d",
+    "gpu_reference_sha256": "ade5fee54eb29012312783fba497904fd7b4e7b86172d279d4cc231bc01d6b98",
+    "native_to_capture_max_abs_error": 2.86102294921875e-06
+  }
+}

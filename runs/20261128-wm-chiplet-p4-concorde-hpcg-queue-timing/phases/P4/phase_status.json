@@ -1,0 +1,117 @@
+{
+  "schema_version": "1.0",
+  "phase": "P4",
+  "run_id": "20261128-wm-chiplet-p4-concorde-hpcg-queue-timing",
+  "status": "partial",
+  "scope": "Concorde timing discrepancy and response attribution on a preselected HPCG pair.",
+  "gates": [
+    {
+      "id": "GEM5_CONFIG_AND_COMMITTED_PC_PARITY",
+      "result": "pass",
+      "evidence": [
+        {
+          "path": "derived/paired_queue_timing.json",
+          "sha256": "dfb9d1547654339d1387197effd111d916eca3b7287e3b948796338670bda422",
+          "description": "paired_queue_timing.json"
+        },
+        {
+          "path": "derived/demand_load_overlap.json",
+          "sha256": "27c8ffa771512adcc64a28f8c264727960f54e635c4855d4af2a237ba9f7b23f",
+          "description": "demand_load_overlap.json"
+        },
+        {
+          "path": "derived/verification.json",
+          "sha256": "df374bc9a224fee1113dd8b5033143fd56258b4a9bd066e80cea2455bddfc27a",
+          "description": "verification.json"
+        }
+      ]
+    },
+    {
+      "id": "REPRODUCIBLE_QUEUE_RESOURCE_AND_FROZEN_HEAD_RESPONSE",
+      "result": "pass",
+      "evidence": [
+        {
+          "path": "derived/queue_windows.csv",
+          "sha256": "4901d35364567ab571a5892b197d6dc2277f83167b3562ae8a8dc701b6a23a7f",
+          "description": "queue_windows.csv"
+        },
+        {
+          "path": "derived/model_response_summary.json",
+          "sha256": "2b13215bd3e383b9efc18220829e466f0eaf13b2cc7fa1fc999ffaec0c4d0f49",
+          "description": "model_response_summary.json"
+        },
+        {
+          "path": "derived/verification.json",
+          "sha256": "df374bc9a224fee1113dd8b5033143fd56258b4a9bd066e80cea2455bddfc27a",
+          "description": "verification.json"
+        }
+      ]
+    },
+    {
+      "id": "INDEPENDENT_CPI_MAPE_AT_MOST_FIVE_PERCENT",
+      "result": "not_run",
+      "evidence": [
+        {
+          "path": "configs/CPI_ACCEPTANCE.json",
+          "sha256": "ef9f58ccc34dc13e9e03b737a66d1db869fba2bb5d855015b387faaf510e7f24",
+          "description": "CPI_ACCEPTANCE.json"
+        }
+      ],
+      "limitation": "The two HPCG cases were selected using prior scores and can diagnose errors but are not the independent acceptance split."
+    },
+    {
+      "id": "ORIGINAL_REFERENCE_PLATFORM_COMPARISON",
+      "result": "blocked",
+      "evidence": [
+        {
+          "path": "REPRODUCTION_AUDIT.md",
+          "sha256": "478d06a27f0a8ca350e1c699f66310ef3d0bb00fd96e93ac2f7ccc7adafffd7e",
+          "description": "REPRODUCTION_AUDIT.md"
+        }
+      ],
+      "limitation": "Original executable, weights, and private timing references are still unavailable."
+    }
+  ],
+  "science_claims": [
+    {
+      "claim": "The LQ bound decreases in all 51 matched windows and the fitted heads predict a much smaller aggregate change.",
+      "status": "supported",
+      "evidence_ids": [
+        "REPRODUCIBLE_QUEUE_RESOURCE_AND_FROZEN_HEAD_RESPONSE"
+      ]
+    },
+    {
+      "claim": "The complete two-group intervention sums to the original frozen-head difference in every fit.",
+      "status": "supported",
+      "evidence_ids": [
+        "REPRODUCIBLE_QUEUE_RESOURCE_AND_FROZEN_HEAD_RESPONSE"
+      ]
+    }
+  ],
+  "blockers": [
+    "No independent test for the newly clarified five-percent criterion has passed.",
+    "The paper's author-provided executable and private reference platform remain unavailable."
+  ],
+  "costs": {
+    "wall_time_s": 224.09413900000004,
+    "architectural_runs": 1,
+    "rtl_runs": 0,
+    "synthesis_runs": 0,
+    "new_gem5_probe_wall_s": 1.434758,
+    "archived_gem5_probes": 1,
+    "offline_fit_wall_s": 215.532191,
+    "new_exact_training_runs": 12,
+    "analysis_windows": 51,
+    "new_weights_saved": 0,
+    "download_jobs": 0,
+    "compilation_jobs": 0,
+    "wall_clock_limit": null,
+    "scratch_allocated_at_capture": 532480,
+    "retained_allocated_cap_bytes": 8388608,
+    "scratch_bytes": 0,
+    "retained_bytes": 692224
+  },
+  "next_steps": [
+    "Keep the analytical formulas and fusion architecture fixed. Compare equal-count training sets with and without a separate HPCG input spanning queue-bound and other-resource-bound regimes, and score every point of a predefined independent input and hardware split."
+  ]
+}

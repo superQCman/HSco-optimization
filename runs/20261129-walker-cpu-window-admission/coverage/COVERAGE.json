@@ -1,0 +1,33 @@
+{
+  "source_scope": "all source events, not timing predictions; logical bytes are not traffic",
+  "seed": 119,
+  "steps": [
+    0,
+    1
+  ],
+  "reasons": [
+    "episode_reset",
+    "deviation_exceeded"
+  ],
+  "source_events": 3730,
+  "source_ATen_cpu_by_step": [
+    1675,
+    1687
+  ],
+  "unique_cpu_overloads": 53,
+  "routing": {
+    "boundary/control": 28,
+    "CPU": 3362,
+    "NPU": 340
+  },
+  "first_rng_event": 35,
+  "hashed_evidence": {
+    "runs/20261129-wm-chiplet-shared-path-validation/derived/NEW_WALKER_IR_SEAL.json": "108c8e7994919228a5a9bef113e1daf82349a9f9733ab03919f237da0fb1aa0e",
+    "runs/20261127-wm-chiplet-p3-replay/model_snapshot/mapping.py": "0effe8bef8a76b3402c3617a4956d70c055456dcc31b22d7cd2c5f2fb7d79a44",
+    "runs/20261127-wm-chiplet-p3-replay/model_snapshot/cpu_cost.py": "ded860e32b168d0749d14d52f4ba7c3e1a4be754f34508f0a2bc7f0603579638",
+    "runs/20261129-wm-chiplet-shared-path-validation/configs/effective_A.json": "dde5f3a30897fa48404100631d137a2580b01e3f288b52df1764e5b2b908cc95",
+    "runs/20261129-wm-chiplet-shared-path-validation/configs/effective_B.json": "41b27d424e45502d94334bf8e73635773bc4314bb05c5387857497a8f83e442c",
+    "runs/20261129-walker-cpu-window-admission/coverage/build_table.py": "0c8ca524106558c3d67c8a80daf2dadce7a65f17b8c109ad12cdc3a0d04fc4b6"
+  },
+  "status": "source_inventory_complete; continuous_CPU_time_not_inferred"
+}

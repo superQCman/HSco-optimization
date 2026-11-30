@@ -1,0 +1,134 @@
+Walker-walk 119: continuous executable development pilot (SQ32)
+==============================================================
+
+Decision: PASS for the frozen pre-RNG subchain only. The target window still
+has zero complete CPU steps admitted; no blind/capacity sweep, accuracy,
+speedup, or system-latency claim. No work on old seed 151.
+
+What ran
+--------
+PILOT_LOCK.json was hashed before source capture, and all executable/support
+sources and the compiled ELF were hashed again before native/gem5. The
+locked path is capture events 0–34 inclusive, from reset observation to
+first policy log-std, stopping immediately before event 35. It includes the
+entire initial encoder, reset-only monitor/episode-reset branch and the
+deterministic first policy prefix. Event 14 is the source instrumentation's
+expired-storage report, not a reproduced CPU operator. Source task markers
+indicate the corresponding control edges, not a claim of Python instruction
+or allocator parity. The captured source (CUDA/common-FP32) ran TWO complete
+steps to qualify provenance, not as a timed target CPU reference. All 3,730
+ATen/marker rows matched the archive exactly, along with the initial state,
+step/state digest, branches, action, reward, and observations. Step 0 is
+`episode_reset`; step 1 is `deviation_exceeded`. The worker used the existing
+pinned Docker image, read-only source and input mounts, GPU 0, one pinned
+logical CPU (28), and no network.
+
+The freestanding static x86-64/SSE2 guest ran once natively and once in one
+gem5 SE process pinned to CPU 28, without repeated operator calls, pre-touch,
+checkpoint restore, statistics reset, or a per-group cache reset. The guest
+owns a scratch arena, executes CPU data movement and view creation, performs
+four FP32 layer-normalizations (two-pass FP64 accumulation), Mish, grouped
+Softmax, the reset-only controller predicate, repetition, and FP32 log-std
+math. The special functions are scope-limited scalar numerics, not tuned
+ATen, and their divisions are included in the timings. A trivial no-work
+marker pair runs after the timed window, not as a warmup. The snapshots use
+the timed run's live buffers and are exported only after all markers; data
+and descriptor liveness for this instrumentation may differ from production.
+
+The five natural GEMMs (5/9/20/24/28) go through ordered request setup
+(consuming the live CPU activation and transposed checkpoint metadata) then
+functional return visibility. Only the reset observation, checkpoint values,
+and five real common-FP32 NPU returns are embedded; no target CPU output is
+injected. The captured returns are fixed external reference payloads, copied
+into distinct visible guest buffers only after submission. The request's
+activation is checked post-run against the original request at the frozen
+elementwise tolerance; supplying a fixed oracle return does not certify the
+NPU computes exactly that payload from the slightly different CPU values.
+This stub copies the payload on the CPU, not via a timing-faithful DMA. Queue,
+DMA, synchronization and physical NPU wait/services were not exercised or
+assigned zero time; they are unknown and outside the cycle result.
+
+Checks
+------
+Both timed executions emitted identical 364,752-byte streams (40 meaningful
+tensor/metadata records, the reset predicate plus five GEMM descriptors).
+All descriptor geometry/strides/offsets/object IDs matched the source. Six
+records were descriptor-only (five weight aliases, one undefined empty
+allocation); 34 emitted data, 15 of which exactly matched the source,
+including all five NPU returns. All 34 met the same fixed tolerance,
+`abs(error) <= 1e-5 + 4e-5 * abs(reference)`. Across all data records the
+largest absolute difference was 1.90735e-6; the worst normalized tolerance
+use was 5.60% (21.0). Across the five actual request activation comparisons,
+max absolute differences in event order were 0, 3.57628e-7, 8.94070e-8,
+9.53674e-7, and 2.38419e-7. Snapshot byte identity and source numerical
+parity are different checks (especially for transcendentals and reductions).
+The reset observation bytes independently matched the historical reset JSON,
+and all 26 embedded inputs independently matched the raw bytes extracted
+from read-only ELF load segments. All 26 gem5 marker events had the frozen
+ID/kind and a 500 ps-aligned timestamp; process exit was successful.
+
+ELF SHA-256:      84cde070be8a20c7c2f5bf17de0a94b1533afaf996f3bca60a9f021c4bfdb201
+Snapshot SHA-256: aff1f85d09b89672472fe2c162f67876a5aaf4f3128c72cee4c35274e67d2ec3
+
+Timing/accounting
+-----------------
+SQ32 effective config: 2 GHz / 500 ps per cycle; O3 ROB 112/LQ35/SQ32,
+32 KiB L1 I/D, 1 MiB L2, 4 MiB LLC, TAGE/no prefetch; SE/SimpleMemory.
+Outer marker ticks: [728,000, 3,080,079,500] ps. Wall-clock accounting uses
+these outer markers, not global stats or a summation of sampled operators.
+Exactly 6,158,703 simulated cycles (3.0793515 ms) = 5,731,306 cycles in
+CPU groups + 427,271 cycles in payload-visibility groups + 126 cycles in
+explicit marker edge gaps. The marker-only control after the window was 18
+cycles; no constant correction was applied to groups. Group timings contain
+unknown in-group marker costs. The first of the two large LN/Mish/dispatch
+segments took 2,692,686 cycles; the second 2,677,696 cycles. A replay end
+beyond the 3.0800795 ms outer-end absolute tick includes post-window snapshot
+export and is not counted. Gem5 host wall: 40.21 s (36.01 s user; peak 112,172
+KiB), incl. simulator startup and output. Its measured simulate interval was
+39.5566 s. Native wall: ~0.01 s (`time` resolution); the marker partition
+was 25,976,846 invariant TSC ticks = 25,416,236 CPU group + 559,388 visibility
++ 1,222 edge ticks (34 TSC ticks marker-only after). Invariant TSC ticks are
+not measured native core cycles and must not be compared as such to gem5.
+Source capture container wall: 11.28 s (Python 4.690 s; captured rollout
+3.455 s). Staging/build: 0.07/0.34 s. An initial pre-launch generator
+validation rejected torch.int64 scalar buffers; corrected the declaration
+to their captured int64 width before the single native execution and before
+sealing the ELF. There was one source capture and one native/gem5 run each.
+
+Reproduction and evidence
+-------------------------
+In a fresh evidence path with matching repo/run layout, use:
+  bash run.sh capture  # archived payloads already present here; do not overwrite
+  bash run.sh build
+  bash run.sh native
+  bash run.sh sim
+These actions refuse to replace source payloads, ELF, or execution outputs;
+use a fresh path to keep timing logs immutable as well.
+`run.sh` gives all commands, including exact pinned image, CPU/gem5 options,
+ISA/build flags and limits. `CAPTURE_PRE_RUN.sha256` and `PRE_RUN.sha256` are
+execution seals; `build/ELF_INPUTS.json`, `build/readelf.txt` and
+`build/disassembly.txt` expose the actual compiled inputs/instructions.
+`raw/source/capture.json` and its content-hashed payloads provide source
+identity, event rows, tensor hashes and RNG evidence. `raw/native.tsc`,
+`raw/sq32/clock.json`, `raw/sq32/config.ini`, `raw/gem5.log`, and `raw/*.time`
+are raw clocks, effective config and host timings. `paired_checks.json`
+contains parsed per-group clocks, tensor hashes and request checks;
+`raw/native.bin` and `raw/sq32/stdout.bin` are independent actual outputs.
+
+Remaining blockers
+------------------
+The first unavailable CPU event is 35, `aten.randn_like.default`. Its source
+is `wm_h100_phase0/sources/tdmpc2/tdmpc2/common/world_model.py:158`, sampling
+the policy based on the H100 CUDA generator. The same source run directly
+observed that the CUDA generator state SHA changes across that event while
+the CPU generator SHA is unchanged. Merely seeding a CPU random generator
+with 119 (the project seeds both) does not reproduce source draws or state.
+A port needs the pinned generator counter/dispatch geometry, normal transform
+and subsequent sampler semantics (exponential, permutations) including RNG
+state updates, or a separately accepted target RNG/trajectory contract; the
+CPU RNG outputs may not be supplied as recorded constants. Beyond this stop,
+remaining planner/control, full warm-state/allocator lifetimes, action and
+MuJoCo transition ingress for step 1, non-reset monitor and state mutations
+also require validation, as do physical NPU service/visibility and the
+production CPU kernel/layout choice. This pilot provides a functional
+boundary/clock template, not an extrapolation to those missing steps.

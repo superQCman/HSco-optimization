@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "phase": "P0",
+  "run_id": "20261127-wm-chiplet-p3-replay",
+  "status": "partial",
+  "scope": "复验上一轮资产输入、环境与工作区版本。现成目标详细仿真的状态沿用母轮审计。",
+  "gates": [
+    {
+      "id": "A01",
+      "result": "blocked",
+      "evidence": [
+        {
+          "path": "raw/P0/provenance_and_policy.log",
+          "sha256": "9f4d722e269dd5283dc53eb850563470ef774ec8af0b41b15dc5fe760a5b35c1",
+          "description": "provenance_and_policy.log"
+        },
+        {
+          "path": "environment/td_source.sha256",
+          "sha256": "8676f8a5044896c4b52c264f76843c37f24dd7869b74fe4e6339a44695716f32",
+          "description": "td_source.sha256"
+        }
+      ],
+      "limitation": "Workspace has no Git metadata"
+    },
+    {
+      "id": "parent-audit",
+      "result": "pass",
+      "evidence": [
+        {
+          "path": "CAPABILITY_MATRIX.csv",
+          "sha256": "ee385511087851eda2682fb8521eb9cf166976328d278b8d30cacd32ab0a307a",
+          "description": "CAPABILITY_MATRIX.csv"
+        },
+        {
+          "path": "raw/P0/inherit_audit_evidence.log",
+          "sha256": "f87f4893ac01640e05f174d90fd83b3940af853a16a7df2ca09d9c5e7721c668",
+          "description": "inherit_audit_evidence.log"
+        }
+      ],
+      "limitation": null
+    }
+  ],
+  "science_claims": [
+    {
+      "claim": "上一轮的固定 TD 源码、依赖锁与权重指纹仍一致",
+      "status": "supported",
+      "evidence_ids": [
+        "parent-audit"
+      ]
+    }
+  ],
+  "blockers": [
+    "Workspace has no Git metadata"
+  ],
+  "costs": {
+    "wall_time_s": 0.729857,
+    "measured_host_cpu_s": 0.68,
+    "architectural_runs": 0,
+    "rtl_runs": 0,
+    "synthesis_runs": 0,
+    "gpu_allocation_s": 0,
+    "analytic_evaluations": 0
+  },
+  "next_steps": []
+}
