@@ -4,6 +4,8 @@
 
 ## 接续入口
 
+**先读：[项目接续指南（最终目标、已验证结果、瓶颈和下一步）](PROJECT_CONTINUATION_CN.md)。**
+
 - [交接记录](HANDOFF.md) · [当前状态](WM_CHIPLET_DSE_STATUS_CN.md) · [总体计划](WM_CHIPLET_DSE_PLAN_CN.md)
 - [P4 CPU 验收标准](P4_CPU_WALKER_ACCEPTANCE_CN.md) · [Walker 119 最新报告](runs/20261129-walker-cpu-window-parity/REPORT_CN.md) · [准入状态](runs/20261129-walker-cpu-window-parity/GATE_STATUS.json)
 - [Walker 151 暂停时的归档](runs/20261129-wm-chiplet-cpu-fusion-row-state/closeout/PHASE_REPORT.md) · [已核对点](runs/20261129-wm-chiplet-cpu-fusion-row-state/closeout/POINTS.csv) · [配对排序](runs/20261129-wm-chiplet-cpu-fusion-row-state/closeout/PAIRS.csv)
